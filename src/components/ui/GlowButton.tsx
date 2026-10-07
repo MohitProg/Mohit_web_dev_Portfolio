@@ -15,6 +15,7 @@ interface GlowButtonProps extends HTMLMotionProps<'button'> {
   target?: string;
   rel?: string;
   download?: boolean | string;
+
 }
 
 export const GlowButton: React.FC<GlowButtonProps> = ({
