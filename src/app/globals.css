@@ -3,24 +3,64 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   CLASSIC PERSONAL DEVELOPER WEBPAGE STYLES
-   Aesthetic: Nostalgic, clean, early-web personal developer homepage.
-   No animations, no glassmorphism, no gradients, no excessive styling.
+   CLASSIC & RETRO PERSONAL DEVELOPER WEBPAGE STYLES
+   With Modern Crisp Typography (JetBrains Mono & Inter)
+   and Seamless Light & Dark Theme Support
    ========================================================================== */
 
 :root {
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
   --bg-page: #f8f8f6;
   --bg-container: #ffffff;
-  --text-main: #111111;
+  --bg-card: #fafaf8;
+  --text-main: #1a1a1a;
+  --text-heading: #0a0a0a;
   --text-muted: #555555;
   --text-faint: #777777;
-  --border-color: #cccccc;
-  --border-dark: #333333;
-  --link-color: #0000cc;
+  --border-color: #d4d4d0;
+  --border-light: #e5e5e0;
+  --border-dark: #262626;
+  --border-input: #737373;
+  --link-color: #0044cc;
   --link-visited: #551a8b;
   --link-hover: #cc0000;
-  --accent-box: #f0f0ee;
-  --code-bg: #eeeeec;
+  --accent-box: #f2f2ee;
+  --code-bg: #eeeeea;
+  --nav-bg: #eaeae6;
+  --btn-bg: #eeeeee;
+  --btn-hover: #e2e2e0;
+  --btn-active: #d6d6d2;
+  --btn-text: #111111;
+  --input-bg: #ffffff;
+  --input-text: #111111;
+}
+
+html.dark {
+  --bg-page: #0d1117;
+  --bg-container: #161b22;
+  --bg-card: #1f242c;
+  --text-main: #e6edf3;
+  --text-heading: #f0f6fc;
+  --text-muted: #8b949e;
+  --text-faint: #6e7681;
+  --border-color: #30363d;
+  --border-light: #30363d;
+  --border-dark: #484f58;
+  --border-input: #484f58;
+  --link-color: #58a6ff;
+  --link-visited: #bc8cff;
+  --link-hover: #79c0ff;
+  --accent-box: #21262d;
+  --code-bg: #21262d;
+  --nav-bg: #1c2128;
+  --btn-bg: #21262d;
+  --btn-hover: #30363d;
+  --btn-active: #383f47;
+  --btn-text: #e6edf3;
+  --input-bg: #0d1117;
+  --input-text: #e6edf3;
 }
 
 @layer base {
@@ -28,9 +68,13 @@
     scroll-behavior: auto;
     background-color: var(--bg-page);
     color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   body {
@@ -38,25 +82,28 @@
     color: var(--text-main);
     margin: 0;
     padding: 20px 10px 60px 10px;
+    font-family: var(--font-sans);
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Courier New", Courier, monospace, sans-serif;
-    font-weight: bold;
-    color: #000000;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-heading);
     margin-top: 1.2em;
     margin-bottom: 0.5em;
+    letter-spacing: -0.02em;
   }
 
   h1 {
     font-size: 1.75rem;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.03em;
   }
 
   h2 {
     font-size: 1.25rem;
     border-bottom: 1px solid var(--border-dark);
-    padding-bottom: 4px;
+    padding-bottom: 5px;
     margin-top: 1.8em;
   }
 
@@ -72,6 +119,7 @@
   a {
     color: var(--link-color);
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   a:hover {
@@ -89,32 +137,38 @@
   }
 
   code, pre, .font-mono {
-    font-family: "Courier New", Courier, monospace;
+    font-family: var(--font-mono) !important;
   }
 }
 
 /* Classic Button / Action Link */
 .retro-btn {
-  display: inline-block;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.85rem;
-  padding: 3px 8px;
-  background-color: #efefef;
-  color: #000000 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text) !important;
   text-decoration: none !important;
-  border: 1px solid #767676;
-  border-radius: 2px;
+  border: 1px solid var(--border-input);
+  border-radius: 3px;
   cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: all 0.15s ease;
 }
 
 .retro-btn:hover {
-  background-color: #e5e5e5;
-  border-color: #333333;
+  background-color: var(--btn-hover);
+  border-color: var(--border-dark);
+  text-decoration: none !important;
 }
 
 .retro-btn:active {
-  background-color: #d8d8d8;
-  border-color: #000000;
+  background-color: var(--btn-active);
+  border-color: var(--text-heading);
 }
 
 /* Classic Box */
@@ -134,22 +188,24 @@
 
 /* Navigation Bar */
 .retro-nav {
-  font-family: "Courier New", Courier, monospace;
-  background-color: #e8e8e4;
+  font-family: var(--font-mono);
+  background-color: var(--nav-bg);
   border: 1px solid var(--border-dark);
   padding: 8px 12px;
   margin-bottom: 24px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
   justify-content: center;
+  letter-spacing: -0.01em;
 }
 
 .retro-nav a {
   text-decoration: none;
-  color: #000000;
-  font-weight: bold;
+  color: var(--text-heading);
+  font-weight: 600;
 }
 
 .retro-nav a:hover {
@@ -162,15 +218,132 @@ fieldset.retro-fieldset {
   border: 1px solid var(--border-dark);
   padding: 14px 16px;
   margin-bottom: 20px;
-  background-color: #ffffff;
+  background-color: var(--bg-container);
 }
 
 legend.retro-legend {
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
+  font-family: var(--font-mono);
+  font-weight: 700;
   font-size: 0.95rem;
   padding: 0 6px;
-  background-color: #ffffff;
+  background-color: var(--bg-container);
   border: 1px solid var(--border-dark);
+  color: var(--text-heading);
 }
 
+/* ==========================================================================
+   DARK THEME OVERRIDES (Comprehensive Support)
+   ========================================================================== */
+html.dark .max-w-3xl,
+html.dark .max-w-4xl,
+html.dark .max-w-5xl,
+html.dark .portfolio-container {
+  background-color: #161b22;
+  border-color: #3d444d;
+  color: #e6edf3;
+}
+
+html.dark header,
+html.dark footer {
+  border-color: #3d444d !important;
+}
+
+html.dark .text-black {
+  color: #f0f6fc !important;
+}
+
+html.dark .text-\[\#111111\] {
+  color: #e6edf3 !important;
+}
+
+html.dark .text-\[\#222222\] {
+  color: #c9d1d9 !important;
+}
+
+html.dark .text-\[\#444444\] {
+  color: #8b949e !important;
+}
+
+html.dark .text-\[\#555555\] {
+  color: #8b949e !important;
+}
+
+html.dark strong {
+  color: #f0f6fc;
+}
+
+html.dark .bg-white {
+  background-color: #161b22 !important;
+}
+
+html.dark .bg-\[\#fafaf8\] {
+  background-color: #1c2128 !important;
+}
+
+html.dark .bg-\[\#ffffff\] {
+  background-color: #0d1117 !important;
+}
+
+html.dark .border-\[\#333333\] {
+  border-color: #484f58 !important;
+}
+
+html.dark .border-\[\#cccccc\] {
+  border-color: #30363d !important;
+}
+
+html.dark .border-\[\#dddddd\] {
+  border-color: #30363d !important;
+}
+
+html.dark .border-\[\#eeeeee\] {
+  border-color: #30363d !important;
+}
+
+html.dark .border-\[\#767676\] {
+  border-color: #484f58 !important;
+}
+
+html.dark .border-\[\#888888\] {
+  border-color: #484f58 !important;
+}
+
+html.dark .border-l-2.border-\[\#333333\] {
+  border-left-color: #58a6ff !important;
+}
+
+html.dark .border-l-2.border-\[\#888888\] {
+  border-left-color: #484f58 !important;
+}
+
+html.dark input,
+html.dark textarea {
+  background-color: #0d1117 !important;
+  color: #f0f6fc !important;
+  border-color: #484f58 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6e7681;
+}
+
+html.dark a {
+  color: #58a6ff;
+}
+
+html.dark a:hover {
+  color: #79c0ff;
+}
+
+html.dark a:visited {
+  color: #bc8cff;
+}
+
+html.dark .retro-nav a {
+  color: #f0f6fc !important;
+}
+
+html.dark .retro-nav a:hover {
+  color: #58a6ff !important;
+}

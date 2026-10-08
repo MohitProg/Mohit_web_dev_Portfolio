@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 26453,
+      "htmlSize": 27524,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -62,7 +62,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11829,
+      "htmlSize": 15198,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -86,11 +86,43 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/icon.jpeg": {
+      "initialHeaders": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "image/jpeg",
+        "x-next-cache-tags": "_N_T_/layout,_N_T_/icon.jpeg/layout,_N_T_/icon.jpeg/route,_N_T_/icon.jpeg"
+      },
+      "routeType": "route",
+      "response": "complete",
+      "compute": "static",
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/icon.jpeg",
+      "dataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/resume": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 21498,
+      "htmlSize": 30923,
       "experimentalBypassFor": [
         {
           "type": "header",

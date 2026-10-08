@@ -1479,23 +1479,55 @@ __turbopack_context__.s([
     ()=>ResumePage
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/data/portfolioData.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mail.js [app-client] (ecmascript) <export default as Mail>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$phone$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Phone$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/phone.js [app-client] (ecmascript) <export default as Phone>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/map-pin.js [app-client] (ecmascript) <export default as MapPin>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/globe.js [app-client] (ecmascript) <export default as Globe>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
 ;
 ;
 function ResumePage() {
+    _s();
+    const [isDarkMode, setIsDarkMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [mounted, setMounted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ResumePage.useEffect": ()=>{
+            setMounted(true);
+            const hasDarkClass = document.documentElement.classList.contains('dark');
+            const storedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const activeDark = storedTheme === 'dark' || !storedTheme && systemPrefersDark || hasDarkClass;
+            setIsDarkMode(activeDark);
+            if (activeDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+    }["ResumePage.useEffect"], []);
+    const toggleTheme = ()=>{
+        const nextDark = !isDarkMode;
+        setIsDarkMode(nextDark);
+        if (nextDark) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        }
+    };
     const handlePrint = ()=>{
         window.print();
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "min-h-screen bg-[#f8f8f6] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 print:bg-white print:p-0",
+        className: "min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] py-8 px-4 sm:px-6 lg:px-8 print:bg-white print:text-black print:p-0",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "max-w-3xl mx-auto mb-6 flex items-center justify-between print:hidden font-mono text-xs",
@@ -1506,48 +1538,69 @@ function ResumePage() {
                         children: "[ ← Back to Home ]"
                     }, void 0, false, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 17,
+                        lineNumber: 47,
                         columnNumber: 9
                     }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        onClick: handlePrint,
-                        className: "retro-btn",
-                        children: "[ Print / Save as PDF ]"
-                    }, void 0, false, {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center gap-2",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                onClick: toggleTheme,
+                                type: "button",
+                                "aria-label": "Toggle Theme",
+                                className: "retro-btn cursor-pointer",
+                                children: mounted ? isDarkMode ? '☀️ [ Light Mode ]' : '🌙 [ Dark Mode ]' : '[ Theme ]'
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/resume/page.tsx",
+                                lineNumber: 55,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                onClick: handlePrint,
+                                type: "button",
+                                className: "retro-btn cursor-pointer",
+                                children: "[ Print / Save as PDF ]"
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/resume/page.tsx",
+                                lineNumber: 63,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 24,
+                        lineNumber: 54,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/resume/page.tsx",
-                lineNumber: 16,
+                lineNumber: 46,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "max-w-3xl mx-auto bg-white border border-[#333333] p-8 sm:p-10 shadow-xs print:border-none print:shadow-none print:p-0",
+                className: "max-w-3xl mx-auto bg-white dark:bg-[#161b22] border border-[#333333] dark:border-[#3d444d] p-8 sm:p-10 shadow-xs print:border-none print:shadow-none print:p-0 print:bg-white print:text-black",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-                        className: "border-b border-slate-300 pb-5 mb-5",
+                        className: "border-b border-slate-300 dark:border-slate-700 pb-5 mb-5 print:border-slate-300",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "text-2xl sm:text-3xl font-bold tracking-tight text-slate-900",
+                                className: "text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white print:text-black",
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].name
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 38,
+                                lineNumber: 78,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-sm font-semibold text-blue-700 mt-0.5",
+                                className: "text-sm font-semibold text-blue-700 dark:text-blue-400 print:text-blue-700 mt-0.5",
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].title
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 41,
+                                lineNumber: 81,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 mt-2.5 font-mono",
+                                className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-400 print:text-slate-600 mt-2.5 font-mono",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "flex items-center gap-1",
@@ -1556,21 +1609,21 @@ function ResumePage() {
                                                 className: "w-3.5 h-3.5 text-slate-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 47,
+                                                lineNumber: 87,
                                                 columnNumber: 15
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].location
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 46,
+                                        lineNumber: 86,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: "•"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 50,
+                                        lineNumber: 90,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1580,21 +1633,21 @@ function ResumePage() {
                                                 className: "w-3.5 h-3.5 text-slate-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 52,
+                                                lineNumber: 92,
                                                 columnNumber: 15
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].phone
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 51,
+                                        lineNumber: 91,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: "•"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 55,
+                                        lineNumber: 95,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1604,21 +1657,21 @@ function ResumePage() {
                                                 className: "w-3.5 h-3.5 text-slate-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 57,
+                                                lineNumber: 97,
                                                 columnNumber: 15
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].email
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 56,
+                                        lineNumber: 96,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: "•"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 60,
+                                        lineNumber: 100,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1628,62 +1681,62 @@ function ResumePage() {
                                                 className: "w-3.5 h-3.5 text-slate-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 62,
+                                                lineNumber: 102,
                                                 columnNumber: 15
                                             }, this),
                                             "webtechversion2.web.app"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 61,
+                                        lineNumber: 101,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 45,
+                                lineNumber: 85,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 37,
+                        lineNumber: 77,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                         className: "mb-5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2",
+                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2 print:text-black print:border-slate-200",
                                 children: "Professional Summary"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 70,
+                                lineNumber: 110,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-xs sm:text-sm text-slate-700 leading-relaxed",
-                                children: "Full Stack (MERN) Developer with 1.5+ years of hands-on production experience building scalable web applications and enterprise systems. Assistant Software Developer at Optimize Innovation — engineered real-time multi-monitor Live Stream and Screen Video Recording modules for an enterprise Employee Management platform. BCA graduate from Amity University."
+                                className: "text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed print:text-slate-800",
+                                children: "Full Stack (MERN) Developer with 1+ years of hands-on production experience building practical web applications and enterprise systems. Assistant Software Developer at Optimize Innovation — engineered real-time multi-monitor Live Stream and Screen Video Recording modules for an enterprise Employee Management platform. BCA graduate from Amity University."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 73,
+                                lineNumber: 113,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 69,
+                        lineNumber: 109,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                         className: "mb-5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-3",
+                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-3 print:text-black print:border-slate-200",
                                 children: "Work Experience"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 80,
+                                lineNumber: 120,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1691,14 +1744,14 @@ function ResumePage() {
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["EMPLOYMENT_RECORDS"].map((exp)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm font-bold text-slate-900",
+                                                className: "flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 print:text-black",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: [
                                                             exp.role,
                                                             " ",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-normal text-slate-600",
+                                                                className: "font-normal text-slate-600 dark:text-slate-400 print:text-slate-600",
                                                                 children: [
                                                                     "| ",
                                                                     exp.company,
@@ -1707,69 +1760,69 @@ function ResumePage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 88,
+                                                                lineNumber: 128,
                                                                 columnNumber: 32
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 87,
+                                                        lineNumber: 127,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-mono text-xs text-slate-500 font-medium",
+                                                        className: "font-mono text-xs text-slate-500 dark:text-slate-400 print:text-slate-500 font-medium",
                                                         children: exp.period
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 90,
+                                                        lineNumber: 130,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 86,
+                                                lineNumber: 126,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                                className: "list-disc list-inside mt-1.5 space-y-1 text-xs text-slate-700 leading-relaxed",
+                                                className: "list-disc list-inside mt-1.5 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed print:text-slate-800",
                                                 children: exp.responsibilities.map((item, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                         children: item
                                                     }, idx, false, {
                                                         fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 94,
+                                                        lineNumber: 134,
                                                         columnNumber: 21
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 92,
+                                                lineNumber: 132,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, exp.id, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 85,
+                                        lineNumber: 125,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 83,
+                                lineNumber: 123,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 79,
+                        lineNumber: 119,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                         className: "mb-5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-3",
+                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-3 print:text-black print:border-slate-200",
                                 children: "Key Projects"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 104,
+                                lineNumber: 144,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1777,14 +1830,14 @@ function ResumePage() {
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROJECT_CASE_FILES"].map((proj)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm font-bold text-slate-900",
+                                                className: "flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 print:text-black",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: [
                                                             proj.title,
                                                             " ",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-normal text-xs text-slate-500 font-mono",
+                                                                className: "font-normal text-xs text-slate-500 dark:text-slate-400 print:text-slate-500 font-mono",
                                                                 children: [
                                                                     "(",
                                                                     proj.techStack.slice(0, 4).join(', '),
@@ -1792,52 +1845,52 @@ function ResumePage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 112,
+                                                                lineNumber: 152,
                                                                 columnNumber: 34
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 111,
+                                                        lineNumber: 151,
                                                         columnNumber: 19
                                                     }, this),
                                                     proj.liveUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-mono text-xs text-blue-700",
+                                                        className: "font-mono text-xs text-blue-700 dark:text-blue-400 print:text-blue-700",
                                                         children: proj.liveUrl.replace('https://', '')
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 115,
+                                                        lineNumber: 155,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 110,
+                                                lineNumber: 150,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "mt-1 text-xs text-slate-700 leading-relaxed",
+                                                className: "mt-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed print:text-slate-800",
                                                 children: proj.problem
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 120,
+                                                lineNumber: 160,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, proj.id, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 109,
+                                        lineNumber: 149,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 107,
+                                lineNumber: 147,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 103,
+                        lineNumber: 143,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1846,23 +1899,23 @@ function ResumePage() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                        className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2",
+                                        className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2 print:text-black print:border-slate-200",
                                         children: "Education"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 131,
+                                        lineNumber: 171,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-xs sm:text-sm font-bold text-slate-900",
+                                        className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 print:text-black",
                                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].education.degree
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 134,
+                                        lineNumber: 174,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-xs text-slate-600",
+                                        className: "text-xs text-slate-600 dark:text-slate-400 print:text-slate-600",
                                         children: [
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].education.institution,
                                             " • ",
@@ -1870,27 +1923,27 @@ function ResumePage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 137,
+                                        lineNumber: 177,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 130,
+                                lineNumber: 170,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                        className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2",
+                                        className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2 print:text-black print:border-slate-200",
                                         children: "Certifications"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 143,
+                                        lineNumber: 183,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-xs sm:text-sm font-bold text-slate-900",
+                                        className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 print:text-black",
                                         children: [
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$portfolioData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PERSONAL_INFO"].certification.title,
                                             " (",
@@ -1899,144 +1952,145 @@ function ResumePage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 146,
+                                        lineNumber: 186,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 142,
+                                lineNumber: 182,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 129,
+                        lineNumber: 169,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2",
+                                className: "text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2 print:text-black print:border-slate-200",
                                 children: "Technical Proficiencies"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 154,
+                                lineNumber: 194,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "space-y-1 text-xs text-slate-700 leading-relaxed",
+                                className: "space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed print:text-slate-800",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                className: "text-slate-900 font-semibold",
+                                                className: "text-slate-900 dark:text-white font-semibold print:text-black",
                                                 children: "Frontend:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 159,
+                                                lineNumber: 199,
                                                 columnNumber: 15
                                             }, this),
-                                            " React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Bootstrap, Material UI, HTML5, CSS3"
+                                            " JavaScript (ES6+), TypeScript, React.js, Next.js (14/15), HTML5, CSS3, Tailwind CSS, Bootstrap 5, Material UI, Redux Toolkit, Zustand, Responsive Design"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 158,
+                                        lineNumber: 198,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                className: "text-slate-900 font-semibold",
+                                                className: "text-slate-900 dark:text-white font-semibold print:text-black",
                                                 children: "Backend:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 162,
+                                                lineNumber: 202,
                                                 columnNumber: 15
                                             }, this),
-                                            " Node.js, Express.js, MongoDB, Mongoose ODM, PostgreSQL, RESTful API Design, WebSockets, Socket.io"
+                                            " Node.js, Express.js, RESTful API Design, WebSockets, Socket.io (Live Multi-Monitor Streaming & Chat), JWT Authentication, RBAC (Role-Based Access Control), Zod Schema Validation"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 161,
+                                        lineNumber: 201,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                className: "text-slate-900 font-semibold",
-                                                children: "State & Data:"
+                                                className: "text-slate-900 dark:text-white font-semibold print:text-black",
+                                                children: "Databases & Caching:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 165,
+                                                lineNumber: 205,
                                                 columnNumber: 15
                                             }, this),
-                                            " Redux Toolkit, Zustand, TanStack Query, Zod Validation, React Hook Form"
+                                            " MongoDB, Mongoose ODM, PostgreSQL, Prisma ORM, Redis (In-Memory Caching & Session Sync), Query Optimization, Compound Indexing"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 164,
+                                        lineNumber: 204,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                className: "text-slate-900 font-semibold",
+                                                className: "text-slate-900 dark:text-white font-semibold print:text-black",
                                                 children: "DevOps & Cloud:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 168,
+                                                lineNumber: 208,
                                                 columnNumber: 15
                                             }, this),
-                                            " Git, GitHub, Docker, AWS, Postman, Vercel, Firebase Hosting"
+                                            " Git, GitHub, Docker, Postman, AWS (S3, EC2 Basics), Vercel, Render, Firebase Hosting & DB, Linux environment"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 167,
+                                        lineNumber: 207,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                className: "text-slate-900 font-semibold",
-                                                children: "Programming Languages:"
+                                                className: "text-slate-900 dark:text-white font-semibold print:text-black",
+                                                children: "Languages & CS:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
-                                                lineNumber: 171,
+                                                lineNumber: 211,
                                                 columnNumber: 15
                                             }, this),
-                                            " JavaScript, TypeScript, Java, Python, C"
+                                            " JavaScript, TypeScript, Java, Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Normalization"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
-                                        lineNumber: 170,
+                                        lineNumber: 210,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/resume/page.tsx",
-                                lineNumber: 157,
+                                lineNumber: 197,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/resume/page.tsx",
-                        lineNumber: 153,
+                        lineNumber: 193,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/resume/page.tsx",
-                lineNumber: 33,
+                lineNumber: 74,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/resume/page.tsx",
-        lineNumber: 14,
+        lineNumber: 44,
         columnNumber: 5
     }, this);
 }
+_s(ResumePage, "q+x0zdt/XGteXtZ2heTYS/042UQ=");
 _c = ResumePage;
 var _c;
 __turbopack_context__.k.register(_c, "ResumePage");
@@ -2080,16 +2134,16 @@ const DOSSIER_META = {
     fileSeries: "ENGINEERING CANDIDATE DOSSIER",
     classification: "VERIFIED FULL STACK ENGINEER",
     revision: "v2026.4",
-    statusStamp: "OPEN TO EMPLOYMENT",
+    statusStamp: "OPEN TO SOFTWARE ENGINEERING ROLES",
     statusTone: "emerald",
     securityStamp: "AUTHENTIC RECORD",
-    dateLogged: "OCT 2026"
+    dateLogged: "2026"
 };
 const PERSONAL_INFO = {
     name: "Mohit Sharma",
-    title: "Full Stack (MERN) Developer",
-    shortRole: "Software Engineer • Full Stack",
-    experienceSummary: "1.5+ Years Production Experience",
+    title: "Full Stack MERN Developer • Assistant Software Developer",
+    shortRole: "Full Stack MERN Developer",
+    experienceSummary: "1 Years (Production)",
     currentCompany: "Optimize Innovation",
     currentRole: "Assistant Software Developer",
     email: "mohit.sharma327043@gmail.com",
@@ -2098,56 +2152,67 @@ const PERSONAL_INFO = {
     blogUrl: "https://webtechversion2.web.app",
     githubUrl: "https://github.com",
     linkedinUrl: "https://linkedin.com",
-    availability: "Open to Software Engineering Roles & High-Impact Contracts",
-    yearsExperience: "1.5+ Years",
+    availability: "Open to Software Engineering Roles & Opportunities",
+    yearsExperience: "1 Years",
     portraitImage: "/images/mohit_portrait.jpeg",
-    bioHeadline: "Engineering reliable distributed systems, low-latency live streaming pipelines, and type-safe web applications.",
-    shortBio: "Assistant Software Developer at Optimize Innovation with 1.5+ years of production experience. Specialist in React/Next.js frontends, Node.js/Express backends, MongoDB databases, and WebSockets/Socket.io real-time streaming engines.",
+    bioHeadline: "I’m a Full Stack Developer focused on building practical web applications using modern web technologies.",
+    shortBio: "Assistant Software Developer at Optimize Innovation with 1 years of professional experience. Specialist in React/Next.js frontends, Node.js/Express backends, MongoDB databases, and WebSockets/Socket.io real-time streaming engines.",
+    aboutParagraphs: [
+        "Hello! My name is Mohit Sharma. I am a Full Stack Developer based in Delhi, India. I hold a Bachelor of Computer Applications (BCA) degree from Amity University and have 1 years of professional software engineering experience.",
+        "Currently, I work as an Assistant Software Developer at Optimize Innovation. In my day-to-day work, I build real-time streaming modules, multi-monitor video capture pipelines, and scalable administrative features for an enterprise Employee Management platform. Prior to this, I completed a frontend engineering internship at iDESIGN.market, where I optimized React interfaces and helped increase user session engagement by 25%.",
+        "I enjoy building software from end to end — from designing clean MongoDB schemas and writing robust Node.js/Express APIs to crafting responsive, accessible user interfaces in React and Next.js. I am particularly interested in real-time WebSockets, low-latency streaming, and clean architectural design.",
+        "Currently learning & focusing on: Deepening my understanding of Data Structures & Algorithms, Scalable System Design, Redis caching strategies, and distributed microservices.",
+        "My Career Goal: To work with a collaborative, high-standard engineering team on challenging software problems, building systems that scale and deliver real value."
+    ],
     education: {
         degree: "Bachelor of Computer Applications (BCA)",
-        institution: "Amity University, Delhi",
-        status: "Graduated",
-        year: "2024",
-        code: "EDU-BCA-AMITY"
+        institution: "Amity University",
+        status: "Graduation (2026)",
+        year: "2026",
+        code: "EDU-BCA-AMITY-2026"
     },
     certification: {
-        title: "Certified Full Stack Web Developer",
-        issuer: "Industry Accredited",
-        code: "CERT-FS-MERN-901",
-        status: "Verified"
+        title: "Full Stack Web Development Certification",
+        issuer: "6 Months Certification Course",
+        code: "CERT-FS-MERN-6M",
+        status: "Completed"
     },
     quickMetadata: [
         {
-            label: "PRIMARY STACK",
+            label: "Location",
+            value: "Delhi, India"
+        },
+        {
+            label: "Experience",
+            value: "1 Years (Production)"
+        },
+        {
+            label: "Current Role",
+            value: "Assistant Software Developer"
+        },
+        {
+            label: "Company",
+            value: "Optimize Innovation"
+        },
+        {
+            label: "Primary Stack",
             value: "MERN + TypeScript"
         },
         {
-            label: "CORE FOCUS",
-            value: "Scalable Web & Real-Time"
+            label: "Education",
+            value: "BCA, Amity University (2026)"
         },
         {
-            label: "EXPERIENCE",
-            value: "1.5+ Years Production"
-        },
-        {
-            label: "LOCATION",
-            value: "Delhi, IN (Remote/Hybrid)"
-        },
-        {
-            label: "NOTICE PERIOD",
-            value: "Immediate / Flexible"
-        },
-        {
-            label: "SECURITY LEVEL",
-            value: "Verified Developer"
+            label: "Status",
+            value: "Open to Software Engineering Roles & Opportunities"
         }
     ]
 };
 const DOSSIER_STATS = [
     {
         label: "Production Experience",
-        value: "1.5+ YRS",
-        subtext: "Enterprise MERN & Real-Time Streaming",
+        value: "1 YRS",
+        subtext: "Optimize Innovation & iDESIGN.market",
         iconName: "Briefcase",
         fileRef: "EXP-LOG-01"
     },
@@ -2159,18 +2224,18 @@ const DOSSIER_STATS = [
         fileRef: "METRIC-ENG-25"
     },
     {
-        label: "Production Case Files",
-        value: "5+ APPS",
-        subtext: "AI SaaS, Socket.io Social, Live Stream Suites",
+        label: "Primary Stack",
+        value: "MERN",
+        subtext: "Next.js, React, Node.js, Express, MongoDB, TS",
         iconName: "FolderKanban",
-        fileRef: "CASE-ARCH-05"
+        fileRef: "CASE-ARCH-03"
     },
     {
-        label: "Academic Foundation",
+        label: "Academic Degree",
         value: "BCA",
-        subtext: "Amity University, Delhi (Computer Applications)",
+        subtext: "Amity University (2026)",
         iconName: "GraduationCap",
-        fileRef: "ACAD-BCA-DL"
+        fileRef: "ACAD-BCA-2026"
     }
 ];
 const EMPLOYMENT_RECORDS = [
@@ -2180,15 +2245,14 @@ const EMPLOYMENT_RECORDS = [
         role: "Assistant Software Developer",
         company: "Optimize Innovation",
         location: "Delhi, India",
-        period: "Sep 2025 – Present",
+        period: "Sep 2025 — Present",
         type: "Full-time",
         current: true,
-        keyHighlight: "Engineered Multi-Monitor Live Streaming & Screen Video Recording Engine",
+        keyHighlight: "Live Streaming module & Multi-Screen Video Recording pipeline",
         responsibilities: [
-            "Architected a low-latency Live Stream module enabling real-time streaming from multiple desktop displays concurrently inside an enterprise Employee Management platform.",
-            "Engineered an independent Multi-Screen Video Recording pipeline to capture, encode, and securely store multi-monitor employee activity without performance throttling.",
-            "Contributed to enterprise tracking architecture, monitoring granular productivity metrics, background worker queues, and activity logs.",
-            "Integrated bi-directional WebSockets and REST APIs for seamless data synchronization with optimized React state handling."
+            "Architected and implemented a low-latency Live Streaming module enabling real-time streaming from multiple workstation displays concurrently inside an enterprise Employee Management platform.",
+            "Engineered an independent Multi-Screen Video Recording pipeline to capture, encode, and securely store multi-monitor employee activity without degrading client system performance.",
+            "Built real-time WebSockets and REST APIs for bi-directional data synchronization,live connections"
         ],
         techUsed: [
             "React.js",
@@ -2197,8 +2261,8 @@ const EMPLOYMENT_RECORDS = [
             "WebSockets",
             "Socket.io",
             "MongoDB",
-            "Redux Toolkit",
-            "REST APIs"
+            "REST APIs",
+            "TypeScript"
         ],
         verificationStamp: "ACTIVE PRODUCTION RECORD"
     },
@@ -2208,14 +2272,14 @@ const EMPLOYMENT_RECORDS = [
         role: "Assistant Software Developer Intern",
         company: "Optimize Innovation",
         location: "Delhi, India",
-        period: "Apr 2025 – Sep 2025",
+        period: "Apr 2025 — Sep 2025",
         type: "Internship",
         current: false,
-        keyHighlight: "Enterprise UI Suite & High-Frequency Log API Endpoints",
+        keyHighlight: "Reusable UI components & REST endpoints",
         responsibilities: [
-            "Engineered reusable, high-performance UI components and backend REST endpoints for the Employee Management suite.",
-            "Collaborated with senior software architects on database indexing strategies to handle high-frequency activity event logging.",
-            "Implemented optimistic client state updates and robust error boundaries across administrative dashboard screens."
+            "Developed reusable, high-performance UI components and backend REST endpoints for the Employee Management platform.",
+            "Implemented client-side caching, optimistic state updates, and robust error boundaries across administrative dashboard screens.",
+            "Collaborated with senior engineers on code reviews, Git workflows, and API specifications."
         ],
         techUsed: [
             "React.js",
@@ -2233,13 +2297,13 @@ const EMPLOYMENT_RECORDS = [
         role: "Frontend Developer Intern",
         company: "iDESIGN.market",
         location: "Gurugram, India",
-        period: "Apr 2024 – Jul 2024",
+        period: "Apr 2024 — Jul 2024",
         type: "Internship",
         current: false,
-        keyHighlight: "Boosted User Session Engagement by 25%",
+        keyHighlight: "Increased user session engagement by 25%",
         responsibilities: [
-            "Built responsive, interactive React.js + Tailwind CSS interfaces that increased user session engagement by 25%.",
-            "Integrated complex RESTful API services with client-side caching, optimistic UI updates, and role-based route guards.",
+            "Built responsive, interactive React.js interfaces that increased user session engagement by 25%.",
+            "Integrated RESTful API services with client-side caching, optimistic UI updates, and role-based route guards.",
             "Contributed to a collaborative social platform with secure JWT-based authentication flows."
         ],
         techUsed: [
@@ -2255,22 +2319,16 @@ const EMPLOYMENT_RECORDS = [
 ];
 const SKILL_INVENTORY = [
     {
-        name: "Frontend Architecture",
+        name: "Frontend Development",
         code: "INV-FE",
         iconName: "Layout",
-        description: "Component systems, state machines, SSR/CSR rendering, and accessible interfaces",
+        description: "Modern component architecture, responsive UI, state management, and styling",
         skills: [
             {
-                name: "React.js",
+                name: "JavaScript (ES6+)",
                 level: "Advanced",
                 highlight: true,
-                categoryTag: "Library"
-            },
-            {
-                name: "Next.js 14/15",
-                level: "Advanced",
-                highlight: true,
-                categoryTag: "Framework"
+                categoryTag: "Language"
             },
             {
                 name: "TypeScript",
@@ -2279,10 +2337,28 @@ const SKILL_INVENTORY = [
                 categoryTag: "Language"
             },
             {
-                name: "JavaScript (ES6+)",
+                name: "React.js",
                 level: "Advanced",
                 highlight: true,
-                categoryTag: "Language"
+                categoryTag: "Library"
+            },
+            {
+                name: "Next.js (14/15)",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "Framework"
+            },
+            {
+                name: "HTML5",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "Core"
+            },
+            {
+                name: "CSS3",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "Core"
             },
             {
                 name: "Tailwind CSS",
@@ -2291,9 +2367,9 @@ const SKILL_INVENTORY = [
                 categoryTag: "Styling"
             },
             {
-                name: "HTML5 & Semantic DOM",
-                level: "Advanced",
-                categoryTag: "Core"
+                name: "Bootstrap 5",
+                level: "Proficient",
+                categoryTag: "UI System"
             },
             {
                 name: "Material UI",
@@ -2301,17 +2377,29 @@ const SKILL_INVENTORY = [
                 categoryTag: "UI System"
             },
             {
-                name: "Bootstrap 5",
-                level: "Proficient",
-                categoryTag: "UI System"
+                name: "Redux Toolkit",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "State"
+            },
+            {
+                name: "Zustand",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "State"
+            },
+            {
+                name: "Responsive Design",
+                level: "Advanced",
+                categoryTag: "Design"
             }
         ]
     },
     {
-        name: "Backend & Distributed Logic",
+        name: "Backend & Real-Time Logic",
         code: "INV-BE",
         iconName: "Server",
-        description: "Resilient server logic, microservices, token authorization, and RESTful routing",
+        description: "RESTful API design, real-time live streaming, authentication, and validation",
         skills: [
             {
                 name: "Node.js",
@@ -2332,76 +2420,41 @@ const SKILL_INVENTORY = [
                 categoryTag: "Architecture"
             },
             {
-                name: "JWT & OAuth 2.0",
+                name: "WebSockets",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "Protocol"
+            },
+            {
+                name: "Socket.io (Live Multi-Monitor Streaming & Chat)",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "Real-Time"
+            },
+            {
+                name: "JWT Authentication",
                 level: "Advanced",
                 highlight: true,
                 categoryTag: "Security"
             },
             {
-                name: "Role-Based Access (RBAC)",
+                name: "RBAC (Role-Based Access Control)",
                 level: "Advanced",
-                categoryTag: "Auth"
+                categoryTag: "Security"
             },
             {
                 name: "Zod Schema Validation",
                 level: "Advanced",
                 highlight: true,
                 categoryTag: "Validation"
-            },
-            {
-                name: "Postman & API Testing",
-                level: "Advanced",
-                categoryTag: "Tooling"
             }
         ]
     },
     {
-        name: "Real-Time & Streaming",
-        code: "INV-RTS",
-        iconName: "Radio",
-        description: "Low-latency WebSockets, multi-screen streaming, event pipelines, and socket rooms",
-        skills: [
-            {
-                name: "WebSockets API",
-                level: "Advanced",
-                highlight: true,
-                categoryTag: "Protocol"
-            },
-            {
-                name: "Socket.io Engine",
-                level: "Advanced",
-                highlight: true,
-                categoryTag: "Library"
-            },
-            {
-                name: "Multi-Monitor Live Stream",
-                level: "Advanced",
-                highlight: true,
-                categoryTag: "Production"
-            },
-            {
-                name: "Screen Video Recording",
-                level: "Advanced",
-                highlight: true,
-                categoryTag: "Production"
-            },
-            {
-                name: "Event-Driven Queues",
-                level: "Proficient",
-                categoryTag: "Pattern"
-            },
-            {
-                name: "WebRTC Fundamentals",
-                level: "Proficient",
-                categoryTag: "Protocol"
-            }
-        ]
-    },
-    {
-        name: "Databases & State Caching",
+        name: "Databases & Caching",
         code: "INV-DB",
         iconName: "Database",
-        description: "Document models, relational schemas, indexing, in-memory caching, and query optimization",
+        description: "Document models, relational databases, query optimization, and in-memory caching",
         skills: [
             {
                 name: "MongoDB",
@@ -2413,7 +2466,7 @@ const SKILL_INVENTORY = [
                 name: "Mongoose ODM",
                 level: "Advanced",
                 highlight: true,
-                categoryTag: "ORM"
+                categoryTag: "ODM"
             },
             {
                 name: "PostgreSQL",
@@ -2427,42 +2480,51 @@ const SKILL_INVENTORY = [
                 categoryTag: "ORM"
             },
             {
-                name: "Redis Caching",
+                name: "Redis (In-Memory Caching & Session Sync)",
                 level: "Proficient",
                 highlight: true,
                 categoryTag: "In-Memory"
             },
             {
-                name: "Redux Toolkit",
+                name: "Query Optimization",
                 level: "Advanced",
-                highlight: true,
-                categoryTag: "State"
+                categoryTag: "Database"
             },
             {
-                name: "Zustand & TanStack Query",
+                name: "Compound Indexing",
                 level: "Advanced",
-                highlight: true,
-                categoryTag: "State/Sync"
+                categoryTag: "Database"
             }
         ]
     },
     {
-        name: "DevOps, Cloud & Infrastructure",
+        name: "DevOps, Tools & Infrastructure",
         code: "INV-OPS",
         iconName: "Cloud",
-        description: "Version control workflows, containerization, cloud hosting, and CI/CD pipelines",
+        description: "Version control workflows, containerization, cloud hosting, and environments",
         skills: [
             {
-                name: "Git & GitHub Workflows",
+                name: "Git",
                 level: "Advanced",
                 highlight: true,
                 categoryTag: "VCS"
             },
             {
-                name: "Docker Containers",
+                name: "GitHub",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "VCS"
+            },
+            {
+                name: "Docker",
                 level: "Proficient",
                 highlight: true,
                 categoryTag: "DevOps"
+            },
+            {
+                name: "Postman",
+                level: "Advanced",
+                categoryTag: "API Testing"
             },
             {
                 name: "AWS (S3, EC2 Basics)",
@@ -2471,9 +2533,14 @@ const SKILL_INVENTORY = [
                 categoryTag: "Cloud"
             },
             {
-                name: "Vercel & Render",
+                name: "Vercel",
                 level: "Advanced",
-                categoryTag: "Deployment"
+                categoryTag: "Hosting"
+            },
+            {
+                name: "Render",
+                level: "Advanced",
+                categoryTag: "Hosting"
             },
             {
                 name: "Firebase Hosting & DB",
@@ -2481,14 +2548,14 @@ const SKILL_INVENTORY = [
                 categoryTag: "BaaS"
             },
             {
-                name: "Nginx Proxying",
+                name: "Linux environment",
                 level: "Proficient",
-                categoryTag: "Web Server"
+                categoryTag: "OS"
             }
         ]
     },
     {
-        name: "Languages & Computer Science",
+        name: "Languages & CS Fundamentals",
         code: "INV-CS",
         iconName: "Code2",
         description: "Core programming languages, algorithmic problem solving, and OOP paradigms",
@@ -2511,19 +2578,20 @@ const SKILL_INVENTORY = [
                 categoryTag: "Language"
             },
             {
-                name: "Python",
-                level: "Proficient",
-                categoryTag: "Language"
-            },
-            {
-                name: "C Language",
-                level: "Familiar",
-                categoryTag: "Language"
-            },
-            {
-                name: "Data Structures & OOP",
+                name: "Data Structures & Algorithms",
                 level: "Advanced",
                 highlight: true,
+                categoryTag: "CS Core"
+            },
+            {
+                name: "Object-Oriented Programming (OOP)",
+                level: "Advanced",
+                highlight: true,
+                categoryTag: "CS Core"
+            },
+            {
+                name: "Database Normalization",
+                level: "Advanced",
                 categoryTag: "CS Core"
             }
         ]
@@ -2533,47 +2601,48 @@ const PROJECT_CASE_FILES = [
     {
         id: "ai-resume-builder",
         fileRefNumber: "FILE-CASE // 001-AI",
-        title: "AI Resume Builder & Application Tracker",
-        tagline: "Intelligent ATS Resume Generator with Real-Time Application Pipeline Tracking",
+        title: "AI Resume Builder & Resume Tracker",
+        tagline: "A Fully function Resume Tracker with AI Resume Generation and Tracking",
         category: "Real-Time / AI",
         status: "LIVE SAAS",
-        problem: "Job applicants struggle to tailor resumes for diverse Applicant Tracking Systems (ATS) and lose track of submissions across multi-stage hiring processes.",
-        solution: "Built a full-featured SaaS application that analyzes job descriptions, provides keyword matching suggestions to maximize ATS scores, generates print-ready dynamic PDFs, and tracks applications via an interactive Kanban board.",
-        architecture: "Next.js App Router frontend with React Server Components, Node.js API backend, AI natural-language analysis module, dynamic PDF generation engine, and Vercel edge deployment.",
-        contribution: "Designed end-to-end architecture, dynamic PDF layout generator, ATS scoring algorithm, and drag-and-drop Kanban state pipeline.",
-        result: "Deployed to production with sub-second PDF generation and automated ATS match rate evaluation.",
+        problem: "A Fully function Resume Tracker in which users can create their own resume by filling Resume details and generate their Resume with the Help of AI and store in Database and also track their Resume Changes and Updates as well",
+        solution: "Built a full-stack SaaS platform utilizing Gemini AI API to generate professional resumes, store application state in MongoDB, and track updates seamlessly with Next.js App Router.",
+        architecture: "Next.js (App Router), React.js, TypeScript, Node.js, Tailwind CSS, Gemini API, Vercel, MongoDB",
+        contribution: "Engineered AI generation workflow, resume detail persistence in MongoDB, responsive UI with Tailwind CSS, and edge deployment on Vercel.",
+        result: "Live SaaS with AI-assisted resume generation and real-time revision tracking.",
         techStack: [
-            "Next.js",
+            "Next.js (App Router)",
             "React.js",
+            "TypeScript",
             "Node.js",
             "Tailwind CSS",
-            "AI Integration",
-            "TypeScript",
-            "Vercel"
+            "Gemini API",
+            "Vercel",
+            "MongoDB"
         ],
         imagePath: "/images/project_resume_builder.jpg",
         liveUrl: "https://ai-resume-builder-omega-ochre.vercel.app",
         githubUrl: "https://github.com",
-        metrics: "Instant ATS Keyword Score & Live Kanban Analytics",
+        metrics: "AI Resume Generation & Database Revision Tracking",
         architectureHighlights: [
-            "Dynamic Headless PDF Generation Engine",
-            "Real-Time ATS Keyword Scoring Algorithm",
-            "Application Kanban Pipeline with Drag-and-Drop",
-            "Next.js Hybrid SSR/CSR Optimization"
+            "AI Prompt Engine powered by Gemini API",
+            "Next.js App Router with React Server Components",
+            "MongoDB Database Persistence & Change Tracking",
+            "Responsive UI styled with Tailwind CSS"
         ]
     },
     {
         id: "social-media-platform",
         fileRefNumber: "FILE-CASE // 002-RTS",
-        title: "Real-Time Developer Social Network",
-        tagline: "Full-Stack Collaborative Network with Live WebSockets, Rich Media & Sockets",
+        title: "Real-Time Social Media Application",
+        tagline: "Modern Fullstack Social Media Platform with Redis, Sockets & AWS S3",
         category: "Full Stack",
         status: "LIVE SAAS",
-        problem: "Building a scalable community platform requires low-latency bi-directional data flow for feeds, notifications, likes, and direct messaging without server polling bottlenecks.",
-        solution: "Engineered a comprehensive MERN platform powered by Socket.io room broadcasting, stateless JWT authentication, optimistic UI state rendering, and nested interactive comment trees.",
-        architecture: "React client connected via Socket.io to a clustered Express/Node.js backend with MongoDB replica indexing, token-bucket rate limiting, and Firebase asset hosting.",
-        contribution: "Engineered real-time socket events, optimistic UI state updates for immediate user feedback, JWT auth middleware, and MongoDB schema indexing.",
-        result: "Instant real-time update dispatch under 50ms latency with zero polling overhead.",
+        problem: "Modern Fullstack Social Media Application with all the features of social media and also have Proper Archeture and code Structure as well also used Redis, Socket.io for Real-Time Communication and Many More Features also use AWS S3 for storing images and Videos",
+        solution: "Architected a full-featured social platform with Socket.io real-time feeds, Redis caching layer, AWS S3 media bucket storage, and robust MongoDB indexing.",
+        architecture: "React.js, Node.js, Express.js, MongoDB, Socket.io, Tailwind CSS, Firebase, Redis, AWS S3",
+        contribution: "Built real-time messaging and notifications via Socket.io, Redis caching engine, AWS S3 multi-media upload integration, and structured MVC Express backend.",
+        result: "High-performance real-time social networking platform with cloud media storage.",
         techStack: [
             "React.js",
             "Node.js",
@@ -2581,94 +2650,33 @@ const PROJECT_CASE_FILES = [
             "MongoDB",
             "Socket.io",
             "Tailwind CSS",
-            "Firebase"
+            "Firebase",
+            "Redis",
+            "AWS S3"
         ],
         imagePath: "/images/project_social_media.jpg",
         liveUrl: "https://socialmedia-cbf5f.web.app",
         githubUrl: "https://github.com",
-        metrics: "Bi-Directional Sockets (<50ms) & JWT Token Auth",
+        metrics: "Real-Time WebSockets, Redis Cache & AWS S3 Storage",
         architectureHighlights: [
-            "Socket.io Event-Driven Room Subscriptions",
-            "Stateless JWT Authentication with Refresh Rotation",
-            "Optimistic UI Updates for Instant Feed Engagement",
-            "Hierarchical Comment Tree Schema in MongoDB"
+            "Socket.io Real-Time Event Communication",
+            "Redis In-Memory Caching & Session Sync",
+            "AWS S3 Cloud Media Storage for Images & Videos",
+            "Firebase & MongoDB Hybrid Persistence"
         ]
     },
     {
-        id: "leave-it-management-system",
-        fileRefNumber: "FILE-CASE // 003-ENT",
-        title: "Enterprise Employee, IT & Live Stream Suite",
-        tagline: "High-Concurrency Employee Tracking, Multi-Display Streaming & Leave Management Platform",
-        category: "Enterprise System",
-        status: "ENTERPRISE MODULE",
-        problem: "Enterprise workforce oversight requires synchronous live streaming across multi-monitor workstations and simultaneous independent video recording without crashing client machines.",
-        solution: "Architected a multi-screen screen capture and live streaming engine utilizing WebSockets and lightweight chunked media encoding, coupled with role-based leave approvals and activity logging.",
-        architecture: "React.js dashboard with Redux Toolkit state synchronization, Node.js WebSocket media relay, MongoDB partitioned event log collection, and Express REST microservices.",
-        contribution: "Co-architected the multi-monitor display selector, chunked video recording pipeline, and WebSocket data relay.",
-        result: "Successfully delivered multi-display concurrent streaming at low CPU/memory utilization in enterprise production.",
-        techStack: [
-            "React.js",
-            "Node.js",
-            "Express.js",
-            "WebSockets",
-            "Socket.io",
-            "MongoDB",
-            "Redux Toolkit"
-        ],
-        imagePath: "/images/project_resume_builder.jpg",
-        githubUrl: "https://github.com",
-        metrics: "Multi-Screen Concurrent Video Capture & Low Latency Relay",
-        architectureHighlights: [
-            "Multi-Monitor Desktop Display Capture Pipeline",
-            "Independent Screen Video Recording & Storage Service",
-            "Role-Based Access Control (Admin, Manager, Employee)",
-            "High-Frequency Activity Log Aggregation in MongoDB"
-        ]
-    },
-    {
-        id: "blog-otp-platform",
-        fileRefNumber: "FILE-CASE // 004-SEC",
-        title: "Enterprise Publication & OTP Auth Portal",
-        tagline: "Secure Content Platform with Two-Factor OTP Auth, Markdown CMS & Subscriber Queues",
+        id: "webtech-blog-webapp",
+        fileRefNumber: "FILE-CASE // 003-BLOG",
+        title: "WebTech Blog WebApp",
+        tagline: "Modern Web Application for Blogs with CRUD, Likes, Comments, Saves & OTP Auth",
         category: "Full Stack",
         status: "PRODUCTION DEPLOYED",
-        problem: "Securing technical publication portals with passwordless authentication while providing non-technical authors with a clean Markdown WYSIWYG editor and automated subscriber alerts.",
-        solution: "Implemented time-limited two-factor OTP verification for passwordless login, a full Markdown administrative content manager, and automated subscriber notification queues.",
-        architecture: "React frontend with Markdown renderer, Node.js + Express backend, Mongoose ODM, Nodemailer SMTP email dispatch worker, and Tailwind CSS design.",
-        contribution: "Built OTP cryptographic token generator with expiration countdowns, automated email dispatch pipelines, and role-based editorial dashboards.",
-        result: "Zero-password security friction and automated email delivery upon publication.",
-        techStack: [
-            "React.js",
-            "Node.js",
-            "Express.js",
-            "MongoDB",
-            "Mongoose",
-            "Nodemailer",
-            "Tailwind CSS"
-        ],
-        imagePath: "/images/project_blog_otp.jpg",
-        liveUrl: "https://webtechversion2.web.app",
-        githubUrl: "https://github.com",
-        metrics: "Two-Factor Time-Limited OTP & Automated Email Queue",
-        architectureHighlights: [
-            "Time-Limited Cryptographic OTP Verification Service",
-            "Granular Role-Based Access Control (RBAC)",
-            "Automated Subscriber Email Broadcast Queue",
-            "SEO Dynamic Metadata & OpenGraph Optimization"
-        ]
-    },
-    {
-        id: "productivity-habit-tracker",
-        fileRefNumber: "FILE-CASE // 005-ANL",
-        title: "Productivity & Habit Analytics Engine",
-        tagline: "Data-Driven Habit Tracking with Streak Metrics & Visual Performance Analytics",
-        category: "Full Stack",
-        status: "OPEN SOURCE",
-        problem: "Tracking daily technical goals and habit streaks requires responsive visualizations and persistent offline-resilient synchronization.",
-        solution: "Created an interactive dashboard featuring streak heatmaps, completion statistics, category tagging, and automatic data backup.",
-        architecture: "React.js with Tailwind CSS, Chart.js analytics visualization, Node.js REST API, and MongoDB timeseries tracking.",
-        contribution: "Implemented streak computation logic, interactive analytics heatmaps, and responsive UI components.",
-        result: "Fast, intuitive productivity tracking with zero lag.",
+        problem: "A Modern Web Application for Blogs in which user can perform CURD for blog creation and also build a Like ,comment and Save feature for blog creation and also build a proper login andsignup feature using OTP Verification",
+        solution: "Developed a comprehensive blogging platform with full CRUD capabilities, rich interaction tools (like, comment, bookmark/save), visual chart metrics, and secure OTP-based authentication.",
+        architecture: "React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Chart.js",
+        contribution: "Implemented OTP authentication verification, full CRUD blog pipeline, interactive social engagement features, and Chart.js analytics.",
+        result: "Deployed production blog web application with OTP authentication and analytics.",
         techStack: [
             "React.js",
             "Node.js",
@@ -2677,13 +2685,15 @@ const PROJECT_CASE_FILES = [
             "Tailwind CSS",
             "Chart.js"
         ],
-        imagePath: "/images/project_social_media.jpg",
+        imagePath: "/images/project_blog_otp.jpg",
+        liveUrl: "https://webtechversion2.web.app/",
         githubUrl: "https://github.com",
-        metrics: "Visual Heatmap Analytics & Streak Calculations",
+        metrics: "Secure OTP Login/Signup & Blog Engagement Analytics",
         architectureHighlights: [
-            "Daily Completion Streak Algorithm",
-            "Interactive Chart.js Metric Visualizations",
-            "Optimistic UI Task Updates"
+            "Secure OTP Verification for Login & Signup",
+            "Full CRUD Operations with Markdown Support",
+            "Interactive Like, Comment, and Save Systems",
+            "Chart.js Visual Engagement Analytics"
         ]
     }
 ];
@@ -2694,118 +2704,88 @@ const SYSTEM_BLUEPRINT_NODES = [
         type: "Frontend / Presentation",
         protocol: "HTTPS / WSS",
         iconName: "Monitor",
-        tech: "Next.js 15 / React.js / Tailwind",
-        role: "Server-Side Rendered (SSR) client interface delivering immediate First Contentful Paint (FCP) and interactive real-time dashboards.",
+        tech: "Next.js 14/15 / React.js / TypeScript / Tailwind CSS",
+        role: "Fast, responsive client interface with state handling, server rendering, and real-time live displays.",
         latency: "< 30ms (Edge)",
         details: [
-            "React Server Components for fast static rendering",
-            "Client hydration with Zustand & TanStack Query",
-            "Bi-directional WebSocket connection for real-time live events"
-        ]
-    },
-    {
-        id: "edge-cdn",
-        name: "02. EDGE & CDN",
-        type: "Gateway / Security",
-        protocol: "HTTP/3 / TLS 1.3",
-        iconName: "ShieldCheck",
-        tech: "Cloudflare Edge / Vercel Edge",
-        role: "Global Anycast edge layer handling DDoS protection, SSL termination, and static asset caching worldwide.",
-        latency: "< 15ms (Global)",
-        details: [
-            "Static bundle and image compression caching",
-            "WAF rules and rate limiting for API protection",
-            "Automated SSL/TLS certificate management"
-        ]
-    },
-    {
-        id: "load-balancer",
-        name: "03. REVERSE PROXY",
-        type: "Traffic Distribution",
-        protocol: "TCP / HTTP/2",
-        iconName: "Split",
-        tech: "Nginx / Node Cluster Proxy",
-        role: "Distributes incoming traffic across stateless Node.js worker instances and proxies WebSocket connections without dropping frames.",
-        latency: "< 5ms (Internal)",
-        details: [
-            "Round-robin & IP-hash load distribution",
-            "WebSocket connection upgrade proxying",
-            "Gzip & Brotli response compression"
+            "React component hierarchy with TypeScript type safety",
+            "Optimistic UI updates and responsive Tailwind layouts",
+            "Real-time WebSocket event listeners for streaming"
         ]
     },
     {
         id: "api-cluster",
-        name: "04. API CLUSTER",
+        name: "02. API & SERVER LOGIC",
         type: "Application Server",
         protocol: "REST / JSON",
         iconName: "Server",
         tech: "Node.js / Express.js / TypeScript",
-        role: "Stateless microservice endpoints handling JWT authentication, business logic execution, Zod validation, and database operations.",
+        role: "RESTful API endpoints handling JWT authentication, RBAC authorization, and Zod schema validations.",
         latency: "< 45ms (Execution)",
         details: [
-            "JWT authentication & RBAC authorization middleware",
+            "JWT authentication & Role-Based Access Control (RBAC)",
             "Zod schema validation before database execution",
-            "Modular controller-service-repository pattern"
+            "Modular controller-service-route architecture"
         ]
     },
     {
         id: "socket-engine",
-        name: "05. SOCKET ENGINE",
+        name: "03. REAL-TIME ENGINE",
         type: "Real-Time Bus",
         protocol: "WebSockets / Socket.io",
         iconName: "Radio",
-        tech: "Socket.io / Redis Adapter",
-        role: "Bi-directional event engine broadcasting live multi-display video streams, chat messages, notifications, and room events.",
+        tech: "Socket.io / WebSockets",
+        role: "Bi-directional event engine broadcasting live multi-display video streams, chat messages, and room events.",
         latency: "< 25ms (Live Sync)",
         details: [
-            "Room-based topic multiplexing and dispatch",
-            "Heartbeat ping-pong connection health monitoring",
-            "Redis Pub/Sub adapter for multi-instance scaling"
+            "Live multi-monitor streaming pipeline",
+            "Real-time chat and activity event broadcasting",
+            "Independent multi-screen video recording support"
         ]
     },
     {
         id: "redis-cache",
-        name: "06. IN-MEMORY CACHE",
-        type: "Cache & Pub/Sub",
+        name: "04. IN-MEMORY CACHE",
+        type: "Cache & Session",
         protocol: "RESP (TCP)",
         iconName: "Zap",
         tech: "Redis In-Memory Key-Value",
-        role: "Sub-millisecond caching for frequent queries, rate-limit counters, session verification, and Socket.io cluster synchronization.",
+        role: "Sub-millisecond caching for frequent queries, session verification, and Socket.io state synchronization.",
         latency: "< 2ms (RAM)",
         details: [
-            "TTL-based cache invalidation for hot API endpoints",
-            "Token-bucket rate limiting to prevent abuse",
-            "Fast pub/sub event bus across server processes"
+            "In-memory caching for high-frequency queries",
+            "Session verification and rate limit tracking",
+            "Fast data synchronization across services"
         ]
     },
     {
         id: "primary-db",
-        name: "07. PRIMARY DATABASE",
+        name: "05. PRIMARY DATABASE",
         type: "Persistent Storage",
         protocol: "Mongo Wire / PostgreSQL",
         iconName: "Database",
-        tech: "MongoDB / Mongoose / PostgreSQL",
-        role: "ACID-compliant document and relational storage with compound indexing for high-frequency activity logs and user records.",
+        tech: "MongoDB / Mongoose ODM / PostgreSQL / Prisma",
+        role: "ACID-compliant document and relational storage with compound indexing and query optimization.",
         latency: "< 10ms (Indexed)",
         details: [
             "Compound indexing on frequently filtered fields",
-            "Connection pooling with automated retry handlers",
-            "Schema-level validation and automated backups"
+            "Mongoose schema validation and model relationships",
+            "Query optimization for activity logs and user records"
         ]
     },
     {
-        id: "worker-queue",
-        name: "08. WORKER & QUEUES",
-        type: "Async Jobs",
-        protocol: "Background Queue",
-        iconName: "Cpu",
-        tech: "BullMQ / Nodemailer / S3 Storage",
-        role: "Offloads heavy tasks (email OTP dispatches, video encoding, analytics aggregations, PDF generations) from the main API thread.",
-        latency: "Async Background",
+        id: "cloud-storage",
+        name: "06. CLOUD & DEVOPS",
+        type: "Cloud Infrastructure",
+        protocol: "HTTPS / S3 API",
+        iconName: "Cloud",
+        tech: "AWS S3 / Docker / Vercel / Render / Firebase",
+        role: "Cloud asset storage, containerized environments, and automated continuous deployments.",
+        latency: "Global Cloud CDN",
         details: [
-            "Asynchronous email OTP notifications via SMTP",
-            "Background video chunk encoding and cloud storage",
-            "Periodic metric rollups and health telemetry"
+            "AWS S3 for secure media image and video storage",
+            "Docker containerization and Git/GitHub workflows",
+            "Vercel and Render for production hosting and deployments"
         ]
     }
 ];
@@ -2813,97 +2793,64 @@ const DEVELOPER_JOURNEY = [
     {
         id: "step-1",
         code: "PHASE // 01",
-        phase: "Foundations & Computer Science",
-        title: "BCA at Amity University & Core Programming",
-        timeline: "2021 – 2024",
-        iconName: "GraduationCap",
-        keyFocus: "Data Structures & Algorithms, Object-Oriented Programming (Java, C, Python), Relational Databases, and Computer Science fundamentals.",
+        phase: "Certification & Foundations",
+        title: "Full Stack Web Development Certification",
+        timeline: "2023 — 2024",
+        iconName: "Award",
+        keyFocus: "Get Familier With Full stack web development Through a 6 months Certification cource",
         skillsAcquired: [
-            "C",
-            "Java",
-            "Python",
-            "Data Structures",
-            "Database Design",
-            "OOP Principles"
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "React.js",
+            "Node.js",
+            "Express.js",
+            "MongoDB"
         ],
         statusBadge: "COMPLETED"
     },
     {
         id: "step-2",
         code: "PHASE // 02",
-        phase: "Modern Web & MERN Mastery",
-        title: "Full-Stack Ecosystem Mastery",
-        timeline: "2023 – 2024",
-        iconName: "Code2",
-        keyFocus: "Deep dive into React component lifecycles, Node.js asynchronous I/O, Express middleware architectures, MongoDB document modeling, and Tailwind CSS.",
+        phase: "Academic & Full Stack Mastery",
+        title: "BCA at Amity University & MERN Mastery",
+        timeline: "2023 — 2026",
+        iconName: "GraduationCap",
+        keyFocus: "Graduation with BCA Degree and also Full Stack Web Development mastery. Deep dive into React.js, Node.js, Express, MongoDB, RESTful APIs, and Tailwind CSS.",
         skillsAcquired: [
-            "React.js",
-            "Node.js",
-            "Express.js",
-            "MongoDB",
+            "BCA Degree",
+            "MERN Stack",
+            "RESTful APIs",
             "Tailwind CSS",
-            "REST APIs"
+            "Data Structures",
+            "Database Normalization"
         ],
-        statusBadge: "CERTIFIED"
+        statusBadge: "DEGREE (2026)"
     },
     {
         id: "step-3",
         code: "PHASE // 03",
-        phase: "Industry Internship & Impact",
-        title: "Frontend Developer Intern at iDESIGN.market",
-        timeline: "Apr 2024 – Jul 2024",
-        iconName: "Building2",
-        keyFocus: "Built commercial React interfaces boosting user session engagement by +25%. Integrated complex REST APIs with optimistic client state updates and robust error boundaries.",
-        skillsAcquired: [
-            "React Optimization",
-            "JWT Auth",
-            "REST Integration",
-            "Redux State",
-            "Agile Sprints"
-        ],
-        statusBadge: "DELIVERED (+25%)"
-    },
-    {
-        id: "step-4",
-        code: "PHASE // 04",
-        phase: "Production Enterprise Engineering",
-        title: "Assistant Software Developer at Optimize Innovation",
-        timeline: "Sep 2025 – Present",
+        phase: "Current Production & System Design",
+        title: "Advanced System Design & Industry Role",
+        timeline: "2026 (Current)",
         iconName: "Briefcase",
-        keyFocus: "Architected multi-monitor live streaming and screen video recording engines. Handled high-frequency activity event logging, WebSockets synchronization, and enterprise Employee Management platforms.",
+        keyFocus: "Actively learning advanced System Design, distributed architectures, Next.js 15, and competitive problem-solving in DSA.and Also Doing a Job as well",
         skillsAcquired: [
+            "Live Streaming",
             "WebSockets",
-            "Socket.io",
-            "Live Screen Streaming",
-            "Multi-Screen Video Capture",
-            "MongoDB Indexing"
-        ],
-        statusBadge: "CURRENT PRODUCTION ROLE"
-    },
-    {
-        id: "step-5",
-        code: "PHASE // 05",
-        phase: "Next Frontier & Scalability",
-        title: "Distributed Systems & Next-Gen Real-Time Apps",
-        timeline: "Current Focus",
-        iconName: "Sparkles",
-        keyFocus: "Designing ultra-low-latency distributed systems, Next.js 15 App Router hybrid architectures, TypeScript end-to-end type safety, Redis caching layers, and scalable cloud deployments.",
-        skillsAcquired: [
-            "Distributed Architecture",
+            "Multi-Screen Capture",
+            "System Design",
             "Next.js 15",
-            "TypeScript / Zod",
-            "Redis",
-            "Docker",
-            "System Design"
+            "Redis"
         ],
-        statusBadge: "ACTIVE MISSION"
+        statusBadge: "ACTIVE PRODUCTION ROLE"
     }
 ];
 const PROJECTS = PROJECT_CASE_FILES.map(_c = (p)=>({
         id: p.id,
         title: p.title,
         tagline: p.tagline,
-        description: p.problem + " " + p.solution,
+        description: p.problem,
         category: p.category,
         techStack: p.techStack,
         features: p.architectureHighlights,
@@ -2933,7 +2880,7 @@ _c3 = EXPERIENCES;
 const STATS = [
     {
         label: "Production Experience",
-        value: "1.5+",
+        value: "1",
         unit: "Years"
     },
     {
@@ -2942,14 +2889,14 @@ const STATS = [
         unit: "Boost"
     },
     {
-        label: "Production Projects",
-        value: "5+",
-        unit: "Apps"
+        label: "Primary Stack",
+        value: "MERN",
+        unit: "Stack"
     },
     {
         label: "Amity University",
         value: "BCA",
-        unit: "Graduate"
+        unit: "2026"
     }
 ];
 const SKILL_CATEGORIES = SKILL_INVENTORY.map(_c4 = (c)=>({
@@ -2963,18 +2910,18 @@ const SKILL_CATEGORIES = SKILL_INVENTORY.map(_c4 = (c)=>({
 _c5 = SKILL_CATEGORIES;
 const ARCHITECTURE_PRINCIPLES = [
     {
-        title: "Modular Micro-Services & Clean APIs",
-        description: "Decoupled domain handlers with strict Zod contracts and stateless JWT authentication.",
+        title: "Clean APIs & Schema Validation",
+        description: "RESTful architecture with JWT authentication, RBAC authorization, and Zod validation.",
         icon: "Layers"
     },
     {
-        title: "Low-Latency Event Streaming",
-        description: "WebSocket / Socket.io architectures with room multiplexing and multi-screen streaming.",
+        title: "Real-Time Streaming & WebSockets",
+        description: "Low-latency Socket.io pipelines for live multi-screen streaming and recording.",
         icon: "Radio"
     },
     {
-        title: "Resilient Data Persistence",
-        description: "Compound indexing in MongoDB, ACID relational schemas, and Redis caching.",
+        title: "Optimized Persistence & Caching",
+        description: "MongoDB compound indexing, Redis caching, and AWS S3 cloud media storage.",
         icon: "Database"
     }
 ];

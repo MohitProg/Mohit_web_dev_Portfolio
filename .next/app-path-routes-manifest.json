@@ -1,6 +1,7 @@
 {
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
+  "/icon.jpeg/route": "/icon.jpeg",
   "/page": "/",
   "/resume/page": "/resume"
 }

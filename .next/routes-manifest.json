@@ -42,6 +42,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/icon.jpeg",
+      "regex": "^/icon\\.jpeg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.jpeg(?:/)?$"
+    },
+    {
       "page": "/resume",
       "regex": "^/resume(?:/)?$",
       "routeKeys": {},

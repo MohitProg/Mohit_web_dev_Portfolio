@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 export default function Home() {
@@ -10,6 +10,35 @@ export default function Home() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const hasDarkClass = document.documentElement.classList.contains('dark');
+    const storedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const activeDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark) || hasDarkClass;
+
+    setIsDarkMode(activeDark);
+    if (activeDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDarkMode;
+    setIsDarkMode(nextDark);
+    if (nextDark) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,16 +53,26 @@ export default function Home() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto bg-white border border-[#333333] p-6 sm:p-10 shadow-xs text-[#111111]">
-      
+    <div className="max-w-4xl lg:max-w-5xl mx-auto bg-white border border-[#333333] p-6 sm:p-10 lg:p-12 shadow-xs text-[#111111]">
+
       {/* Top Header */}
-      <header className="border-b border-[#333333] pb-4 mb-4">
-        <h1 className="text-2xl sm:text-3xl font-mono font-bold tracking-tight text-black m-0">
-          MOHIT SHARMA
-        </h1>
-        <p className="font-mono text-sm text-[#444444] mt-1 mb-0 font-bold">
-          Full Stack MERN Developer • Assistant Software Developer
-        </p>
+      <header className="border-b border-[#333333] pb-4 mb-4 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-mono font-bold tracking-tight text-black m-0">
+            MOHIT SHARMA
+          </h1>
+          <p className="font-mono text-sm text-[#444444] mt-1 mb-0 font-bold">
+            Full Stack MERN Developer • Assistant Software Developer
+          </p>
+        </div>
+        <button
+          onClick={toggleTheme}
+          type="button"
+          aria-label="Toggle Dark and Light Theme"
+          className="retro-btn text-xs font-mono font-bold whitespace-nowrap self-start sm:self-auto cursor-pointer"
+        >
+          {mounted ? (isDarkMode ? '☀️ [ LIGHT MODE ]' : '🌙 [ DARK MODE ]') : '[ THEME ]'}
+        </button>
       </header>
 
       {/* Navigation Menu */}
@@ -52,7 +91,7 @@ export default function Home() {
       <section id="home" className="mb-8">
         <div className="retro-box-subtle">
           <p className="text-base font-semibold m-0 text-black">
-            “I’m a Full Stack Developer focused on building practical web applications using modern JavaScript technologies.”
+            “I’m a Full Stack Developer focused on building practical web applications using modern web technologies.”
           </p>
         </div>
 
@@ -61,7 +100,7 @@ export default function Home() {
             <strong>• Location:</strong> Delhi, India
           </div>
           <div>
-            <strong>• Experience:</strong> 1.5+ Years (Production)
+            <strong>• Experience:</strong> 1 Years (Production)
           </div>
           <div>
             <strong>• Current Role:</strong> Assistant Software Developer
@@ -73,7 +112,7 @@ export default function Home() {
             <strong>• Primary Stack:</strong> MERN + TypeScript
           </div>
           <div>
-            <strong>• Education:</strong> BCA, Amity University (2024)
+            <strong>• Education:</strong> BCA, Amity University (2026)
           </div>
           <div className="sm:col-span-2">
             <strong>• Status:</strong> Open to Software Engineering Roles & Opportunities
@@ -95,7 +134,7 @@ export default function Home() {
       <section id="about" className="mb-8">
         <h2>ABOUT ME</h2>
         <p>
-          Hello! My name is <strong>Mohit Sharma</strong>. I am a Full Stack Developer based in Delhi, India. I hold a Bachelor of Computer Applications (BCA) degree from Amity University and have 1.5+ years of professional software engineering experience.
+          Hello! My name is <strong>Mohit Sharma</strong>. I am a Full Stack Developer based in Delhi, India. I hold a Bachelor of Computer Applications (BCA) degree from Amity University and have 1 years of professional software engineering experience.
         </p>
         <p>
           Currently, I work as an <strong>Assistant Software Developer at Optimize Innovation</strong>. In my day-to-day work, I build real-time streaming modules, multi-monitor video capture pipelines, and scalable administrative features for an enterprise Employee Management platform. Prior to this, I completed a frontend engineering internship at <strong>iDESIGN.market</strong>, where I optimized React interfaces and helped increase user session engagement by 25%.
@@ -121,7 +160,7 @@ export default function Home() {
         </p>
 
         <div className="space-y-4 text-sm">
-          
+
           <div className="p-3 border border-[#dddddd] bg-[#fafaf8]">
             <h3 className="font-mono text-xs font-bold text-black uppercase m-0 mb-1">
               Frontend Development:
@@ -154,7 +193,7 @@ export default function Home() {
               DevOps, Tools & Infrastructure:
             </h3>
             <p className="m-0">
-              Git, GitHub, Docker, Postman, AWS (S3, EC2 Basics), Vercel, Render, Firebase Hosting & DB, Nginx basics, Linux environment.
+              Git, GitHub, Docker, Postman, AWS (S3, EC2 Basics), Vercel, Render, Firebase Hosting & DB, Linux environment.
             </p>
           </div>
 
@@ -163,7 +202,7 @@ export default function Home() {
               Languages & CS Fundamentals:
             </h3>
             <p className="m-0">
-              JavaScript, TypeScript, Java, Python, C, Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Normalization.
+              JavaScript, TypeScript, Java, Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Normalization.
             </p>
           </div>
 
@@ -198,15 +237,11 @@ export default function Home() {
                 Engineered an independent <strong>Multi-Screen Video Recording pipeline</strong> to capture, encode, and securely store multi-monitor employee activity without degrading client system performance.
               </li>
               <li>
-                Built real-time WebSockets and REST APIs for bi-directional data synchronization, live notifications, and granular employee activity logs.
+                Built real-time WebSockets and REST APIs for bi-directional data synchronization,live connections
               </li>
-              <li>
-                Optimized MongoDB schema indexing strategies to reliably process high-frequency activity event logs.
-              </li>
+
             </ul>
-            <p className="font-mono text-xs text-[#555555] mt-2 mb-0">
-              <strong>Tech:</strong> React.js, Node.js, Express.js, WebSockets, Socket.io, MongoDB, Redux Toolkit, REST APIs
-            </p>
+
           </div>
 
           {/* Job 2 */}
@@ -233,9 +268,7 @@ export default function Home() {
                 Collaborated with senior engineers on code reviews, Git workflows, and API specifications.
               </li>
             </ul>
-            <p className="font-mono text-xs text-[#555555] mt-2 mb-0">
-              <strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Git
-            </p>
+
           </div>
 
           {/* Job 3 */}
@@ -262,9 +295,7 @@ export default function Home() {
                 Contributed to a collaborative social platform with secure JWT-based authentication flows.
               </li>
             </ul>
-            <p className="font-mono text-xs text-[#555555] mt-2 mb-0">
-              <strong>Tech:</strong> React.js, Tailwind CSS, JavaScript (ES6+), REST APIs, JWT Auth, Redux
-            </p>
+
           </div>
 
         </div>
@@ -284,13 +315,13 @@ export default function Home() {
           {/* Project 1 */}
           <div className="p-4 border border-[#cccccc] bg-[#fafaf8]">
             <h3 className="font-mono text-base font-bold text-black m-0">
-              1. AI Resume Builder & Application Tracker
+              1. AI Resume Builder & Resume Tracker
             </h3>
             <p className="text-sm text-[#222222] my-2">
-              A full-featured SaaS web application that analyzes job descriptions, provides keyword matching suggestions to maximize ATS scores, generates print-ready dynamic PDFs, and tracks job applications via an interactive drag-and-drop Kanban board.
+              A Fully function Resume Tracker in which users can create their own resume by filling Resume details and generate their Resume with the Help of AI and store in Database and also track their Resume Changes and Updates as well
             </p>
             <p className="font-mono text-xs text-[#444444] my-2">
-              <strong>Tech:</strong> Next.js (App Router), React.js, TypeScript, Node.js, Tailwind CSS, AI Keyword Evaluation, Vercel
+              <strong>Tech:</strong> Next.js (App Router), React.js, TypeScript, Node.js, Tailwind CSS, Gemini API, Vercel, MongoDB
             </p>
             <div className="flex gap-3 text-xs font-mono pt-1">
               <a href="https://ai-resume-builder-omega-ochre.vercel.app" target="_blank" rel="noreferrer" className="retro-btn">
@@ -305,13 +336,13 @@ export default function Home() {
           {/* Project 2 */}
           <div className="p-4 border border-[#cccccc] bg-[#fafaf8]">
             <h3 className="font-mono text-base font-bold text-black m-0">
-              2. Real-Time Developer Social Network
+              2. Real-Time Social Media Application
             </h3>
             <p className="text-sm text-[#222222] my-2">
-              A scalable community web platform featuring real-time feed updates and notifications via Socket.io, direct messaging, stateless JWT authentication with token rotation, optimistic UI state rendering, and nested interactive comment trees.
+              Modern Fullstack Social Media Application with all the features of social media and also have Proper Archeture and code Structure as well also used Redis, Socket.io for Real-Time Communication and Many More Features also use AWS S3 for storing images and Videos
             </p>
             <p className="font-mono text-xs text-[#444444] my-2">
-              <strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB, Socket.io, Tailwind CSS, Firebase
+              <strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB, Socket.io, Tailwind CSS, Firebase, Redis, AWS S3
             </p>
             <div className="flex gap-3 text-xs font-mono pt-1">
               <a href="https://socialmedia-cbf5f.web.app" target="_blank" rel="noreferrer" className="retro-btn">
@@ -323,57 +354,22 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Project 3 */}
-          <div className="p-4 border border-[#cccccc] bg-[#fafaf8]">
-            <h3 className="font-mono text-base font-bold text-black m-0">
-              3. Enterprise Employee, IT & Live Stream Suite
-            </h3>
-            <p className="text-sm text-[#222222] my-2">
-              An enterprise platform module that performs concurrent multi-monitor desktop live streaming and independent screen video recording. Includes role-based leave approvals, granular activity logging, and administrative oversight dashboards.
-            </p>
-            <p className="font-mono text-xs text-[#444444] my-2">
-              <strong>Tech:</strong> React.js, Node.js, Express.js, WebSockets, Socket.io, MongoDB, Redux Toolkit, REST APIs
-            </p>
-            <div className="flex gap-3 text-xs font-mono pt-1">
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="retro-btn">
-                [ GitHub Repository ]
-              </a>
-            </div>
-          </div>
-
-          {/* Project 4 */}
-          <div className="p-4 border border-[#cccccc] bg-[#fafaf8]">
-            <h3 className="font-mono text-base font-bold text-black m-0">
-              4. Enterprise Publication & OTP Auth Portal
-            </h3>
-            <p className="text-sm text-[#222222] my-2">
-              A secure publishing portal featuring passwordless two-factor OTP verification for author logins, a full Markdown content editor, automated subscriber email broadcast queues, and SEO-optimized dynamic metadata.
-            </p>
-            <p className="font-mono text-xs text-[#444444] my-2">
-              <strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB, Mongoose, Nodemailer, Tailwind CSS
-            </p>
-            <div className="flex gap-3 text-xs font-mono pt-1">
-              <a href="https://webtechversion2.web.app" target="_blank" rel="noreferrer" className="retro-btn">
-                [ Live Demo ]
-              </a>
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="retro-btn">
-                [ GitHub ]
-              </a>
-            </div>
-          </div>
 
           {/* Project 5 */}
           <div className="p-4 border border-[#cccccc] bg-[#fafaf8]">
             <h3 className="font-mono text-base font-bold text-black m-0">
-              5. Productivity & Habit Analytics Engine
+              WebTech Blog WebApp
             </h3>
             <p className="text-sm text-[#222222] my-2">
-              A goal-tracking web application featuring daily streak computation algorithms, interactive completion heatmaps, category tagging, and persistent analytics tracking.
+              A Modern Web Application for Blogs in which user can perform CURD for blog creation and also build a Like ,comment and Save feature for blog creation and also build a proper login andsignup feature using OTP Verification
             </p>
             <p className="font-mono text-xs text-[#444444] my-2">
               <strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Chart.js
             </p>
             <div className="flex gap-3 text-xs font-mono pt-1">
+              <a href="https://webtechversion2.web.app/" target="_blank" rel="noreferrer" className="retro-btn">
+                [ Live Demo ]
+              </a>
               <a href="https://github.com" target="_blank" rel="noreferrer" className="retro-btn">
                 [ GitHub Repository ]
               </a>
@@ -394,19 +390,14 @@ export default function Home() {
 
         <div className="space-y-3 font-mono text-sm">
           <div className="p-2.5 border-b border-[#eeeeee]">
-            <strong>2021 — 2024:</strong> BCA Degree at Amity University, Delhi. Built strong computer science fundamentals: Data Structures, OOP, C, Java, Python, and Relational Databases.
+            <strong>2023 — 2024:</strong> Get Familier With Full stack web development Through a 6 months Certification cource
           </div>
           <div className="p-2.5 border-b border-[#eeeeee]">
-            <strong>2023 — 2024:</strong> Full Stack Web Development mastery. Deep dive into React.js, Node.js, Express, MongoDB, RESTful APIs, and Tailwind CSS.
+            <strong>2023 — 2026:</strong> Graduation with BCA Degree and also Full Stack Web Development mastery. Deep dive into React.js, Node.js, Express, MongoDB, RESTful APIs, and Tailwind CSS.
           </div>
-          <div className="p-2.5 border-b border-[#eeeeee]">
-            <strong>2024:</strong> Frontend Developer Internship at iDESIGN.market. Built high-traffic React interfaces, integrated JWT auth, and increased user session engagement by +25%.
-          </div>
-          <div className="p-2.5 border-b border-[#eeeeee]">
-            <strong>2025 — Present:</strong> Assistant Software Developer at Optimize Innovation. Built production multi-monitor live streaming engines, multi-screen video recording, and high-concurrency activity logging systems.
-          </div>
+
           <div className="p-2.5">
-            <strong>2026 (Current):</strong> Actively learning advanced System Design, distributed architectures, Next.js 15, and competitive problem-solving in DSA.
+            <strong>2026 (Current):</strong> Actively learning advanced System Design, distributed architectures, Next.js 15, and competitive problem-solving in DSA.and Also Doing a Job as well
           </div>
         </div>
       </section>
@@ -449,7 +440,7 @@ export default function Home() {
         {/* Contact Form */}
         <fieldset className="retro-fieldset mt-6">
           <legend className="retro-legend">Send a Message</legend>
-          
+
           <form onSubmit={handleSubmit} className="space-y-3 text-sm">
             <div>
               <label className="block font-mono text-xs font-bold mb-1">
