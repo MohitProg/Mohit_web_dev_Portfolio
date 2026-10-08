@@ -111,7 +111,7 @@ export default function ResumePage() {
               className="flex items-center gap-1 hover:underline text-blue-700 dark:text-blue-400 print:text-slate-700 font-semibold"
             >
               <Globe className="w-3.5 h-3.5 text-slate-500" />
-              webtechversion2.web.app ↗
+              Portfolio ↗
             </a>
           </div>
         </header>
@@ -179,7 +179,7 @@ export default function ResumePage() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 print:hidden">
+                  {/* <div className="flex items-center gap-2 print:hidden">
                     {proj.liveUrl && (
                       <a
                         href={proj.liveUrl}
@@ -200,7 +200,7 @@ export default function ResumePage() {
                         [ GitHub ↗ ]
                       </a>
                     )}
-                  </div>
+                  </div> */}
                 </div>
                 <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed print:text-slate-800 m-0">
                   {proj.problem}

@@ -214,7 +214,7 @@ function ResumePage() {
                                                 lineNumber: 113,
                                                 columnNumber: 15
                                             }, this),
-                                            "webtechversion2.web.app ↗"
+                                            "Portfolio ↗"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/resume/page.tsx",
@@ -369,95 +369,62 @@ function ResumePage() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 print:text-black",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center gap-2 flex-wrap",
-                                                        children: [
-                                                            proj.liveUrl || proj.githubUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                                href: proj.liveUrl || proj.githubUrl,
-                                                                target: "_blank",
-                                                                rel: "noreferrer",
-                                                                className: "hover:underline hover:text-blue-600 dark:hover:text-blue-400 text-slate-900 dark:text-slate-100 print:text-black font-mono font-bold transition-colors inline-flex items-center gap-1 cursor-pointer",
-                                                                title: `Open ${proj.title}`,
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        children: proj.title
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/app/resume/page.tsx",
-                                                                        lineNumber: 171,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$external$2d$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ExternalLink$3e$__["ExternalLink"], {
-                                                                        className: "w-3 h-3 text-slate-400 dark:text-slate-500 inline print:hidden"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/app/resume/page.tsx",
-                                                                        lineNumber: 172,
-                                                                        columnNumber: 25
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 164,
-                                                                columnNumber: 23
-                                                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-mono",
-                                                                children: proj.title
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 175,
-                                                                columnNumber: 23
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-normal text-xs text-slate-500 dark:text-slate-400 print:text-slate-500 font-mono",
-                                                                children: [
-                                                                    "(",
-                                                                    proj.techStack.slice(0, 4).join(', '),
-                                                                    ")"
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 177,
-                                                                columnNumber: 21
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 162,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center gap-2 print:hidden",
-                                                        children: [
-                                                            proj.liveUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                                href: proj.liveUrl,
-                                                                target: "_blank",
-                                                                rel: "noreferrer",
-                                                                className: "retro-btn text-[11px] py-0.5 px-2 font-mono font-semibold text-blue-700 dark:text-blue-400 hover:text-blue-900 inline-flex items-center gap-1",
-                                                                children: "[ Live Preview ↗ ]"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 184,
-                                                                columnNumber: 23
-                                                            }, this),
-                                                            proj.githubUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                                href: proj.githubUrl,
-                                                                target: "_blank",
-                                                                rel: "noreferrer",
-                                                                className: "retro-btn text-[11px] py-0.5 px-2 font-mono font-semibold inline-flex items-center gap-1",
-                                                                children: "[ GitHub ↗ ]"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/app/resume/page.tsx",
-                                                                lineNumber: 194,
-                                                                columnNumber: 23
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/app/resume/page.tsx",
-                                                        lineNumber: 182,
-                                                        columnNumber: 19
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-2 flex-wrap",
+                                                    children: [
+                                                        proj.liveUrl || proj.githubUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                                            href: proj.liveUrl || proj.githubUrl,
+                                                            target: "_blank",
+                                                            rel: "noreferrer",
+                                                            className: "hover:underline hover:text-blue-600 dark:hover:text-blue-400 text-slate-900 dark:text-slate-100 print:text-black font-mono font-bold transition-colors inline-flex items-center gap-1 cursor-pointer",
+                                                            title: `Open ${proj.title}`,
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    children: proj.title
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/app/resume/page.tsx",
+                                                                    lineNumber: 171,
+                                                                    columnNumber: 25
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$external$2d$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ExternalLink$3e$__["ExternalLink"], {
+                                                                    className: "w-3 h-3 text-slate-400 dark:text-slate-500 inline print:hidden"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/app/resume/page.tsx",
+                                                                    lineNumber: 172,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/app/resume/page.tsx",
+                                                            lineNumber: 164,
+                                                            columnNumber: 23
+                                                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "font-mono",
+                                                            children: proj.title
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/app/resume/page.tsx",
+                                                            lineNumber: 175,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "font-normal text-xs text-slate-500 dark:text-slate-400 print:text-slate-500 font-mono",
+                                                            children: [
+                                                                "(",
+                                                                proj.techStack.slice(0, 4).join(', '),
+                                                                ")"
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/app/resume/page.tsx",
+                                                            lineNumber: 177,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/app/resume/page.tsx",
+                                                    lineNumber: 162,
+                                                    columnNumber: 19
+                                                }, this)
+                                            }, void 0, false, {
                                                 fileName: "[project]/src/app/resume/page.tsx",
                                                 lineNumber: 161,
                                                 columnNumber: 17
@@ -744,7 +711,7 @@ const PERSONAL_INFO = {
     email: "mohit.sharma327043@gmail.com",
     phone: "+91-9625184227",
     location: "Delhi, India",
-    blogUrl: "https://webtechversion2.web.app",
+    blogUrl: "https://mohit-web-dev-portfolio-9vmu.vercel.app/",
     githubUrl: "https://github.com",
     linkedinUrl: "https://linkedin.com",
     availability: "Open to Software Engineering Roles & Opportunities",
@@ -1202,11 +1169,10 @@ const PROJECT_CASE_FILES = [
         status: "LIVE SAAS",
         problem: "A Fully function Resume Tracker in which users can create their own resume by filling Resume details and generate their Resume with the Help of AI and store in Database and also track their Resume Changes and Updates as well",
         solution: "Built a full-stack SaaS platform utilizing Gemini AI API to generate professional resumes, store application state in MongoDB, and track updates seamlessly with Next.js App Router.",
-        architecture: "Next.js (App Router), React.js, TypeScript, Node.js, Tailwind CSS, Gemini API, Vercel, MongoDB",
+        architecture: "React.js, TypeScript, Node.js, Tailwind CSS, Gemini API, Vercel, MongoDB",
         contribution: "Engineered AI generation workflow, resume detail persistence in MongoDB, responsive UI with Tailwind CSS, and edge deployment on Vercel.",
         result: "Live SaaS with AI-assisted resume generation and real-time revision tracking.",
         techStack: [
-            "Next.js (App Router)",
             "React.js",
             "TypeScript",
             "Node.js",
@@ -1239,10 +1205,10 @@ const PROJECT_CASE_FILES = [
         contribution: "Built real-time messaging and notifications via Socket.io, Redis caching engine, AWS S3 multi-media upload integration, and structured MVC Express backend.",
         result: "High-performance real-time social networking platform with cloud media storage.",
         techStack: [
-            "React.js",
+            "Next.js",
             "Node.js",
             "Express.js",
-            "MongoDB",
+            "PostgreSQL",
             "Socket.io",
             "Tailwind CSS",
             "Firebase",
