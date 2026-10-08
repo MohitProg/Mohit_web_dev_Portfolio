@@ -4,17 +4,18 @@
 
 /* ==========================================================================
    CLASSIC & RETRO PERSONAL DEVELOPER WEBPAGE STYLES
-   With Modern Crisp Typography (JetBrains Mono & Inter)
-   and Seamless Light & Dark Theme Support
+   With Modern Crisp Typography (JetBrains Mono & Inter),
+   Subtle Engineering Blueprint Dot Grid, and Seamless Dark/Light Themes
    ========================================================================== */
 
 :root {
   --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', Consolas, monospace;
 
-  --bg-page: #f8f8f6;
+  --bg-page: #f6f6f2;
   --bg-container: #ffffff;
   --bg-card: #fafaf8;
+  --grid-dot: rgba(0, 0, 0, 0.07);
   --text-main: #1a1a1a;
   --text-heading: #0a0a0a;
   --text-muted: #555555;
@@ -38,9 +39,10 @@
 }
 
 html.dark {
-  --bg-page: #0d1117;
+  --bg-page: #0b0f15;
   --bg-container: #161b22;
   --bg-card: #1f242c;
+  --grid-dot: rgba(255, 255, 255, 0.05);
   --text-main: #e6edf3;
   --text-heading: #f0f6fc;
   --text-muted: #8b949e;
@@ -65,7 +67,7 @@ html.dark {
 
 @layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
     background-color: var(--bg-page);
     color: var(--text-main);
     font-family: var(--font-sans);
@@ -79,11 +81,14 @@ html.dark {
 
   body {
     background-color: var(--bg-page);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
     color: var(--text-main);
     margin: 0;
     padding: 20px 10px 60px 10px;
     font-family: var(--font-sans);
     transition: background-color 0.15s ease, color 0.15s ease;
+    min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -105,6 +110,9 @@ html.dark {
     border-bottom: 1px solid var(--border-dark);
     padding-bottom: 5px;
     margin-top: 1.8em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   h3 {
@@ -229,6 +237,17 @@ legend.retro-legend {
   background-color: var(--bg-container);
   border: 1px solid var(--border-dark);
   color: var(--text-heading);
+}
+
+/* Code Marker Tag */
+.code-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background-color: var(--accent-box);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
