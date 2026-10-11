@@ -79,83 +79,7 @@ export default function Home() {
   return (
     <div className="relative min-h-screen">
 
-      {/* ==========================================================================
-          LEFT SIDE AMBIENT DEV GUTTER (Visible on Wide Displays)
-          ========================================================================== */}
-      <aside
-        aria-hidden="true"
-        className="hidden 2xl:flex fixed left-6 top-1/2 -translate-y-1/2 flex-col gap-5 font-mono text-[11px] text-[#666666] dark:text-[#8b949e] select-none pointer-events-none z-10"
-      >
-        <div className="flex items-center gap-1.5 opacity-60">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-          <span className="font-bold text-emerald-600 dark:text-emerald-400">DEV.RUNNING</span>
-        </div>
 
-        <div className="space-y-1.5 border-l border-[#cccccc] dark:border-[#30363d] pl-3">
-          <div className="opacity-70">/* ENV_VARS */</div>
-          <div><span className="opacity-50">STACK:</span> MERN + TS</div>
-          <div><span className="opacity-50">SOCKETS:</span> LIVE_WS</div>
-          <div><span className="opacity-50">LOC:</span> DELHI_IN</div>
-          <div><span className="opacity-50">STATUS:</span> OPEN_2026</div>
-        </div>
-
-        <div className="space-y-2 opacity-35 text-xs">
-          <div>&#123; const developer = &quot;Mohit&quot;; &#125;</div>
-          <div>&lt;StreamPipeline /&gt;</div>
-          <div>async () =&gt; await ship();</div>
-          <div>git(main)* 0 errors</div>
-        </div>
-      </aside>
-
-      {/* ==========================================================================
-          RIGHT SIDE QUICK ACTIONS & METRICS (Visible on Wide Displays)
-          ========================================================================== */}
-      <aside
-        aria-hidden="true"
-        className="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 flex-col gap-4 font-mono text-[11px] select-none z-20"
-      >
-        <div className="p-3 border border-[#cccccc] dark:border-[#30363d] bg-white dark:bg-[#161b22] shadow-xs space-y-2 text-[#333333] dark:text-[#c9d1d9] w-48">
-          <div className="text-[10px] uppercase font-bold tracking-wider text-[#777777] dark:text-[#8b949e] border-b border-[#eeeeee] dark:border-[#30363d] pb-1">
-            Local Delhi Time
-          </div>
-          <div className="text-xs font-bold text-black dark:text-white">
-            {currentTime || 'IST TIME'}
-          </div>
-          <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Available for Hiring
-          </div>
-        </div>
-
-        <div className="p-3 border border-[#cccccc] dark:border-[#30363d] bg-white dark:bg-[#161b22] shadow-xs space-y-1.5 w-48">
-          <div className="text-[10px] uppercase font-bold tracking-wider text-[#777777] dark:text-[#8b949e] mb-1">
-            Quick Index
-          </div>
-          <div className="flex flex-col gap-1 text-[11px]">
-            <a href="#about" className="hover:underline text-blue-600 dark:text-blue-400">• About</a>
-            <a href="#skills" className="hover:underline text-blue-600 dark:text-blue-400">• Skills</a>
-            <a href="#projects" className="hover:underline text-blue-600 dark:text-blue-400">• Projects</a>
-            <a href="#experience" className="hover:underline text-blue-600 dark:text-blue-400">• Experience</a>
-            <a href="#journey" className="hover:underline text-blue-600 dark:text-blue-400">• Journey</a>
-            <a href="#contact" className="hover:underline text-blue-600 dark:text-blue-400">• Contact</a>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <button
-            onClick={handleCopyEmail}
-            className="retro-btn text-[11px] justify-center py-1 cursor-pointer"
-          >
-            {copiedEmail ? '[ Copied! ✓ ]' : '[ Copy Email ]'}
-          </button>
-          <a
-            href="#home"
-            className="retro-btn text-[11px] justify-center py-1 cursor-pointer"
-          >
-            [ ▲ Back to Top ]
-          </a>
-        </div>
-      </aside>
 
       {/* ==========================================================================
           MAIN PORTFOLIO DOCUMENT CONTAINER
@@ -565,7 +489,7 @@ export default function Home() {
           <div className="p-3 border border-[#cccccc] bg-[#fafaf8] font-mono text-sm space-y-1.5 my-4">
             <div className="flex flex-wrap items-center gap-2">
               <span><strong>• Email:</strong>{' '}
-              <a href="mailto:mohit.sharma327043@gmail.com">mohit.sharma327043@gmail.com</a></span>
+                <a href="mailto:mohit.sharma327043@gmail.com">mohit.sharma327043@gmail.com</a></span>
               <button
                 onClick={handleCopyEmail}
                 className="retro-btn text-[10px] py-0 px-1.5 cursor-pointer ml-1"
