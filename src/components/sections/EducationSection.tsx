@@ -10,7 +10,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { EDUCATION_RECORDS } from '@/data/portfolioData';
 
 export const EducationSection: React.FC = () => {

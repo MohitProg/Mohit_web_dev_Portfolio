@@ -10,7 +10,7 @@ import {
   Code2,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { TECH_SKILLS_CATEGORIES } from '@/data/portfolioData';
 
 export const SkillsSection: React.FC = () => {

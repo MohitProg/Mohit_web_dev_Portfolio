@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { EMPLOYMENT_RECORDS } from '@/data/portfolioData';
 
 export const ExperienceSection: React.FC = () => {

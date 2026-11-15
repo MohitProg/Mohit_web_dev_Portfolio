@@ -12,9 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-
+import { Badge } from '@/components/ui/Badge';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Badge } from '../ui/badge';
 
 export const AboutSection: React.FC = () => {
   return (

@@ -9,7 +9,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/button';
 import { PROJECT_CASE_FILES } from '@/data/portfolioData';
 
