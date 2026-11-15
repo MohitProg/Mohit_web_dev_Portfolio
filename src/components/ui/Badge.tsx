@@ -1,40 +1,41 @@
-import React from 'react';
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-interface BadgeProps {
-  children: React.ReactNode;
-  variant?: 'primary' | 'cyan' | 'emerald' | 'violet' | 'amber' | 'neutral';
-  size?: 'sm' | 'md';
-  className?: string;
-  icon?: React.ReactNode;
+const badgeVariants = cva(
+  "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  {
+    variants: {
+      variant: {
+        default:
+          "border-transparent bg-blue-600 text-white shadow-2xs",
+        secondary:
+          "border-transparent bg-secondary text-secondary-foreground",
+        destructive:
+          "border-transparent bg-destructive text-destructive-foreground shadow-2xs",
+        outline: "border-border text-foreground",
+        glass:
+          "border-border bg-muted/50 text-foreground",
+        electric:
+          "border-blue-200 dark:border-blue-800 bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300",
+        emerald:
+          "border-emerald-200 dark:border-emerald-900 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+);
+
+export interface BadgeProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return (
+    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+  );
 }
 
-export const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = 'neutral',
-  size = 'sm',
-  className = '',
-  icon,
-}) => {
-  const variantStyles = {
-    primary: 'bg-primary-500/10 text-primary-400 border-primary-500/20 hover:border-primary-500/40',
-    cyan: 'bg-accent-cyan/10 text-cyan-300 border-cyan-500/20 hover:border-cyan-500/40',
-    emerald: 'bg-accent-emerald/10 text-emerald-300 border-emerald-500/20 hover:border-emerald-500/40',
-    violet: 'bg-accent-violet/10 text-violet-300 border-violet-500/20 hover:border-violet-500/40',
-    amber: 'bg-accent-amber/10 text-amber-300 border-amber-500/20 hover:border-amber-500/40',
-    neutral: 'bg-slate-800/60 text-slate-300 border-slate-700/60 hover:border-slate-600',
-  };
-
-  const sizeStyles = {
-    sm: 'px-2.5 py-0.5 text-xs font-medium',
-    md: 'px-3 py-1 text-sm font-medium',
-  };
-
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border transition-all duration-200 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
-    >
-      {icon && <span className="shrink-0">{icon}</span>}
-      <span>{children}</span>
-    </span>
-  );
-};
+export { Badge, badgeVariants };

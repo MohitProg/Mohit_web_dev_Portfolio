@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { ThemeProvider } from '@/components/shared/ThemeProvider';
+import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://webtechversion2.web.app'),
   title: 'Mohit Sharma | Full Stack (MERN) Developer',
   description:
-    'Full Stack (MERN) Developer with 1+ year experience building scalable web applications, real-time live streaming modules (WebSockets), and enterprise software. BCA graduate from Amity University.',
+    'Full Stack (MERN) Developer with ~1.5 years experience building scalable web applications, real-time live streaming modules (Janus WebRTC, WebSockets), and enterprise software. BCA graduate from Amity University.',
   keywords: [
     'Mohit Sharma',
     'Full Stack Developer',
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
     'React Developer',
     'Next.js Developer',
     'Node.js Developer',
+    'Janus WebRTC',
     'WebSockets',
     'Delhi Web Developer',
     'Software Engineer',
@@ -59,23 +62,17 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function() {
-              try {
-                const storedTheme = localStorage.getItem('theme');
-                if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (e) {}
-            })();`,
-          }}
-        />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
-        {children}
+      <body className="min-h-screen font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster position="bottom-right" />
+        </ThemeProvider>
       </body>
     </html>
   );

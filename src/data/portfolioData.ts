@@ -20,9 +20,9 @@ export const DOSSIER_META = {
 
 export const PERSONAL_INFO = {
   name: "Mohit Sharma",
-  title: "Full Stack MERN Developer • Assistant Software Developer",
-  shortRole: "Full Stack MERN Developer",
-  experienceSummary: "1 Years (Production)",
+  title: "Full Stack Software Developer",
+  shortRole: "Full Stack Developer",
+  experienceSummary: "1.5 Years (Professional & Production)",
   currentCompany: "Optimize Innovation",
   currentRole: "Assistant Software Developer",
   email: "mohit.sharma327043@gmail.com",
@@ -31,14 +31,20 @@ export const PERSONAL_INFO = {
   blogUrl: "https://mohit-web-dev-portfolio-9vmu.vercel.app/",
   githubUrl: "https://github.com",
   linkedinUrl: "https://linkedin.com",
-  availability: "Open to Software Engineering Roles & Opportunities",
-  yearsExperience: "1 Years",
+  availability: "Available for Software Engineer & Full Stack Roles",
+  yearsExperience: "~1.5 Years",
   portraitImage: "/images/mohit_portrait.jpeg",
-  bioHeadline: "I’m a Full Stack Developer focused on building practical web applications using modern web technologies.",
-  shortBio: "Assistant Software Developer at Optimize Innovation with 1 years of professional experience. Specialist in React/Next.js frontends, Node.js/Express backends, MongoDB databases, and WebSockets/Socket.io real-time streaming engines.",
+  heroIntroParagraphs: [
+    "Full Stack Software Developer with approximately 1.5 years of professional experience building web applications using the MERN stack and TypeScript.",
+    "Currently working as an Assistant Software Developer at Optimize Innovation, contributing to real-time applications, WebRTC-based systems, multi-screen recording solutions and enterprise management platforms.",
+    "I enjoy solving practical problems and building scalable, maintainable software."
+  ],
+  bioHeadline: "Full Stack Developer specializing in MERN stack, real-time distributed systems, and production web applications.",
+  shortBio: "Full Stack Developer with approximately 1.5 years of professional software engineering experience specializing in React/Next.js frontends, Node.js/Express backends, MongoDB databases, and low-latency WebSockets/Janus WebRTC streaming engines.",
   aboutParagraphs: [
-    "Hello! My name is Mohit Sharma. I am a Full Stack Developer based in Delhi, India. I hold a Bachelor of Computer Applications (BCA) degree from Amity University and have 1 years of professional software engineering experience.",
-    "Currently, I work as an Assistant Software Developer at Optimize Innovation. In my day-to-day work, I build real-time streaming modules, multi-monitor video capture pipelines, and scalable administrative features for an enterprise Employee Management platform. Prior to this, I completed a frontend engineering internship at iDESIGN.market, where I optimized React interfaces and helped increase user session engagement by 25%.",
+    "Hello! My name is Mohit Sharma. I am a Full Stack Developer based in Delhi, India. I hold a Bachelor of Computer Applications (BCA) degree from Amity University and have approximately 1.5 years of professional software engineering experience.",
+    "Currently, I work as an Assistant Software Developer at Optimize Innovation. In my day-to-day work, I architect real-time desktop-to-admin streaming pipelines using Janus WebRTC Gateway and Socket.io, multi-monitor video capture services, and enterprise modules including Leave Management, IT Asset Management, Productivity Tracking, and Face-Recognition attendance.",
+    "Prior to this, I completed a frontend engineering internship at iDESIGN.market, where I optimized React interfaces and helped increase user session engagement by 25%.",
     "I enjoy building software from end to end — from designing clean MongoDB schemas and writing robust Node.js/Express APIs to crafting responsive, accessible user interfaces in React and Next.js. I am particularly interested in real-time WebSockets, low-latency streaming, and clean architectural design.",
     "Currently learning & focusing on: Deepening my understanding of Data Structures & Algorithms, Scalable System Design, Redis caching strategies, and distributed microservices.",
     "My Career Goal: To work with a collaborative, high-standard engineering team on challenging software problems, building systems that scale and deliver real value.",
@@ -52,13 +58,13 @@ export const PERSONAL_INFO = {
   },
   certification: {
     title: "Full Stack Web Development Certification",
-    issuer: "6 Months Certification Course",
+    issuer: "6 Months Intensive Certification Program",
     code: "CERT-FS-MERN-6M",
     status: "Completed",
   },
   quickMetadata: [
     { label: "Location", value: "Delhi, India" },
-    { label: "Experience", value: "1 Years (Production)" },
+    { label: "Experience", value: "1.5 Years (Production)" },
     { label: "Current Role", value: "Assistant Software Developer" },
     { label: "Company", value: "Optimize Innovation" },
     { label: "Primary Stack", value: "MERN + TypeScript" },
@@ -70,7 +76,7 @@ export const PERSONAL_INFO = {
 export const DOSSIER_STATS: StatItem[] = [
   {
     label: "Production Experience",
-    value: "1 YRS",
+    value: "1.5 YRS",
     subtext: "Optimize Innovation & iDESIGN.market",
     iconName: "Briefcase",
     fileRef: "EXP-LOG-01",
@@ -108,13 +114,16 @@ export const EMPLOYMENT_RECORDS: ExperienceRecord[] = [
     period: "Sep 2025 — Present",
     type: "Full-time",
     current: true,
-    keyHighlight: "Live Streaming module & Multi-Screen Video Recording pipeline",
+    keyHighlight: "Janus WebRTC Streaming, Desktop Monitoring, Leave & IT Management Systems",
     responsibilities: [
-      "Architected and implemented a low-latency Live Streaming module enabling real-time streaming from multiple workstation displays concurrently inside an enterprise Employee Management platform.",
-      "Engineered an independent Multi-Screen Video Recording pipeline to capture, encode, and securely store multi-monitor employee activity without degrading client system performance.",
-      "Built real-time WebSockets and REST APIs for bi-directional data synchronization,live connections",
+      "Architected and deployed a low-latency desktop-to-admin live monitoring and streaming engine using Janus WebRTC Gateway and Socket.io, enabling enterprise administrators to monitor multiple employee workstation displays concurrently in real time with sub-second latency.",
+      "Engineered an independent background Multi-Screen Video Recording pipeline that captures, compresses, and securely archives employee workstation activity to cloud storage without degrading client system performance.",
+      "Developed core full-stack modules for the enterprise Leave Management System, implementing multi-tier approval workflows, automated leave balance computations, and role-based email notifications.",
+      "Built feature sets for the IT Management System and Productivity Management System, including device inventory tracking, application usage analytics, and administrative policy controls.",
+      "Integrated face-recognition feature modules for automated employee attendance verification and biometric identity authentication against stored records.",
+      "Designed robust Node.js/Express RESTful APIs with Zod schema validation, JWT authentication, and MongoDB indexing, ensuring rapid query execution for audit logs and reporting dashboards.",
     ],
-    techUsed: ["React.js", "Node.js", "Express.js", "WebSockets", "Socket.io", "MongoDB", "REST APIs", "TypeScript"],
+    techUsed: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Janus Gateway", "WebSockets / Socket.io", "TypeScript", "Redis", "REST APIs"],
     verificationStamp: "ACTIVE PRODUCTION RECORD",
   },
   {
@@ -128,9 +137,10 @@ export const EMPLOYMENT_RECORDS: ExperienceRecord[] = [
     current: false,
     keyHighlight: "Reusable UI components & REST endpoints",
     responsibilities: [
-      "Developed reusable, high-performance UI components and backend REST endpoints for the Employee Management platform.",
-      "Implemented client-side caching, optimistic state updates, and robust error boundaries across administrative dashboard screens.",
-      "Collaborated with senior engineers on code reviews, Git workflows, and API specifications.",
+      "Built responsive, reusable UI components with React.js and Tailwind CSS across internal administrative dashboards, improving code modularity and UI consistency.",
+      "Developed RESTful backend endpoints in Express.js for employee record management and log aggregation.",
+      "Implemented client-side caching, optimistic state updates, and robust error boundaries, reducing dashboard loading times.",
+      "Collaborated with senior engineers on code reviews, Git branching strategies, and API contract specifications.",
     ],
     techUsed: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Git"],
     verificationStamp: "COMPLETED & PROMOTED",
@@ -146,9 +156,9 @@ export const EMPLOYMENT_RECORDS: ExperienceRecord[] = [
     current: false,
     keyHighlight: "Increased user session engagement by 25%",
     responsibilities: [
-      "Built responsive, interactive React.js interfaces that increased user session engagement by 25%.",
+      "Built responsive, interactive React.js interfaces for collaborative design platform, increasing user session engagement by 25%.",
       "Integrated RESTful API services with client-side caching, optimistic UI updates, and role-based route guards.",
-      "Contributed to a collaborative social platform with secure JWT-based authentication flows.",
+      "Contributed to a collaborative social platform with secure JWT-based authentication flows and input validation routines across client forms.",
     ],
     techUsed: ["React.js", "Tailwind CSS", "JavaScript (ES6+)", "REST APIs", "JWT Auth", "Redux"],
     verificationStamp: "VERIFIED COMPLETION",
@@ -187,6 +197,7 @@ export const SKILL_INVENTORY: SkillCategoryGroup[] = [
       { name: "RESTful API Design", level: "Advanced", highlight: true, categoryTag: "Architecture" },
       { name: "WebSockets", level: "Advanced", highlight: true, categoryTag: "Protocol" },
       { name: "Socket.io (Live Multi-Monitor Streaming & Chat)", level: "Advanced", highlight: true, categoryTag: "Real-Time" },
+      { name: "Janus Gateway / WebRTC Streaming", level: "Advanced", highlight: true, categoryTag: "Streaming" },
       { name: "JWT Authentication", level: "Advanced", highlight: true, categoryTag: "Security" },
       { name: "RBAC (Role-Based Access Control)", level: "Advanced", categoryTag: "Security" },
       { name: "Zod Schema Validation", level: "Advanced", highlight: true, categoryTag: "Validation" },
@@ -240,77 +251,160 @@ export const SKILL_INVENTORY: SkillCategoryGroup[] = [
   },
 ];
 
+export interface SkillCategoryClean {
+  category: string;
+  iconName: 'Layout' | 'Server' | 'Database' | 'Radio' | 'Wrench';
+  description: string;
+  skills: string[];
+}
+
+export const TECH_SKILLS_CATEGORIES: SkillCategoryClean[] = [
+  {
+    category: "Frontend",
+    iconName: "Layout",
+    description: "Component-driven user interfaces, modern frontend frameworks, and responsive design systems",
+    skills: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML", "CSS"],
+  },
+  {
+    category: "Backend",
+    iconName: "Server",
+    description: "Server architecture, RESTful API design, middleware pipelines, and validation",
+    skills: ["Node.js", "Express.js"],
+  },
+  {
+    category: "Database",
+    iconName: "Database",
+    description: "Document data modeling, schema validation, and optimized indexing",
+    skills: ["MongoDB"],
+  },
+  {
+    category: "Real-time Technologies",
+    iconName: "Radio",
+    description: "Bi-directional event buses, low-latency media streaming, and live synchronization",
+    skills: ["WebSockets", "WebRTC", "Socket.IO"],
+  },
+  {
+    category: "Tools",
+    iconName: "Wrench",
+    description: "Version control, containerized workflows, and API testing suites",
+    skills: ["Git", "GitHub", "Docker", "Postman"],
+  },
+];
+
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  period: string;
+  status: string;
+  location: string;
+  description: string;
+  highlights: string[];
+}
+
+export const EDUCATION_RECORDS: EducationEntry[] = [
+  {
+    degree: "Bachelor of Computer Applications (BCA)",
+    institution: "Amity University",
+    period: "2023 — 2026",
+    status: "Graduation (2026)",
+    location: "Noida / Delhi NCR, India",
+    description:
+      "Comprehensive computer science curriculum focused on software development foundations, data structures, algorithm design, object-oriented programming, and database management systems.",
+    highlights: [
+      "Data Structures & Algorithms (DSA)",
+      "Object-Oriented Programming (OOP)",
+      "Database Management Systems & Normalization",
+      "Software Engineering & Web Technologies",
+    ],
+  },
+  {
+    degree: "Full Stack Web Development Certification",
+    institution: "6 Months Intensive Certification Program",
+    period: "2023 — 2024",
+    status: "Completed",
+    location: "Online / Practical Lab",
+    description:
+      "Rigorous hands-on engineering program covering end-to-end full stack web architecture using the MERN stack (MongoDB, Express.js, React.js, Node.js) and modern production practices.",
+    highlights: [
+      "MERN Stack Architecture & RESTful APIs",
+      "Component Lifecycle & State Management",
+      "Authentication & Security Patterns",
+      "Deployment Pipelines & Version Control",
+    ],
+  },
+];
+
 export const PROJECT_CASE_FILES: ProjectCaseFile[] = [
   {
     id: "ai-resume-builder",
     fileRefNumber: "FILE-CASE // 001-AI",
-    title: "AI Resume Builder & Resume Tracker",
-    tagline: "A Fully function Resume Tracker with AI Resume Generation and Tracking",
+    title: "AI Resume Builder & Career Tracker",
+    tagline: "Full-Stack SaaS Platform with Gemini AI Resume Generation & DB Version Tracking",
     category: "Real-Time / AI",
     status: "LIVE SAAS",
-    problem: "A Fully function Resume Tracker in which users can create their own resume by filling Resume details and generate their Resume with the Help of AI and store in Database and also track their Resume Changes and Updates as well",
-    solution: "Built a full-stack SaaS platform utilizing Gemini AI API to generate professional resumes, store application state in MongoDB, and track updates seamlessly with Next.js App Router.",
-    architecture: "React.js, TypeScript, Node.js, Tailwind CSS, Gemini API, Vercel, MongoDB",
-    contribution: "Engineered AI generation workflow, resume detail persistence in MongoDB, responsive UI with Tailwind CSS, and edge deployment on Vercel.",
-    result: "Live SaaS with AI-assisted resume generation and real-time revision tracking.",
-    techStack: ["React.js", "TypeScript", "Node.js", "Tailwind CSS", "Gemini API", "Vercel", "MongoDB"],
+    problem: "Job seekers need an intelligent, automated way to create, customize, and maintain multiple role-specific resumes while tracking revisions over time.",
+    solution: "Built a full-stack SaaS platform utilizing the Google Gemini AI API to generate tailored, ATS-compliant resumes, persist document state in MongoDB, and track revision history seamlessly with Next.js App Router.",
+    architecture: "React.js, Next.js, TypeScript, Node.js, Tailwind CSS, Gemini AI API, MongoDB, Vercel",
+    contribution: "Engineered the AI generation workflow with prompt engineering, resume detail persistence in MongoDB, responsive UI with Tailwind CSS, and edge deployment on Vercel.",
+    result: "Deployed production SaaS application featuring AI-assisted resume generation, real-time preview, and database revision tracking.",
+    techStack: ["Next.js", "React.js", "TypeScript", "Node.js", "Tailwind CSS", "Gemini API", "MongoDB", "Vercel"],
     imagePath: "/images/project_resume_builder.jpg",
     liveUrl: "https://ai-resume-builder-omega-ochre.vercel.app",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com", // TODO: Replace with your specific GitHub repository for AI Resume Builder
     metrics: "AI Resume Generation & Database Revision Tracking",
     architectureHighlights: [
-      "AI Prompt Engine powered by Gemini API",
-      "Next.js App Router with React Server Components",
-      "MongoDB Database Persistence & Change Tracking",
-      "Responsive UI styled with Tailwind CSS",
+      "AI Prompt Engine powered by Google Gemini API",
+      "Next.js App Router with Server-Side Rendering and API Routes",
+      "MongoDB Database Persistence & Document Change Tracking",
+      "Responsive, clean UI styled with modern Tailwind CSS",
     ],
   },
   {
     id: "social-media-platform",
     fileRefNumber: "FILE-CASE // 002-RTS",
-    title: "Real-Time Social Media Application",
-    tagline: "Modern Fullstack Social Media Platform with Redis, Sockets & AWS S3",
+    title: "Real-Time Scalable Social Platform",
+    tagline: "Full-Stack Social Networking Application with Socket.io, Redis & AWS S3",
     category: "Full Stack",
     status: "LIVE SAAS",
-    problem: "Modern Fullstack Social Media Application with all the features of social media and also have Proper Archeture and code Structure as well also used Redis, Socket.io for Real-Time Communication and Many More Features also use AWS S3 for storing images and Videos",
-    solution: "Architected a full-featured social platform with Socket.io real-time feeds, Redis caching layer, AWS S3 media bucket storage, and robust MongoDB indexing.",
-    architecture: "React.js, Node.js, Express.js, MongoDB, Socket.io, Tailwind CSS, Firebase, Redis, AWS S3",
-    contribution: "Built real-time messaging and notifications via Socket.io, Redis caching engine, AWS S3 multi-media upload integration, and structured MVC Express backend.",
-    result: "High-performance real-time social networking platform with cloud media storage.",
-    techStack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Socket.io", "Tailwind CSS", "Firebase", "Redis", "AWS S3"],
+    problem: "Modern social applications require instantaneous multi-user interaction, sub-millisecond session validation, and resilient multimedia asset delivery under high concurrent loads.",
+    solution: "Architected a full-featured real-time social platform featuring Socket.io event communication, sub-millisecond Redis caching, secure AWS S3 cloud media storage, and compound-indexed MongoDB schemas.",
+    architecture: "React.js, Node.js, Express.js, MongoDB, Socket.io, Redis, AWS S3, Tailwind CSS, Firebase",
+    contribution: "Built real-time messaging and notification engine via Socket.io, Redis caching layer for sessions, AWS S3 multi-media upload integration, and structured MVC Express backend.",
+    result: "High-performance real-time social networking platform with cloud media storage and low-latency feeds.",
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Redis", "AWS S3", "Tailwind CSS"],
     imagePath: "/images/project_social_media.jpg",
     liveUrl: "https://socialmedia-cbf5f.web.app",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com", // TODO: Replace with your specific GitHub repository for Social Media Platform
     metrics: "Real-Time WebSockets, Redis Cache & AWS S3 Storage",
     architectureHighlights: [
-      "Socket.io Real-Time Event Communication",
-      "Redis In-Memory Caching & Session Sync",
-      "AWS S3 Cloud Media Storage for Images & Videos",
-      "Firebase & MongoDB Hybrid Persistence",
+      "Socket.io Real-Time Event Communication for Chat & Feeds",
+      "Redis In-Memory Caching & Distributed Session Synchronization",
+      "AWS S3 Cloud Media Storage for High-Resolution Images & Videos",
+      "Compound Indexing & Query Optimization on MongoDB Collections",
     ],
   },
   {
     id: "webtech-blog-webapp",
     fileRefNumber: "FILE-CASE // 003-BLOG",
     title: "WebTech Blog WebApp",
-    tagline: "Modern Web Application for Blogs with CRUD, Likes, Comments, Saves & OTP Auth",
+    tagline: "Modern Content Publishing Platform with Full CRUD, Engagement Tools & OTP Auth",
     category: "Full Stack",
     status: "PRODUCTION DEPLOYED",
-    problem: "A Modern Web Application for Blogs in which user can perform CURD for blog creation and also build a Like ,comment and Save feature for blog creation and also build a proper login andsignup feature using OTP Verification",
-    solution: "Developed a comprehensive blogging platform with full CRUD capabilities, rich interaction tools (like, comment, bookmark/save), visual chart metrics, and secure OTP-based authentication.",
-    architecture: "React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Chart.js",
-    contribution: "Implemented OTP authentication verification, full CRUD blog pipeline, interactive social engagement features, and Chart.js analytics.",
-    result: "Deployed production blog web application with OTP authentication and analytics.",
+    problem: "Content platforms require secure, passwordless authentication methods, intuitive authoring tools, and interactive reader engagement metrics.",
+    solution: "Developed a comprehensive blogging platform with full CRUD capabilities, rich interaction tools (likes, comments, bookmarking), visual Chart.js readership metrics, and secure OTP-based email verification.",
+    architecture: "React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Chart.js, Nodemailer",
+    contribution: "Implemented two-factor OTP verification for authentication, full CRUD markdown blog authoring, interactive social engagement features, and Chart.js analytics dashboards.",
+    result: "Deployed production blog web application with OTP authentication and readership engagement metrics.",
     techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Chart.js"],
     imagePath: "/images/project_blog_otp.jpg",
     liveUrl: "https://webtechversion2.web.app/",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com", // TODO: Replace with your specific GitHub repository for WebTech Blog WebApp
     metrics: "Secure OTP Login/Signup & Blog Engagement Analytics",
     architectureHighlights: [
-      "Secure OTP Verification for Login & Signup",
-      "Full CRUD Operations with Markdown Support",
-      "Interactive Like, Comment, and Save Systems",
-      "Chart.js Visual Engagement Analytics",
+      "Secure Two-Factor OTP Verification for Sign Up & Authentication",
+      "Full CRUD Operations with Markdown Support and Category Tagging",
+      "Interactive Engagement: Real-Time Likes, Comments, and Bookmark/Save",
+      "Chart.js Visual Engagement Analytics for Post Authors",
     ],
   },
 ];
