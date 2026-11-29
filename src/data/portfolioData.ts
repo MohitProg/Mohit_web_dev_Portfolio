@@ -422,7 +422,7 @@ export const TECHNICAL_CAPABILITIES: SkillGroup[] = [
   },
   {
     category: "Backend",
-    description: "Server architecture, API design, real-time event communication, and authentication",
+    description: "Server architecture , API design, real-time event communication, and authentication",
     skills: [
       "Node.js",
       "Express.js",
