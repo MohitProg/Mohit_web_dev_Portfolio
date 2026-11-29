@@ -1,48 +1,34 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { ThemeProvider } from '@/components/shared/ThemeProvider';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://webtechversion2.web.app'),
-  title: 'Mohit Sharma | Full Stack (MERN) Developer',
+  title: 'Mohit Sharma — Software Developer',
   description:
-    'Full Stack (MERN) Developer with ~1.5 years experience building scalable web applications, real-time live streaming modules (Janus WebRTC, WebSockets), and enterprise software. BCA graduate from Amity University.',
+    'Personal portfolio of Mohit Sharma, Software Developer specializing in full-stack web development, MERN architecture, and real-time systems.',
   keywords: [
     'Mohit Sharma',
-    'Full Stack Developer',
-    'MERN Stack Developer',
-    'React Developer',
-    'Next.js Developer',
-    'Node.js Developer',
-    'Janus WebRTC',
-    'WebSockets',
-    'Delhi Web Developer',
-    'Software Engineer',
+    'Software Developer',
+    'Full-Stack Developer',
+    'MERN Stack',
+    'React.js',
+    'Node.js',
+    'TypeScript',
+    'Web Architecture',
   ],
   authors: [{ name: 'Mohit Sharma' }],
   icons: {
     icon: [
-      { url: '/images/mohit_portrait.jpeg', type: 'image/jpeg' },
+      { url: '/favicon.ico' },
     ],
-    shortcut: '/images/mohit_portrait.jpeg',
-    apple: '/images/mohit_portrait.jpeg',
   },
   openGraph: {
-    title: 'Mohit Sharma | Full Stack (MERN) Developer',
+    title: 'Mohit Sharma — Software Developer',
     description:
-      'Explore projects, engineering experience, and technical skills of Mohit Sharma — Full Stack MERN Developer specializing in high-performance web systems and real-time streaming.',
+      'Building thoughtful digital experiences through code. Full-stack web development, backend architecture, and practical engineering.',
     type: 'website',
     locale: 'en_US',
-    url: 'https://webtechversion2.web.app',
-    images: [
-      {
-        url: '/images/mohit_portrait.jpeg',
-        width: 800,
-        height: 800,
-        alt: 'Mohit Sharma',
-      },
-    ],
+    siteName: 'Mohit Sharma Portfolio',
   },
 };
 
@@ -52,27 +38,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="icon" href="/images/mohit_portrait.jpeg" type="image/jpeg" />
-        <link rel="apple-touch-icon" href="/images/mohit_portrait.jpeg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-          <Toaster position="bottom-right" />
-        </ThemeProvider>
+      <body className="min-h-screen bg-[#F6F4EF] text-[#181A18] font-sans antialiased selection:bg-[#1F4E3D] selection:text-[#F6F4EF]">
+        {children}
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: '#EFECE6',
+              color: '#181A18',
+              border: '1px solid #DDD8CE',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '12px',
+            },
+          }}
+        />
       </body>
     </html>
   );

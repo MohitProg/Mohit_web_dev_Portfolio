@@ -18,6 +18,50 @@ const config: Config = {
     },
     extend: {
       colors: {
+        // Warm Botanical & Earthy Editorial Palette
+        sand: {
+          DEFAULT: "#EAE7DE", // Warm Sand (Main background)
+          muted: "#E2DED2",   // Muted Beige (Alternate sections)
+          dark: "#DDD7C8",    // Slightly darker beige (Notes)
+          gold: "#D5C6A5",    // Muted Sand Gold (Subtle highlights)
+        },
+        cream: "#F0EDE5",     // Warm Cream (Card background)
+        charcoal: "#252A25",  // Deep Charcoal (Primary text)
+        olive: {
+          DEFAULT: "#62665E", // Muted Olive Grey (Secondary text)
+          dark: "#4E524A",
+        },
+        botanical: {
+          DEFAULT: "#355C45", // Botanical Green (Primary accent)
+          hover: "#2A4B37",
+          dark: "#22382B",    // Deep Botanical Green (Contact background)
+          surface: "#1A281F", // Dark Earthy Green (Footer surface)
+          light: "#E8EFEA",
+        },
+        terracotta: {
+          DEFAULT: "#A65F43", // Soft Terracotta (Secondary accent)
+          hover: "#8E4E35",
+          light: "#F7ECE7",
+        },
+        stone: {
+          DEFAULT: "#D2CCBE", // Warm Stone (Borders)
+          border: "#D2CCBE",
+          dark: "#BDB6A5",
+        },
+
+        // Shorthand editorial mappings
+        editorial: {
+          bg: "#EAE7DE",
+          section: "#E2DED2",
+          card: "#F0EDE5",
+          text: "#252A25",
+          muted: "#62665E",
+          accent: "#355C45",
+          secondary: "#A65F43",
+          highlight: "#D5C6A5",
+          border: "#D2CCBE",
+        },
+
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -43,10 +87,6 @@ const config: Config = {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
@@ -56,27 +96,24 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-        xl: "calc(var(--radius) + 4px)",
-        "2xl": "calc(var(--radius) + 8px)",
-        "3xl": "calc(var(--radius) + 14px)",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+        "drawer-in": {
+          from: { transform: "translateX(100%)" },
+          to: { transform: "translateX(0)" },
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        "drawer-out": {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(100%)" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "drawer-in": "drawer-in 0.25s ease-out",
+        "drawer-out": "drawer-out 0.2s ease-in",
       },
     },
   },

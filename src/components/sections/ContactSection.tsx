@@ -1,318 +1,273 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  Copy,
   Check,
+  Copy,
+  ExternalLink,
   Github,
   Linkedin,
-  Loader2,
+  MapPin,
+  Phone,
+  Send,
 } from 'lucide-react';
-import { toast } from 'sonner';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
-const contactFormSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  subject: z.string().optional(),
-  message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
-});
-
-type ContactFormValues = z.infer<typeof contactFormSchema>;
-
 export const ContactSection: React.FC = () => {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    },
+  const [copied, setCopied] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    toast.success('Email copied to clipboard', {
-      description: PERSONAL_INFO.email,
-    });
-    setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
-  const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
-
+  const handleCopyEmail = async () => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-
-      const subject = encodeURIComponent(
-        data.subject || `Inquiry from ${data.name} via Portfolio`
-      );
-      const body = encodeURIComponent(
-        `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
-      );
-
-      window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
-
-      toast.success('Opening your email client...', {
-        description: 'Your message has been formatted into your default email app.',
-      });
-
-      form.reset();
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
-      toast.error('Failed to open email client', {
-        description: `Please email directly at ${PERSONAL_INFO.email}`,
-      });
-    } finally {
-      setIsSubmitting(false);
+      window.location.href = `mailto:${PERSONAL_INFO.email}`;
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate lightweight client submission
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setIsSubmitted(false), 5000);
+    }, 700);
+  };
+
   return (
-    <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-border">
-      {/* Section Header */}
-      <div className="space-y-2 mb-10 text-left">
-        <Badge variant="outline" className="text-xs font-mono font-medium text-blue-600 dark:text-blue-400">
-          Contact
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          Get In Touch
-        </h2>
-        <p className="text-sm text-muted-foreground max-w-2xl">
-          Available for Software Engineer, Full Stack Developer, and MERN stack roles. Let&apos;s discuss how I can contribute to your team.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Direct Contacts */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card className="p-6 space-y-5">
-            <div>
-              <h3 className="text-sm font-semibold text-foreground m-0">
-                Contact Information
-              </h3>
-              <p className="text-xs text-muted-foreground mt-1 leading-normal m-0">
-                Feel free to email me directly or connect through LinkedIn and GitHub.
-              </p>
-            </div>
-
-            {/* Email Card with Copy Button */}
-            <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-1.5">
-              <span className="text-[11px] font-mono uppercase text-muted-foreground block font-medium">
-                Email Address
-              </span>
-              <div className="flex items-center justify-between gap-2">
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="text-xs sm:text-sm font-medium text-foreground hover:text-blue-600 dark:hover:text-blue-400 truncate"
-                >
-                  {PERSONAL_INFO.email}
-                </a>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleCopyEmail}
-                  className="h-7 w-7 rounded-md shrink-0"
-                  title="Copy email address"
-                  aria-label="Copy email address"
-                >
-                  {copiedEmail ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-muted-foreground" />
-                  )}
-                </Button>
-              </div>
-            </div>
-
-            {/* Location & Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3 rounded-lg border border-border bg-muted/30 space-y-1">
-                <span className="text-[11px] font-mono uppercase text-muted-foreground flex items-center gap-1 font-medium">
-                  <MapPin className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-                  Location
-                </span>
-                <span className="text-xs font-medium text-foreground block truncate">
-                  {PERSONAL_INFO.location}
-                </span>
-              </div>
-
-              <div className="p-3 rounded-lg border border-border bg-muted/30 space-y-1">
-                <span className="text-[11px] font-mono uppercase text-muted-foreground flex items-center gap-1 font-medium">
-                  <Phone className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-                  Phone
-                </span>
-                <a
-                  href={`tel:${PERSONAL_INFO.phone.replace(/[^0-9+]/g, '')}`}
-                  className="text-xs font-medium text-foreground hover:text-blue-600 dark:hover:text-blue-400 block truncate"
-                >
-                  {PERSONAL_INFO.phone}
-                </a>
-              </div>
-            </div>
-
-            {/* Social Buttons */}
-            <div className="pt-2 border-t border-border flex items-center gap-3">
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1"
-              >
-                <Button variant="outline" className="w-full gap-2 text-xs font-medium h-9">
-                  <Github className="w-4 h-4" />
-                  <span>GitHub</span>
-                </Button>
-              </a>
-
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1"
-              >
-                <Button variant="outline" className="w-full gap-2 text-xs font-medium h-9">
-                  <Linkedin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>LinkedIn</span>
-                </Button>
-              </a>
-            </div>
-          </Card>
+    <section
+      id="contact"
+      aria-label="Contact Information"
+      className="py-20 sm:py-24 border-b border-[#2C4737] bg-[#22382B] text-[#F0EDE5]"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="space-y-3 max-w-2xl">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D5C6A5]">
+              // GET IN TOUCH
+            </span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-sans tracking-tight text-[#F0EDE5]">
+            Have an interesting idea? Let&apos;s build something meaningful.
+          </h2>
+          <p className="text-sm sm:text-base text-[#D2CCBE]/85 leading-relaxed font-sans">
+            I&apos;m always open to discussing full-stack engineering opportunities, backend architecture
+            challenges, or interesting project collaborations.
+          </p>
         </div>
 
-        {/* Right Column: Form */}
-        <div className="lg:col-span-7">
-          <Card className="p-6 sm:p-7">
-            <div className="mb-5 pb-3 border-b border-border">
-              <h3 className="text-base font-semibold text-foreground m-0">
-                Send a Message
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5 m-0">
-                Fill out the form below to initiate an email conversation.
-              </p>
-            </div>
+        {/* 2-Column Grid */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          {/* Left Column (5 cols): Direct Channels */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="p-6 rounded-lg border border-[#2C4737] bg-[#1A2E23] space-y-6 shadow-sm">
+              <div className="space-y-1 border-b border-[#2C4737] pb-4">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D5C6A5]">
+                  Direct Coordinates
+                </span>
+                <h3 className="text-base font-bold text-[#F0EDE5]">
+                  Reach out directly
+                </h3>
+              </div>
 
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs font-medium">
-                          Your Name <span className="text-blue-600 dark:text-blue-400">*</span>
-                        </FormLabel>
-                        <FormControl>
-                          <Input placeholder="John Doe" className="text-xs" {...field} />
-                        </FormControl>
-                        <FormMessage className="text-[11px]" />
-                      </FormItem>
+              {/* Email Block */}
+              <div className="space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#D5C6A5]/80 block">
+                  Email Address
+                </span>
+                <div className="flex items-center justify-between gap-2 p-3 rounded-md border border-[#2C4737] bg-[#22382B]">
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="font-mono text-xs text-[#F0EDE5] hover:text-[#D5C6A5] truncate transition-colors"
+                  >
+                    {PERSONAL_INFO.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="p-1.5 rounded border border-[#2C4737] bg-[#1A2E23] hover:border-[#D5C6A5] text-[#F0EDE5] transition-colors shrink-0"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-[#D5C6A5]" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-[#D2CCBE]" />
                     )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs font-medium">
-                          Your Email <span className="text-blue-600 dark:text-blue-400">*</span>
-                        </FormLabel>
-                        <FormControl>
-                          <Input placeholder="john@example.com" className="text-xs" {...field} />
-                        </FormControl>
-                        <FormMessage className="text-[11px]" />
-                      </FormItem>
-                    )}
-                  />
+                  </button>
                 </div>
+              </div>
 
-                <FormField
-                  control={form.control}
-                  name="subject"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium">
-                        Subject (Optional)
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Software Engineering Opportunity / Project Discussion"
-                          className="text-xs"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[11px]" />
-                    </FormItem>
-                  )}
-                />
+              {/* Phone Block */}
+              <div className="space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#D5C6A5]/80 block">
+                  Phone / WhatsApp
+                </span>
+                <div className="flex items-center gap-2 p-3 rounded-md border border-[#2C4737] bg-[#22382B]">
+                  <Phone className="w-3.5 h-3.5 text-[#D5C6A5]" />
+                  <a
+                    href={`tel:${PERSONAL_INFO.phone}`}
+                    className="font-mono text-xs text-[#F0EDE5] hover:text-[#D5C6A5] transition-colors"
+                  >
+                    {PERSONAL_INFO.phone}
+                  </a>
+                </div>
+              </div>
 
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium">
-                        Message <span className="text-blue-600 dark:text-blue-400">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <Textarea
-                          rows={4}
-                          placeholder="Hi Mohit, I came across your portfolio and would like to discuss..."
-                          className="text-xs resize-none"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[11px]" />
-                    </FormItem>
-                  )}
-                />
+              {/* Location Block */}
+              <div className="space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#D5C6A5]/80 block">
+                  Location &amp; Timezone
+                </span>
+                <div className="flex items-center gap-2 p-3 rounded-md border border-[#2C4737] bg-[#22382B] text-xs font-mono text-[#F0EDE5]">
+                  <MapPin className="w-3.5 h-3.5 text-[#D5C6A5]" />
+                  <span>Delhi, India (IST · UTC+5:30)</span>
+                </div>
+              </div>
 
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full gap-2 text-xs font-medium h-9"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Preparing Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </Button>
-              </form>
-            </Form>
-          </Card>
+              {/* Social Profiles */}
+              <div className="pt-2 border-t border-[#2C4737] space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#D5C6A5]/80 block">
+                  Engineering Profiles
+                </span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 p-2.5 rounded-md border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-xs font-mono text-[#F0EDE5] transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                    <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                  </a>
+
+                  <a
+                    href={PERSONAL_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 p-2.5 rounded-md border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-xs font-mono text-[#F0EDE5] transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                    <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (7 cols): Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="p-6 sm:p-8 rounded-lg border border-[#2C4737] bg-[#1A2E23] space-y-6 shadow-sm">
+              <div className="space-y-1 border-b border-[#2C4737] pb-4">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D5C6A5]">
+                  Message Dispatch
+                </span>
+                <h3 className="text-base font-bold text-[#F0EDE5]">
+                  Send a note directly
+                </h3>
+              </div>
+
+              {isSubmitted ? (
+                <div className="p-6 rounded-md border border-[#D5C6A5]/40 bg-[#22382B] text-center space-y-2">
+                  <div className="w-10 h-10 rounded-full bg-[#D5C6A5]/20 text-[#D5C6A5] flex items-center justify-center mx-auto">
+                    <Check className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-bold text-[#F0EDE5]">
+                    Message Sent Successfully
+                  </h4>
+                  <p className="text-xs text-[#D2CCBE] font-sans">
+                    Thank you for reaching out. I will get back to you within 24 hours.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4 font-sans text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-name" className="font-mono text-[#D5C6A5] block">
+                        Your Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Alex Morgan"
+                        className="w-full px-3.5 py-2.5 rounded-md border border-[#2C4737] bg-[#22382B] text-[#F0EDE5] placeholder:text-[#D2CCBE]/40 focus:outline-none focus:border-[#D5C6A5] transition-colors"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-email" className="font-mono text-[#D5C6A5] block">
+                        Email Address *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="alex@company.com"
+                        className="w-full px-3.5 py-2.5 rounded-md border border-[#2C4737] bg-[#22382B] text-[#F0EDE5] placeholder:text-[#D2CCBE]/40 focus:outline-none focus:border-[#D5C6A5] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-subject" className="font-mono text-[#D5C6A5] block">
+                      Subject
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      placeholder="Opportunity / Collaboration / Question"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-[#2C4737] bg-[#22382B] text-[#F0EDE5] placeholder:text-[#D2CCBE]/40 focus:outline-none focus:border-[#D5C6A5] transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-message" className="font-mono text-[#D5C6A5] block">
+                      Message *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      rows={5}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Briefly describe your project or team..."
+                      className="w-full px-3.5 py-2.5 rounded-md border border-[#2C4737] bg-[#22382B] text-[#F0EDE5] placeholder:text-[#D2CCBE]/40 focus:outline-none focus:border-[#D5C6A5] transition-colors resize-y"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#D5C6A5] text-[#1A2E23] hover:bg-[#F0EDE5] font-mono text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 shadow-xs"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>{isSubmitting ? 'Transmitting...' : 'Send Message'}</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

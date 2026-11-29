@@ -2,60 +2,33 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import {
-  FileText,
-  Menu,
-  Search,
-  ExternalLink,
-  Download,
-  X,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import { ThemeToggle } from '@/components/shared/ThemeToggle';
-import { cn } from '@/lib/utils';
+import { Menu, X } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
-interface NavbarProps {
-  onOpenCommand: () => void;
-  onOpenResume: () => void;
-}
-
-const NAV_ITEMS = [
-  { name: 'Home', href: '#home' },
+const NAV_LINKS = [
+  { name: 'Work', href: '#work' },
   { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Education', href: '#education' },
+  { name: 'Notes', href: '#notes' },
   { name: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenCommand,
-  onOpenResume,
-}) => {
-  const [activeSection, setActiveSection] = useState('home');
+export const Navbar: React.FC = () => {
+  const [activeSection, setActiveSection] = useState('work');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      setIsScrolled(window.scrollY > 20);
 
-      const sections = NAV_ITEMS.map((item) => item.href.substring(1));
-      const scrollPos = window.scrollY + 200;
+      const sectionIds = ['work', 'about', 'experience', 'notes', 'contact'];
+      const scrollPosition = window.scrollY + 180;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && scrollPos >= el.offsetTop) {
-          setActiveSection(sections[i]);
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && scrollPosition >= el.offsetTop) {
+          setActiveSection(sectionIds[i]);
           break;
         }
       }
@@ -65,171 +38,110 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      const topOffset = 70;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <header
-      className={cn(
-        'sticky top-0 left-0 right-0 z-40 transition-all duration-200',
+      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
         isScrolled
-          ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-2xs'
-          : 'bg-background/80 backdrop-blur-sm border-b border-transparent'
-      )}
+          ? 'bg-[#EAE7DE]/95 backdrop-blur-md border-b border-[#D2CCBE] shadow-[0_2px_8px_-2px_rgba(37,42,37,0.04)]'
+          : 'bg-[#EAE7DE]/85 backdrop-blur-xs border-b border-transparent'
+      }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Brand */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        {/* Left: Monogram + Name */}
         <a
-          href="#home"
-          className="flex items-center gap-2.5 text-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex items-center gap-3 group focus:outline-none"
         >
-          <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-2xs">
-            MS
+          <div className="w-8 h-8 rounded border border-[#D2CCBE] bg-[#F0EDE5] group-hover:border-[#355C45] group-hover:bg-[#355C45] group-hover:text-[#F0EDE5] text-[#252A25] flex items-center justify-center font-mono text-xs font-semibold tracking-wider transition-colors duration-200">
+            {PERSONAL_INFO.monogram}
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-foreground">
-              Mohit Sharma
+            <span className="font-sans text-sm font-semibold tracking-tight text-[#252A25] group-hover:text-[#355C45] transition-colors duration-200">
+              {PERSONAL_INFO.name}
             </span>
-            <span className="text-[11px] text-muted-foreground font-mono -mt-0.5 hidden sm:inline">
-              Software Engineer
+            <span className="font-mono text-[10px] text-[#62665E] -mt-0.5 tracking-normal">
+              Software Developer
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Right: Single-Row Desktop Navigation */}
         <nav
           aria-label="Main Navigation"
-          className="hidden md:flex items-center gap-1 bg-muted/40 p-1 rounded-lg border border-border/60"
+          className="hidden md:flex items-center gap-1 bg-[#F0EDE5] p-1 rounded-md border border-[#D2CCBE]"
         >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.href.substring(1);
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
             return (
               <a
-                key={item.name}
-                href={item.href}
-                className={cn(
-                  'px-3 py-1.5 text-xs font-medium rounded-md transition-colors',
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`px-3.5 py-1.5 text-xs font-medium rounded transition-colors duration-150 ${
                   isActive
-                    ? 'bg-background text-blue-600 dark:text-blue-400 shadow-2xs font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
-                )}
+                    ? 'bg-[#355C45] text-[#F0EDE5] font-semibold shadow-xs'
+                    : 'text-[#62665E] hover:text-[#252A25] hover:bg-[#EAE7DE]'
+                }`}
               >
-                {item.name}
+                {link.name}
               </a>
             );
           })}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          {/* Quick Search */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onOpenCommand}
-            className="hidden sm:inline-flex items-center gap-2 text-xs font-normal text-muted-foreground hover:text-foreground h-8 px-2.5"
-            title="Search portfolio (Ctrl+K)"
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Search...</span>
-            <kbd className="pointer-events-none inline-flex h-4 items-center gap-0.5 rounded border border-border bg-muted px-1 font-mono text-[9px] text-muted-foreground">
-              ⌘K
-            </kbd>
-          </Button>
-
-          {/* Resume Download / View Button */}
-          <Button
-            variant="default"
-            size="sm"
-            onClick={onOpenResume}
-            className="gap-1.5 text-xs h-8 px-3 font-medium"
-            title="View & Download Resume"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Resume</span>
-            <span className="sm:hidden">CV</span>
-          </Button>
-
-          {/* Theme Toggle */}
-          <ThemeToggle />
-
-          {/* Mobile Menu Trigger */}
-          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="md:hidden h-8 w-8"
-                aria-label="Open navigation menu"
-              >
-                <Menu className="h-4 w-4" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[280px] sm:w-[320px] p-6">
-              <SheetHeader className="pb-4 border-b border-border text-left">
-                <SheetTitle className="flex items-center gap-2.5 text-sm font-semibold">
-                  <div className="w-7 h-7 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
-                    MS
-                  </div>
-                  <div>
-                    <div className="text-foreground">Mohit Sharma</div>
-                    <div className="text-[11px] text-muted-foreground font-mono font-normal">
-                      Full Stack Developer
-                    </div>
-                  </div>
-                </SheetTitle>
-              </SheetHeader>
-
-              <div className="flex flex-col gap-1 py-4">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.href.substring(1);
-                  return (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setSheetOpen(false)}
-                      className={cn(
-                        'flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors',
-                        isActive
-                          ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                      )}
-                    >
-                      <span>{item.name}</span>
-                    </a>
-                  );
-                })}
-              </div>
-
-              <div className="pt-4 border-t border-border space-y-2">
-                <Button
-                  variant="outline"
-                  className="w-full justify-between text-xs h-9"
-                  onClick={() => {
-                    setSheetOpen(false);
-                    onOpenCommand();
-                  }}
-                >
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <Search className="w-3.5 h-3.5" />
-                    <span>Search</span>
-                  </span>
-                  <kbd className="text-[10px] font-mono text-muted-foreground">⌘K</kbd>
-                </Button>
-
-                <Button
-                  variant="default"
-                  className="w-full gap-2 text-xs h-9"
-                  onClick={() => {
-                    setSheetOpen(false);
-                    onOpenResume();
-                  }}
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>View / Download Resume</span>
-                </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
+        {/* Mobile Hamburger Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2 rounded border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:text-[#355C45] hover:border-[#355C45] transition-colors"
+        >
+          {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b border-[#D2CCBE] bg-[#EAE7DE] px-4 py-4 space-y-2">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`block px-3 py-2 text-xs font-mono uppercase tracking-wider rounded border transition-colors ${
+                  isActive
+                    ? 'bg-[#355C45] text-[#F0EDE5] border-[#355C45]'
+                    : 'bg-[#F0EDE5] text-[#62665E] border-[#D2CCBE] hover:text-[#252A25]'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 };

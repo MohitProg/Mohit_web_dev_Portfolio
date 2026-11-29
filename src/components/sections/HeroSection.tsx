@@ -1,163 +1,218 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  ArrowRight,
-  FileText,
+  ArrowDown,
+  Check,
+  Copy,
+  ExternalLink,
   Github,
   Linkedin,
   Mail,
   MapPin,
+  Sparkles,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/Badge';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
-interface HeroSectionProps {
-  onOpenResume: () => void;
-}
+export const HeroSection: React.FC = () => {
+  const [copied, setCopied] = useState(false);
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback
+      window.location.href = `mailto:${PERSONAL_INFO.email}`;
+    }
+  };
+
+  const handleScrollToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById('work');
+    if (target) {
+      const topOffset = 70;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section
-      id="home"
-      className="pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 max-w-6xl mx-auto"
+      id="hero"
+      aria-label="Introduction"
+      className="relative pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-[#D2CCBE] bg-[#EAE7DE]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Introduction, Copy, CTAs, Socials */}
-        <div className="lg:col-span-7 space-y-6 text-left">
-          {/* Availability Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Eyebrow & Status Row */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#D2CCBE]/70">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#355C45]">
+              {PERSONAL_INFO.heroEyebrow}
             </span>
-            <span>{PERSONAL_INFO.availability}</span>
           </div>
 
-          {/* Name & Headline */}
-          <div className="space-y-1.5">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              {PERSONAL_INFO.name}
-            </h1>
-            <p className="text-lg sm:text-xl font-medium text-blue-600 dark:text-blue-400">
-              Full Stack Software Developer
-            </p>
+          {/* Availability Status Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#355C45]/25 bg-[#F0EDE5] text-[#355C45] text-xs font-mono">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#355C45] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#355C45]" />
+            </span>
+            <span>{PERSONAL_INFO.availabilityBadge}</span>
           </div>
+        </div>
 
-          {/* User-Specified Authentic Introduction */}
-          <div className="space-y-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-            <p>
-              Hi, I&apos;m <span className="text-foreground font-semibold">Mohit Sharma</span>.
-            </p>
-            <p>
-              Full Stack Software Developer with approximately 1.5 years of professional experience building web applications using the MERN stack and TypeScript.
-            </p>
-            <p>
-              Currently working as an <span className="text-foreground font-semibold">Assistant Software Developer at Optimize Innovation</span>, contributing to real-time applications, WebRTC-based systems, multi-screen recording solutions and enterprise management platforms.
-            </p>
-            <p>
-              I enjoy solving practical problems and building scalable, maintainable software.
-            </p>
-          </div>
+        {/* Main Hero Grid: Asymmetrical Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column (7 cols): Editorial Typography & Narrative */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#252A25] leading-[1.1] font-sans">
+                {PERSONAL_INFO.headline}
+              </h1>
 
-          {/* Primary & Secondary Call to Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#projects">
-              <Button size="lg" className="gap-2 text-xs font-medium">
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </a>
-
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={onOpenResume}
-              className="gap-2 text-xs font-medium"
-            >
-              <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Download Resume</span>
-            </Button>
-          </div>
-
-          {/* Social Links & Location */}
-          <div className="pt-2 border-t border-border flex flex-wrap items-center justify-between gap-4 max-w-xl">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-muted-foreground">Find me on:</span>
-              <TooltipProvider>
-                <div className="flex items-center gap-2">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <a
-                        href={PERSONAL_INFO.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-2 rounded-md border border-border bg-background hover:bg-muted text-foreground transition-colors"
-                        aria-label="GitHub Profile"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent>GitHub Profile</TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <a
-                        href={PERSONAL_INFO.linkedinUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-2 rounded-md border border-border bg-background hover:bg-muted text-foreground transition-colors"
-                        aria-label="LinkedIn Profile"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent>LinkedIn Profile</TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <a
-                        href={`mailto:${PERSONAL_INFO.email}`}
-                        className="p-2 rounded-md border border-border bg-background hover:bg-muted text-foreground transition-colors"
-                        aria-label="Send Email"
-                      >
-                        <Mail className="w-4 h-4" />
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent>{PERSONAL_INFO.email}</TooltipContent>
-                  </Tooltip>
-                </div>
-              </TooltipProvider>
+              <p className="text-base sm:text-lg text-[#62665E] leading-relaxed max-w-2xl font-sans">
+                {PERSONAL_INFO.heroDescription}
+              </p>
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>{PERSONAL_INFO.location}</span>
+            {/* CTAs and Interaction Controls */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#work"
+                onClick={handleScrollToWork}
+                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-md bg-[#355C45] text-[#F0EDE5] hover:bg-[#2A4B37] font-sans text-xs font-semibold tracking-wide uppercase transition-colors duration-150 shadow-xs"
+              >
+                <span>Explore Selected Work</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] hover:bg-[#E2DED2] text-[#252A25] font-sans text-xs font-medium transition-colors duration-150"
+                aria-label="Copy email address"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#355C45]" />
+                    <span className="font-mono text-xs text-[#355C45] font-medium">
+                      Email Copied!
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#62665E]" />
+                    <span className="font-mono text-xs">Copy Email</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* External Links Strip */}
+            <div className="pt-4 flex flex-wrap items-center gap-4 text-xs font-mono">
+              <span className="text-[#62665E]">Connect:</span>
+              <div className="flex items-center gap-3">
+                <a
+                  href={PERSONAL_INFO.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:border-[#355C45] hover:text-[#355C45] transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                  <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:border-[#355C45] hover:text-[#355C45] transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                </a>
+
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:border-[#355C45] hover:text-[#355C45] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Direct Mail</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (5 cols): Editorial Architectural Portrait Card */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[340px] rounded-lg border border-[#D2CCBE] bg-[#F0EDE5] p-3 shadow-xs">
+              {/* Photo Frame with Proper Headroom */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-[#D2CCBE] bg-[#E2DED2]/50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/mohit_portrait.jpeg"
+                  alt={`${PERSONAL_INFO.name} — Software Developer`}
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                />
+
+                {/* Subtle Monogram Watermark Badge */}
+                <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#EAE7DE]/95 backdrop-blur-xs border border-[#D2CCBE] text-[10px] font-mono font-semibold text-[#355C45]">
+                  {PERSONAL_INFO.monogram} · ENGINEER
+                </div>
+              </div>
+
+              {/* Dignified Caption / Metadata below photo */}
+              <div className="pt-3 px-1 flex items-center justify-between text-xs">
+                <div>
+                  <p className="font-sans font-semibold text-[#252A25] text-xs">
+                    {PERSONAL_INFO.name}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#62665E]">
+                    Software Developer
+                  </p>
+                </div>
+                <div className="flex items-center gap-1 text-[11px] font-mono text-[#62665E]">
+                  <MapPin className="w-3 h-3 text-[#355C45]" />
+                  <span>{PERSONAL_INFO.location}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Circular Profile Image */}
-        <div className="lg:col-span-5 flex justify-center items-center">
-          <div className="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] lg:w-[340px] lg:h-[340px] rounded-full p-2 bg-card border border-border shadow-lg shadow-black/5 dark:shadow-black/30 shrink-0 aspect-square">
-            <div className="w-full h-full rounded-full overflow-hidden bg-muted">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={PERSONAL_INFO.portraitImage}
-                alt={PERSONAL_INFO.name}
-                className="w-full h-full object-cover object-top rounded-full"
-                loading="eager"
-              />
+        {/* Bottom Technical Metadata Grid */}
+        <div className="mt-14 pt-8 border-t border-[#D2CCBE] grid grid-cols-2 md:grid-cols-4 gap-6">
+          {PERSONAL_INFO.metadata.map((item) => (
+            <div key={item.label} className="space-y-1">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-[#62665E]">
+                {item.label}
+              </span>
+              <span className="block font-sans text-sm font-semibold text-[#252A25]">
+                {item.value}
+              </span>
             </div>
+          ))}
+        </div>
+
+        {/* Current Focus Note Banner */}
+        <div className="mt-6 p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] flex items-start gap-3">
+          <Sparkles className="w-4 h-4 text-[#A65F43] shrink-0 mt-0.5" />
+          <div className="text-xs space-y-0.5">
+            <span className="font-mono font-semibold text-[#252A25] uppercase tracking-wide mr-2">
+              Current Engineering Focus:
+            </span>
+            <span className="text-[#62665E] font-sans">
+              {PERSONAL_INFO.currentFocus}
+            </span>
           </div>
         </div>
       </div>

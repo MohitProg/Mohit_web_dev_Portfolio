@@ -1,39 +1,30 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import { Navbar } from '@/components/shared/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { EducationSection } from '@/components/sections/EducationSection';
+import { AboutSection } from '@/components/sections/AboutSection';
+import { ExperienceSection } from '@/components/sections/ExperienceSection';
+import { NotesSection } from '@/components/sections/NotesSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Footer } from '@/components/shared/Footer';
-import { CommandPalette } from '@/components/shared/CommandPalette';
-import { ResumeModal } from '@/components/shared/ResumeModal';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
 export default function Home() {
-  const [commandOpen, setCommandOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
-
-  // JSON-LD Schema for SEO
+  // JSON-LD Schema for Search Engines
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: PERSONAL_INFO.name,
-    jobTitle: 'Full Stack Software Developer',
+    jobTitle: 'Full-Stack Web Developer & Software Developer',
+    description: PERSONAL_INFO.heroDescription,
     worksFor: {
       '@type': 'Organization',
-      name: PERSONAL_INFO.currentCompany,
+      name: 'Optimize Innovation',
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: PERSONAL_INFO.education.institution,
+      name: 'Amity University',
     },
-    url: 'https://webtechversion2.web.app',
-    image: 'https://webtechversion2.web.app/images/mohit_portrait.jpeg',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Delhi',
@@ -42,63 +33,43 @@ export default function Home() {
     sameAs: [
       PERSONAL_INFO.githubUrl,
       PERSONAL_INFO.linkedinUrl,
-      PERSONAL_INFO.blogUrl,
     ],
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-sans">
-      {/* Structured Data Schema */}
+    <div className="min-h-screen bg-[#EAE7DE] text-[#252A25] font-sans selection:bg-[#355C45] selection:text-[#F0EDE5]">
+      {/* Search Engine Structured Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Sticky Header Navbar */}
-      <Navbar
-        onOpenCommand={() => setCommandOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
+      {/* Editorial Single-Row Sticky Header */}
+      <Navbar />
 
-      {/* Main Content Sections */}
-      <main className="relative">
-        {/* 1. Hero */}
-        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+      {/* Main Portfolio Sections */}
+      <main id="main-content">
+        {/* 1. Hero Section */}
+        <HeroSection />
 
-        {/* 2. About Me */}
-        <AboutSection />
-
-        {/* 3. Technical Skills */}
-        <SkillsSection />
-
-        {/* 4. Professional Experience */}
-        <ExperienceSection />
-
-        {/* 5. Featured Projects */}
+        {/* 2. Selected Work (Projects & Case Studies) */}
         <ProjectsSection />
 
-        {/* 6. Education */}
-        <EducationSection />
+        {/* 3. About & Philosophy (with Education & Active Learning) */}
+        <AboutSection />
 
-        {/* 7. Contact */}
+        {/* 4. Production Experience & Technical Capabilities */}
+        <ExperienceSection />
+
+        {/* 5. Engineering Notes & Architecture Writings */}
+        <NotesSection />
+
+        {/* 6. Contact Section & Direct Communication */}
         <ContactSection />
       </main>
 
-      {/* Footer */}
+      {/* Editorial Footer */}
       <Footer />
-
-      {/* Quick Command Palette (Cmd+K / Ctrl+K) */}
-      <CommandPalette
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        onOpenResume={() => setResumeOpen(true)}
-      />
-
-      {/* Resume Dialog Modal */}
-      <ResumeModal
-        open={resumeOpen}
-        onOpenChange={setResumeOpen}
-      />
     </div>
   );
 }
