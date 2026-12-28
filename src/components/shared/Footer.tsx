@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
                 {PERSONAL_INFO.name}
               </p>
               <p className="font-mono text-[11px] text-[#D2CCBE]/75">
-                Software Developer · Full-Stack Systems
+                {PERSONAL_INFO.title}
               </p>
             </div>
           </div>
@@ -50,12 +50,12 @@ export const Footer: React.FC = () => {
           </nav>
 
           {/* Socials & Back to Top */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={PERSONAL_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
               aria-label="GitHub Profile"
             >
               <Github className="w-3.5 h-3.5" />
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
               aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-3.5 h-3.5" />
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
 
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="p-2 rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-[#D2CCBE] transition-colors"
               aria-label="Email Mohit Sharma"
             >
               <Mail className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-xs font-mono text-[#D2CCBE] transition-colors ml-2"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded border border-[#2C4737] bg-[#22382B] hover:border-[#D5C6A5] hover:text-[#D5C6A5] text-xs font-mono text-[#D2CCBE] transition-colors sm:ml-2"
               aria-label="Scroll back to top"
             >
               <span>Top</span>
@@ -97,7 +97,7 @@ export const Footer: React.FC = () => {
             © {currentYear} Mohit Sharma. All rights reserved.
           </p>
           <p>
-            Designed &amp; engineered with Next.js, TypeScript &amp; Tailwind CSS.
+            Built with Next.js &amp; Tailwind CSS.
           </p>
         </div>
       </div>

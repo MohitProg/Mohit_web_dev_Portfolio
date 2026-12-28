@@ -42,16 +42,64 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/engineering",
+      "regex": "^/engineering(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/engineering(?:/)?$"
+    },
+    {
+      "page": "/experience",
+      "regex": "^/experience(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/experience(?:/)?$"
+    },
+    {
       "page": "/icon.jpeg",
       "regex": "^/icon\\.jpeg(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/icon\\.jpeg(?:/)?$"
     },
     {
+      "page": "/projects",
+      "regex": "^/projects(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/projects(?:/)?$"
+    },
+    {
       "page": "/resume",
       "regex": "^/resume(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/resume(?:/)?$"
+    },
+    {
+      "page": "/skills",
+      "regex": "^/skills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/skills(?:/)?$"
+    },
+    {
+      "page": "/writing",
+      "regex": "^/writing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/writing(?:/)?$"
+    },
+    {
+      "page": "/youtube",
+      "regex": "^/youtube(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/youtube(?:/)?$"
     }
   ],
   "dataRoutes": [],

@@ -301,7 +301,7 @@ export default function ResumePage() {
               </h1>
 
               <p className="text-xs sm:text-sm font-semibold tracking-wide text-blue-700 uppercase m-0">
-                Full Stack Developer <span className="text-slate-400 font-normal">|</span> MERN Stack Developer <span className="text-slate-400 font-normal">|</span> Software Engineer
+                Full Stack Developer <span className="text-slate-400 font-normal">|</span> React.js <span className="text-slate-400 font-normal">|</span> Next.js <span className="text-slate-400 font-normal">|</span> Node.js
               </p>
 
               {/* Neatly aligned contact information */}
@@ -334,7 +334,7 @@ export default function ResumePage() {
                 <span className="text-slate-300">•</span>
 
                 <a
-                  href={PERSONAL_INFO.blogUrl}
+                  href={PERSONAL_INFO.liveSiteUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-blue-700 font-semibold hover:underline print:text-slate-800 print:no-underline"
@@ -346,7 +346,7 @@ export default function ResumePage() {
                 <span className="text-slate-300">•</span>
 
                 <a
-                  href="https://linkedin.com"
+                  href={PERSONAL_INFO.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-600 hover:underline print:no-underline"
@@ -358,7 +358,7 @@ export default function ResumePage() {
                 <span className="text-slate-300">•</span>
 
                 <a
-                  href="https://github.com"
+                  href={PERSONAL_INFO.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-600 hover:underline print:no-underline"
@@ -410,19 +410,186 @@ export default function ResumePage() {
         <section className="mb-5 print:mb-4">
           <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-2 flex items-center justify-between">
             <span>Professional Summary</span>
-            <span className="text-[11px] font-medium text-slate-500 font-mono hidden sm:inline">
-              ~1.5 Years Production Experience
-            </span>
           </h2>
           <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed m-0 text-justify sm:text-left">
-            Full Stack Developer with approximately <strong>1.5 years of professional engineering experience</strong> specializing in the MERN stack (React.js, Next.js, Node.js, Express.js, MongoDB) and real-time distributed web systems. Proven track record at <strong>Optimize Innovation</strong> architecting enterprise modules including low-latency desktop-to-admin monitoring &amp; live streaming using the <strong>Janus WebRTC Gateway</strong> and Socket.io, multi-screen video recording pipelines, and face-recognition attendance integrations. Skilled in designing scalable RESTful APIs, implementing Redis caching, database indexing, and engineering production-oriented applications from architecture to deployment.
+            {PERSONAL_INFO.professionalSummary}
           </p>
         </section>
 
         {/* =====================================================================
-            3. TECHNICAL SKILLS (Categorized, Recruiter & ATS friendly)
+            3. EDUCATION & CERTIFICATIONS
+            ===================================================================== */}
+        <section className="mb-5 print:mb-4 print:break-inside-avoid">
+          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
+            Education &amp; Certifications
+          </h2>
+
+          <div className="space-y-1.5 text-xs sm:text-[12.5px]">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span className="font-bold text-slate-900">
+                  Bachelor of Computer Applications (BCA)
+                </span>
+                <span className="text-slate-600"> — Amity University, Delhi</span>
+              </div>
+              <span className="font-mono text-slate-500 text-xs">2026</span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span className="font-bold text-slate-900">
+                  Web Development Certification
+                </span>
+                <span className="text-slate-600"> — Global Institute of Cyber Security and Ethical Hacking</span>
+              </div>
+              <span className="font-mono text-emerald-700 text-xs font-semibold">6-month program</span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span className="font-bold text-slate-900">
+                  Data Structures &amp; Algorithms
+                </span>
+                <span className="text-slate-600"> — Apna College</span>
+              </div>
+              <span className="font-mono text-slate-500 text-xs">
+                Coursework (in progress; not listed as a completed certification)
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            4. PROFESSIONAL EXPERIENCE
             ===================================================================== */}
         <section className="mb-5 print:mb-4">
+          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
+            Professional Experience
+          </h2>
+
+          <div className="space-y-4 print:space-y-3.5">
+            {EMPLOYMENT_RECORDS.map((exp, idx) => (
+              <article key={exp.id} className="print:break-inside-avoid">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 text-xs sm:text-sm font-bold text-slate-900">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={idx === 0 ? 'text-blue-900 font-extrabold' : 'text-slate-800 font-bold'}>
+                      {exp.role}
+                    </span>
+                    <span className="text-slate-400 font-normal">|</span>
+                    <span className="text-slate-800 font-semibold">{exp.company}</span>
+                    <span className="text-slate-500 font-normal text-xs">({exp.location})</span>
+                  </div>
+                  <span className="text-xs text-slate-600 font-medium font-mono shrink-0">
+                    {exp.period}
+                  </span>
+                </div>
+
+                <ul className="list-disc list-outside ml-4 mt-1.5 space-y-1 text-xs sm:text-[12.5px] text-slate-700 leading-relaxed">
+                  {exp.responsibilities.map((resp, rIdx) => (
+                    <li key={rIdx}>{resp}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* =====================================================================
+            5. PROJECTS
+            ===================================================================== */}
+        <section className="mb-5 print:mb-4">
+          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
+            Projects
+          </h2>
+
+          <div className="space-y-3.5 print:space-y-3">
+            <article className="print:break-inside-avoid">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm font-bold text-slate-900">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <a
+                    href={PROJECT_CASE_FILES[0]?.liveUrl || PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-blue-700 hover:underline font-bold inline-flex items-center gap-1 print:text-slate-900 print:no-underline"
+                  >
+                    <span>AI Resume Builder &amp; Resume Tracker</span>
+                    <ExternalLink className="w-3 h-3 text-blue-600 print:hidden" />
+                  </a>
+                  <span className="text-xs font-normal text-slate-500 font-mono">
+                    | React.js, Tailwind CSS, Prisma, MongoDB, Gemini AI
+                  </span>
+                </div>
+              </div>
+              <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-xs sm:text-[12.5px] text-slate-700">
+                <li>
+                  Built an application that lets users create and manage resumes, choose from multiple templates, generate resume PDFs and download them.
+                </li>
+                <li>
+                  Implemented resume CRUD operations, AI-assisted resume generation and resume-history tracking.
+                </li>
+              </ul>
+            </article>
+
+            <article className="print:break-inside-avoid">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm font-bold text-slate-900">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <a
+                    href={PROJECT_CASE_FILES[1]?.liveUrl || PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-blue-700 hover:underline font-bold inline-flex items-center gap-1 print:text-slate-900 print:no-underline"
+                  >
+                    <span>Social Media Application (Ongoing)</span>
+                    <ExternalLink className="w-3 h-3 text-blue-600 print:hidden" />
+                  </a>
+                  <span className="text-xs font-normal text-slate-500 font-mono">
+                    | React.js, PostgreSQL, Prisma, Tailwind CSS, Socket.IO, AWS S3, Google OAuth, shadcn/ui
+                  </span>
+                </div>
+              </div>
+              <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-xs sm:text-[12.5px] text-slate-700">
+                <li>
+                  Developing a responsive social platform with posts, follow/unfollow, likes, saved posts, comments and Google OAuth authentication.
+                </li>
+                <li>
+                  Implementing real-time notifications and user active/inactive status using sockets; using AWS S3 for profile photos and media uploads.
+                </li>
+              </ul>
+            </article>
+
+            <article className="print:break-inside-avoid">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm font-bold text-slate-900">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <a
+                    href={PROJECT_CASE_FILES[2]?.liveUrl || PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-blue-700 hover:underline font-bold inline-flex items-center gap-1 print:text-slate-900 print:no-underline"
+                  >
+                    <span>WebTech Blog WebApp</span>
+                    <ExternalLink className="w-3 h-3 text-blue-600 print:hidden" />
+                  </a>
+                  <span className="text-xs font-normal text-slate-500 font-mono">
+                    | MongoDB, Express.js, React.js, Node.js
+                  </span>
+                </div>
+              </div>
+              <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-xs sm:text-[12.5px] text-slate-700">
+                <li>
+                  Built a MERN-based blogging application with post creation, editing, deletion, likes, comments and saved blogs.
+                </li>
+                <li>
+                  Implemented a responsive interface and OTP-verified login and registration flows.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            6. TECHNICAL SKILLS
+            ===================================================================== */}
+        <section className="print:break-inside-avoid">
           <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
             Technical Skills
           </h2>
@@ -430,17 +597,17 @@ export default function ResumePage() {
           <div className="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1">
               <span className="font-bold text-slate-900 sm:w-44 shrink-0">
-                Programming Languages:
+                Languages:
               </span>
-              <span>JavaScript (ES6+), TypeScript, Java, HTML5, CSS3</span>
+              <span>JavaScript, Java, Python (used for face-verification functionality)</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1">
               <span className="font-bold text-slate-900 sm:w-44 shrink-0">
-                Frontend Technologies:
+                Frontend:
               </span>
               <span>
-                React.js, Next.js (14/15 App Router), Tailwind CSS, Redux Toolkit, Zustand, Material UI, Bootstrap 5, Responsive Design
+                React.js, Next.js, Tailwind CSS, responsive UI development, UI component libraries
               </span>
             </div>
 
@@ -449,240 +616,35 @@ export default function ResumePage() {
                 Backend &amp; Real-Time:
               </span>
               <span>
-                Node.js, Express.js, RESTful API Architecture, WebSockets, Socket.io, Janus WebRTC Gateway (Live Streaming), JWT Auth, RBAC, Zod Validation
+                Node.js, REST APIs, WebSockets, Socket.IO, Janus, SMTP
               </span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1">
               <span className="font-bold text-slate-900 sm:w-44 shrink-0">
-                Databases &amp; Caching:
+                Databases &amp; ORM:
               </span>
               <span>
-                MongoDB (Mongoose ODM), PostgreSQL, Prisma ORM, Redis (Session Sync &amp; In-Memory Caching), Compound Indexing, Query Optimization
+                PostgreSQL, MongoDB, MySQL, Prisma
               </span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1">
               <span className="font-bold text-slate-900 sm:w-44 shrink-0">
-                Developer Tools &amp; Cloud:
+                Cloud &amp; Storage:
               </span>
               <span>
-                Git, GitHub, Docker, Postman, AWS (S3, EC2 Basics), Vercel, Render, Firebase Hosting &amp; DB, Linux CLI
+                AWS S3
               </span>
             </div>
-          </div>
-        </section>
 
-        {/* =====================================================================
-            4. PROFESSIONAL EXPERIENCE
-            Highlight real work at Optimize Innovation (Janus, Leave, IT, Productivity, Face Recognition)
-            ===================================================================== */}
-        <section className="mb-5 print:mb-4">
-          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
-            Professional Experience
-          </h2>
-
-          <div className="space-y-4 print:space-y-3.5">
-            {/* Record 1: Optimize Innovation (Full-time) */}
-            <article className="print:break-inside-avoid">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 text-xs sm:text-sm font-bold text-slate-900">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-blue-900 font-extrabold">Assistant Software Developer</span>
-                  <span className="text-slate-400 font-normal">|</span>
-                  <span className="text-slate-800 font-semibold">Optimize Innovation</span>
-                  <span className="text-slate-500 font-normal text-xs">({EMPLOYMENT_RECORDS[0]?.location || 'Delhi, India'})</span>
-                </div>
-                <span className="text-xs text-slate-600 font-medium font-mono shrink-0">
-                  {EMPLOYMENT_RECORDS[0]?.period || 'Sep 2025 — Present'}
-                </span>
-              </div>
-
-              <div className="text-[11px] font-semibold text-blue-700 mt-0.5 mb-1.5">
-                Core Systems: Desktop-to-Admin Streaming (Janus WebRTC), Multi-Screen Video Recording, Leave Management, IT &amp; Productivity Systems
-              </div>
-
-              <ul className="list-disc list-outside ml-4 space-y-1 text-xs sm:text-[12.5px] text-slate-700 leading-relaxed">
-                <li>
-                  <strong>Desktop-to-Admin Monitoring &amp; Streaming (Janus Gateway):</strong> Architected and deployed low-latency real-time video streaming pipelines using Janus WebRTC Gateway and Socket.io, enabling enterprise administrators to monitor multiple employee workstation displays concurrently with sub-second latency.
-                </li>
-                <li>
-                  <strong>Multi-Screen Video Recording Pipeline:</strong> Engineered an independent background video recording service to capture, compress, and securely archive multi-monitor employee activity to cloud storage without degrading client system performance.
-                </li>
-                <li>
-                  <strong>Leave Management System:</strong> Built full-stack features for the enterprise Leave Management System, implementing multi-tier approval workflows, automated leave balance computations, and role-based notification triggers.
-                </li>
-                <li>
-                  <strong>IT Management &amp; Productivity Systems:</strong> Developed administrative modules for device hardware inventory tracking, application usage analytics, productivity metrics, and policy management controls.
-                </li>
-                <li>
-                  <strong>Face-Recognition Feature Development:</strong> Integrated camera-based facial recognition attendance and identity verification workflows against registered employee databases.
-                </li>
-                <li>
-                  <strong>API &amp; Database Architecture:</strong> Built modular RESTful APIs using Node.js/Express with Zod validation, JWT authentication, and compound MongoDB indexing for fast analytical query execution.
-                </li>
-              </ul>
-            </article>
-
-            {/* Record 2: Optimize Innovation (Internship) */}
-            <article className="print:break-inside-avoid">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 text-xs sm:text-sm font-bold text-slate-900">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-slate-800 font-bold">Assistant Software Developer Intern</span>
-                  <span className="text-slate-400 font-normal">|</span>
-                  <span className="text-slate-700 font-semibold">Optimize Innovation</span>
-                  <span className="text-slate-500 font-normal text-xs">(Delhi, India)</span>
-                </div>
-                <span className="text-xs text-slate-600 font-medium font-mono shrink-0">
-                  Apr 2025 — Sep 2025
-                </span>
-              </div>
-
-              <ul className="list-disc list-outside ml-4 mt-1.5 space-y-1 text-xs sm:text-[12.5px] text-slate-700 leading-relaxed">
-                <li>
-                  Developed reusable, high-performance UI components using React.js and Tailwind CSS across internal administrative dashboards, improving codebase modularity.
-                </li>
-                <li>
-                  Created backend REST endpoints in Node.js/Express for employee data retrieval and activity log indexing.
-                </li>
-                <li>
-                  Implemented client-side caching and optimistic UI updates, reducing perceived dashboard loading times.
-                </li>
-              </ul>
-            </article>
-
-            {/* Record 3: iDESIGN.market (Internship) */}
-            <article className="print:break-inside-avoid">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 text-xs sm:text-sm font-bold text-slate-900">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-slate-800 font-bold">Frontend Developer Intern</span>
-                  <span className="text-slate-400 font-normal">|</span>
-                  <span className="text-slate-700 font-semibold">iDESIGN.market</span>
-                  <span className="text-slate-500 font-normal text-xs">(Gurugram, India)</span>
-                </div>
-                <span className="text-xs text-slate-600 font-medium font-mono shrink-0">
-                  Apr 2024 — Jul 2024
-                </span>
-              </div>
-
-              <ul className="list-disc list-outside ml-4 mt-1.5 space-y-1 text-xs sm:text-[12.5px] text-slate-700 leading-relaxed">
-                <li>
-                  Engineered responsive, accessible React.js interfaces for collaborative design platform, contributing to a <strong>25% uplift in user session engagement</strong>.
-                </li>
-                <li>
-                  Integrated RESTful API services with Redux state management, client-side caching, and role-based route guards.
-                </li>
-                <li>
-                  Implemented secure JWT-based authentication flows and client-side input validations across user sign-up and onboarding journeys.
-                </li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            5. FEATURED PROJECTS
-            Strongest existing verified projects with stack and links
-            ===================================================================== */}
-        <section className="mb-5 print:mb-4">
-          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
-            Key Engineering Projects
-          </h2>
-
-          <div className="space-y-3.5 print:space-y-3">
-            {PROJECT_CASE_FILES.map((proj) => (
-              <article key={proj.id} className="print:break-inside-avoid">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs sm:text-sm font-bold text-slate-900">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {proj.liveUrl || proj.githubUrl ? (
-                      <a
-                        href={proj.liveUrl || proj.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-blue-700 hover:underline font-bold inline-flex items-center gap-1 print:text-slate-900 print:no-underline"
-                      >
-                        <span>{proj.title}</span>
-                        <ExternalLink className="w-3 h-3 text-blue-600 print:hidden" />
-                      </a>
-                    ) : (
-                      <span className="text-slate-900">{proj.title}</span>
-                    )}
-
-                    <span className="text-xs font-normal text-slate-500 font-mono">
-                      | {proj.techStack.slice(0, 5).join(', ')}
-                    </span>
-                  </div>
-
-                  {proj.liveUrl && (
-                    <a
-                      href={proj.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] font-mono text-slate-500 hover:text-blue-600 font-normal print:hidden"
-                    >
-                      {proj.liveUrl.replace('https://', '')}
-                    </a>
-                  )}
-                </div>
-
-                <p className="mt-1 text-xs sm:text-[12.5px] text-slate-700 leading-relaxed m-0">
-                  {proj.solution || proj.problem}
-                </p>
-
-                {proj.architectureHighlights && proj.architectureHighlights.length > 0 && (
-                  <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-xs text-slate-600">
-                    {proj.architectureHighlights.slice(0, 2).map((highlight, idx) => (
-                      <li key={idx}>{highlight}</li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* =====================================================================
-            6. EDUCATION & CERTIFICATIONS
-            ===================================================================== */}
-        <section className="print:break-inside-avoid">
-          <h2 className="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
-            Education &amp; Certifications
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-[12.5px]">
-            {/* Degree */}
-            <div className="space-y-0.5">
-              <div className="flex items-baseline justify-between">
-                <span className="font-bold text-slate-900">
-                  {PERSONAL_INFO.education.degree}
-                </span>
-                <span className="font-mono text-slate-500 text-xs">
-                  {PERSONAL_INFO.education.year}
-                </span>
-              </div>
-              <p className="text-slate-600 m-0">
-                {PERSONAL_INFO.education.institution} • Graduation Year {PERSONAL_INFO.education.year}
-              </p>
-              <p className="text-[11px] text-slate-500 m-0">
-                Coursework: Data Structures &amp; Algorithms, OOP (Java), Database Management (SQL/NoSQL)
-              </p>
-            </div>
-
-            {/* Certification */}
-            <div className="space-y-0.5">
-              <div className="flex items-baseline justify-between">
-                <span className="font-bold text-slate-900">
-                  {PERSONAL_INFO.certification.title}
-                </span>
-                <span className="font-mono text-emerald-700 text-xs font-semibold">
-                  {PERSONAL_INFO.certification.status}
-                </span>
-              </div>
-              <p className="text-slate-600 m-0">
-                {PERSONAL_INFO.certification.issuer}
-              </p>
-              <p className="text-[11px] text-slate-500 m-0">
-                Hands-on training in Full Stack MERN Development, REST APIs, and production deployment
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1">
+              <span className="font-bold text-slate-900 sm:w-44 shrink-0">
+                AI Tools / Models:
+              </span>
+              <span>
+                Gemini, Claude, ChatGPT
+              </span>
             </div>
           </div>
         </section>

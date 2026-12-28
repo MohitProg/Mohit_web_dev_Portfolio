@@ -2,6 +2,14 @@
   "/_not-found/page": "/_not-found",
   "/_global-error/page": "/_global-error",
   "/icon.jpeg/route": "/icon.jpeg",
-  "/page": "/",
-  "/resume/page": "/resume"
+  "/resume/page": "/resume",
+  "/(portfolio)/about/page": "/about",
+  "/(portfolio)/engineering/page": "/engineering",
+  "/(portfolio)/experience/page": "/experience",
+  "/(portfolio)/projects/page": "/projects",
+  "/(portfolio)/skills/page": "/skills",
+  "/(portfolio)/page": "/",
+  "/(portfolio)/writing/page": "/writing",
+  "/(portfolio)/contact/page": "/contact",
+  "/(portfolio)/youtube/page": "/youtube"
 }

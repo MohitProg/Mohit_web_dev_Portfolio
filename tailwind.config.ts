@@ -18,50 +18,41 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Warm Botanical & Earthy Editorial Palette
-        sand: {
-          DEFAULT: "#EAE7DE", // Warm Sand (Main background)
-          muted: "#E2DED2",   // Muted Beige (Alternate sections)
-          dark: "#DDD7C8",    // Slightly darker beige (Notes)
-          gold: "#D5C6A5",    // Muted Sand Gold (Subtle highlights)
+        canvas: {
+          DEFAULT: "rgb(var(--color-canvas) / <alpha-value>)",
+          alt: "rgb(var(--color-canvas-alt) / <alpha-value>)",
+          deep: "rgb(var(--color-canvas-deep) / <alpha-value>)",
         },
-        cream: "#F0EDE5",     // Warm Cream (Card background)
-        charcoal: "#252A25",  // Deep Charcoal (Primary text)
-        olive: {
-          DEFAULT: "#62665E", // Muted Olive Grey (Secondary text)
-          dark: "#4E524A",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        ink: {
+          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted) / <alpha-value>)",
+          selection: "rgb(var(--color-ink-selection) / <alpha-value>)",
         },
-        botanical: {
-          DEFAULT: "#355C45", // Botanical Green (Primary accent)
-          hover: "#2A4B37",
-          dark: "#22382B",    // Deep Botanical Green (Contact background)
-          surface: "#1A281F", // Dark Earthy Green (Footer surface)
-          light: "#E8EFEA",
+        edge: {
+          DEFAULT: "rgb(var(--color-edge) / <alpha-value>)",
+          strong: "rgb(var(--color-edge-strong) / <alpha-value>)",
         },
-        terracotta: {
-          DEFAULT: "#A65F43", // Soft Terracotta (Secondary accent)
-          hover: "#8E4E35",
-          light: "#F7ECE7",
+        brand: {
+          DEFAULT: "rgb(var(--color-brand) / <alpha-value>)",
+          hover: "rgb(var(--color-brand-hover) / <alpha-value>)",
+          soft: "rgb(var(--color-brand-soft) / <alpha-value>)",
         },
-        stone: {
-          DEFAULT: "#D2CCBE", // Warm Stone (Borders)
-          border: "#D2CCBE",
-          dark: "#BDB6A5",
+        clay: {
+          DEFAULT: "rgb(var(--color-clay) / <alpha-value>)",
+          hover: "rgb(var(--color-clay-hover) / <alpha-value>)",
+          soft: "rgb(var(--color-clay-soft) / <alpha-value>)",
         },
-
-        // Shorthand editorial mappings
-        editorial: {
-          bg: "#EAE7DE",
-          section: "#E2DED2",
-          card: "#F0EDE5",
-          text: "#252A25",
-          muted: "#62665E",
-          accent: "#355C45",
-          secondary: "#A65F43",
-          highlight: "#D5C6A5",
-          border: "#D2CCBE",
+        sandgold: {
+          DEFAULT: "rgb(var(--color-sandgold) / <alpha-value>)",
+          dark: "rgb(var(--color-sandgold-dark) / <alpha-value>)",
         },
-
+        slatepanel: {
+          DEFAULT: "rgb(var(--color-slatepanel) / <alpha-value>)",
+          deep: "rgb(var(--color-slatepanel-deep) / <alpha-value>)",
+          card: "rgb(var(--color-slatepanel-card) / <alpha-value>)",
+          border: "rgb(var(--color-slatepanel-border) / <alpha-value>)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -100,20 +91,6 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],
-      },
-      keyframes: {
-        "drawer-in": {
-          from: { transform: "translateX(100%)" },
-          to: { transform: "translateX(0)" },
-        },
-        "drawer-out": {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(100%)" },
-        },
-      },
-      animation: {
-        "drawer-in": "drawer-in 0.25s ease-out",
-        "drawer-out": "drawer-out 0.2s ease-in",
       },
     },
   },

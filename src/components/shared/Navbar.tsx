@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
               {PERSONAL_INFO.name}
             </span>
             <span className="font-mono text-[10px] text-[#62665E] -mt-0.5 tracking-normal">
-              Software Developer
+              {PERSONAL_INFO.role}
             </span>
           </div>
         </a>
@@ -114,7 +114,8 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:text-[#355C45] hover:border-[#355C45] transition-colors"
+          aria-expanded={mobileMenuOpen}
+          className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center rounded-md border border-[#D2CCBE] bg-[#F0EDE5] text-[#252A25] hover:text-[#355C45] hover:border-[#355C45] transition-colors"
         >
           {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
@@ -122,7 +123,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#D2CCBE] bg-[#EAE7DE] px-4 py-4 space-y-2">
+        <div className="md:hidden border-b border-[#D2CCBE] bg-[#EAE7DE] px-4 py-3 space-y-1.5 animate-in slide-in-from-top-2 duration-150">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.replace('#', '');
             return (
@@ -130,10 +131,10 @@ export const Navbar: React.FC = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`block px-3 py-2 text-xs font-mono uppercase tracking-wider rounded border transition-colors ${
+                className={`block px-3.5 py-2.5 text-xs font-mono uppercase tracking-wider rounded border transition-colors ${
                   isActive
-                    ? 'bg-[#355C45] text-[#F0EDE5] border-[#355C45]'
-                    : 'bg-[#F0EDE5] text-[#62665E] border-[#D2CCBE] hover:text-[#252A25]'
+                    ? 'bg-[#355C45] text-[#F0EDE5] border-[#355C45] font-semibold'
+                    : 'bg-[#F0EDE5] text-[#62665E] border-[#D2CCBE] hover:text-[#252A25] active:bg-[#E2DED2]'
                 }`}
               >
                 {link.name}

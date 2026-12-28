@@ -1,186 +1,153 @@
-'use client';
+"use client";
 
-import React from 'react';
-import {
-  Briefcase,
-  Building2,
-  MapPin,
-  Terminal,
-  Sparkles,
-} from 'lucide-react';
-import { EXPERIENCE_RECORDS, TECHNICAL_CAPABILITIES } from '@/data/portfolioData';
+import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Briefcase, Building2, CheckCircle2, MapPin, ShieldAlert } from "lucide-react";
+import { EXPERIENCE_RECORDS } from "@/data/portfolioData";
 
 export const ExperienceSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const [selectedId, setSelectedId] = useState(EXPERIENCE_RECORDS[0].id);
+
   return (
     <section
       id="experience"
-      aria-label="Professional Experience and Technical Capabilities"
-      className="py-20 sm:py-24 border-b border-[#D2CCBE] bg-[#EAE7DE]"
+      aria-label="Work Experience"
+      className="min-h-full bg-canvas text-ink py-12 sm:py-16"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="space-y-3 max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#355C45]">
-              // PRODUCTION EXPERIENCE &amp; CAPABILITIES
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-edge pb-8">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand block">
+              03 · Experience
             </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink">
+              Production Web Engineering.
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold font-sans tracking-tight text-[#252A25]">
-            Hands-on experience delivering real-world software.
-          </h2>
-          <p className="text-sm sm:text-base text-[#62665E] leading-relaxed font-sans">
-            A track record of shipping production code, collaborating on real-time systems, and
-            mastering foundational full-stack technologies.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Full-stack experience building Node.js &amp; Prisma RESTful APIs, optimizing relational
+              queries, maintaining clean React UIs, and supporting WebSocket &amp; Janus streaming.
+            </p>
+          </div>
         </div>
 
-        {/* 2-Column Grid: Timeline on Left, Capabilities on Right */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Left Column (7 cols): Experience Timeline */}
-          <div className="lg:col-span-7 space-y-8 font-sans">
-            <div className="flex items-center justify-between border-b border-[#D2CCBE] pb-3">
-              <div className="flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-[#355C45]" />
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#252A25]">
-                  Production Employment History
-                </h3>
-              </div>
-              <span className="font-mono text-xs text-[#62665E]">
-                ~1.5 Years Total Industry Experience
-              </span>
-            </div>
+        {/* Confidentiality Note */}
+        <div className="p-3.5 rounded-md border border-edge bg-surface flex items-start gap-2.5 text-xs font-mono text-ink-muted">
+          <ShieldAlert className="w-4 h-4 text-clay shrink-0 mt-0.5" />
+          <span>
+            Summaries below describe high-level engineering responsibilities and technologies only,
+            with no proprietary code, screenshots, or internal company data exposed.
+          </span>
+        </div>
 
-            <div className="space-y-8 relative before:absolute before:inset-0 before:left-3.5 before:w-px before:bg-[#D2CCBE]">
-              {EXPERIENCE_RECORDS.map((exp) => (
-                <div key={exp.id} className="relative pl-9 space-y-3">
-                  {/* Timeline Node Dot */}
-                  <div
-                    className={`absolute left-2 top-1.5 w-3 h-3 rounded-full border-2 bg-[#EAE7DE] ${
-                      exp.current
-                        ? 'border-[#355C45] ring-4 ring-[#355C45]/15'
-                        : 'border-[#D2CCBE]'
-                    }`}
-                  />
+        {/* Animated Vertical Timeline */}
+        <div className="relative space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-px before:bg-edge">
+          {EXPERIENCE_RECORDS.map((exp, idx) => {
+            const isExpanded = selectedId === exp.id;
+            return (
+              <motion.article
+                key={exp.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="relative pl-8 sm:pl-11"
+              >
+                {/* Timeline Dot */}
+                <span
+                  className={`absolute left-1.5 sm:left-2.5 top-6 w-3 h-3 rounded-full border-2 ${
+                    isExpanded
+                      ? "bg-brand border-brand ring-4 ring-brand/15"
+                      : "bg-canvas border-edge-strong"
+                  }`}
+                />
 
-                  {/* Company & Role Header */}
-                  <div className="p-5 rounded-lg border border-[#D2CCBE] bg-[#F0EDE5] space-y-3 shadow-xs">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-base font-bold text-[#252A25]">
-                            {exp.role}
-                          </h4>
-                          {exp.current && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[#355C45]/30 bg-[#EAE7DE] text-[10px] font-mono text-[#355C45]">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#355C45] animate-pulse" />
-                              Current
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-2 text-xs font-mono text-[#355C45] font-semibold mt-0.5">
-                          <Building2 className="w-3 h-3 text-[#355C45]" />
-                          <span>{exp.company}</span>
-                        </div>
-                      </div>
-
-                      <div className="text-right">
-                        <span className="inline-block font-mono text-xs text-[#252A25] px-2.5 py-0.5 rounded border border-[#D2CCBE] bg-[#EAE7DE]">
-                          {exp.period}
-                        </span>
-                        <div className="flex items-center justify-end gap-1 text-[11px] font-mono text-[#62665E] mt-1">
-                          <MapPin className="w-3 h-3" />
-                          <span>{exp.location}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bullet Points */}
-                    <div className="space-y-2 pt-2 border-t border-[#D2CCBE]/70">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-[#252A25] leading-relaxed"
-                        >
-                          <span className="text-[#355C45] font-mono text-xs font-bold mt-0.5 shrink-0">
-                            ›
-                          </span>
-                          <span>{resp}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Tech Employed in this Role */}
-                    <div className="pt-3 border-t border-[#D2CCBE]/70 flex flex-wrap gap-1.5">
-                      {exp.techUsed.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded border border-[#D2CCBE] bg-[#EAE7DE] font-mono text-[11px] text-[#62665E]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column (5 cols): Technical Capabilities Breakdown */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#D2CCBE] pb-3">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-[#355C45]" />
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#252A25]">
-                  Technical Capabilities
-                </h3>
-              </div>
-              <span className="font-mono text-xs text-[#62665E]">
-                Verified Skills
-              </span>
-            </div>
-
-            <div className="space-y-4">
-              {TECHNICAL_CAPABILITIES.map((group) => (
                 <div
-                  key={group.category}
-                  className="p-4 rounded-lg border border-[#D2CCBE] bg-[#F0EDE5] space-y-2.5 shadow-xs"
+                  onClick={() => setSelectedId(exp.id)}
+                  className={`rounded-xl border transition-colors cursor-pointer p-5 sm:p-7 space-y-4 shadow-xs ${
+                    isExpanded
+                      ? "border-brand bg-surface"
+                      : "border-edge bg-surface/80 hover:border-brand/60"
+                  }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#355C45] uppercase tracking-wider">
-                      // {group.category}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#62665E]">
-                      {group.skills.length} competencies
-                    </span>
+                  {/* Top Row */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-lg sm:text-xl font-bold text-ink">
+                          {exp.role}
+                        </h3>
+                        <span className="px-2 py-0.5 rounded border border-edge bg-canvas font-mono text-[10px] uppercase tracking-wider text-clay font-semibold">
+                          {exp.durationNote}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-brand font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Building2 className="w-3.5 h-3.5" />
+                          <span>{exp.company}</span>
+                        </span>
+                        <span className="text-edge-strong">·</span>
+                        <span className="inline-flex items-center gap-1 text-ink-muted font-normal">
+                          <MapPin className="w-3.5 h-3.5 text-clay" />
+                          <span>{exp.location}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="font-mono text-xs text-ink px-3 py-1.5 rounded border border-edge bg-canvas shrink-0 self-start">
+                      {exp.period}
+                    </div>
                   </div>
 
-                  <p className="text-xs text-[#62665E] font-sans leading-relaxed">
-                    {group.description}
+                  {/* Summary */}
+                  <p className="text-sm text-ink-muted leading-relaxed">
+                    {exp.summary}
                   </p>
 
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {group.skills.map((skill) => (
+                  {/* Highlight Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {exp.highlights.map((hl) => (
                       <span
-                        key={skill}
-                        className="px-2.5 py-1 rounded border border-[#D2CCBE] bg-[#EAE7DE] font-mono text-xs text-[#252A25]"
+                        key={hl}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-brand/25 bg-brand-soft font-mono text-[11px] text-brand"
                       >
-                        {skill}
+                        <Briefcase className="w-3 h-3" />
+                        <span>{hl}</span>
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Responsibilities */}
+                  <div className="pt-3 border-t border-edge space-y-2">
+                    {exp.responsibilities.map((item, rIdx) => (
+                      <div
+                        key={rIdx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-ink leading-relaxed"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tech Used */}
+                  <div className="pt-3 border-t border-edge flex flex-wrap gap-1.5">
+                    {exp.techUsed.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded border border-edge bg-canvas font-mono text-[11px] text-ink-muted"
+                      >
+                        {tech}
                       </span>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Note on Authenticity */}
-            <div className="p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] text-xs font-mono text-[#62665E] flex items-start gap-2.5 shadow-xs">
-              <Sparkles className="w-4 h-4 text-[#A65F43] shrink-0 mt-0.5" />
-              <span>
-                Every skill and tool listed reflects active usage in production or dedicated practical projects. No inflated proficiency percentages.
-              </span>
-            </div>
-          </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

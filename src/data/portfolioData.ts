@@ -3,25 +3,27 @@ export interface ProjectCaseFile {
   projectNumber: string;
   title: string;
   tagline: string;
-  category: 'Full-Stack' | 'Backend / Systems' | 'Frontend / UI' | string;
-  filterCategory: 'full-stack' | 'backend' | 'frontend' | string;
+  category: string;
+  filterCategory: "all" | "ai-mern" | "realtime-systems" | "web-platform";
+  status: string;
+  accentColor: "blue" | "violet" | "cyan";
   description: string;
   problem: string;
   solution?: string;
   architectureSummary: string;
   architecturePoints: string[];
   architectureHighlights?: string[];
+  features: string[];
   engineeringDecisions: string[];
   technicalChallenges: string[];
   implementationDetails: string[];
   lessonsLearned: string[];
   techStack: string[];
   githubUrl: string;
+  githubRepoPlaceholder?: string;
   liveUrl?: string;
-  mockupType: 'resume' | 'social' | 'blog' | 'streaming' | 'chat' | 'dashboard' | 'vault' | string;
-  fileRefNumber?: string;
+  mockupType: "resume" | "social" | "blog";
   imagePath?: string;
-  status?: string;
 }
 
 export interface ExperienceRecord {
@@ -30,10 +32,59 @@ export interface ExperienceRecord {
   company: string;
   location: string;
   period: string;
+  durationNote: string;
   type: string;
   current: boolean;
+  summary: string;
+  highlights: string[];
   responsibilities: string[];
   techUsed: string[];
+}
+
+export interface AboutMilestone {
+  id: string;
+  phase: string;
+  label: string;
+  title: string;
+  summary: string;
+  focusTags: string[];
+}
+
+export interface SkillNode {
+  name: string;
+  context: string;
+  usedIn: string[];
+}
+
+export interface SkillDomain {
+  id: string;
+  title: string;
+  code: string;
+  accent: "blue" | "violet" | "cyan";
+  summary: string;
+  skills: SkillNode[];
+}
+
+export interface EngineeringNode {
+  id: string;
+  label: string;
+  layer: "Client" | "Gateway" | "Service" | "Queue / Cache" | "Data / Media";
+  protocol: string;
+  summary: string;
+  decisions: string[];
+}
+
+export interface EngineeringDiagram {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  contextTag: string;
+  description: string;
+  flowSteps: string[];
+  nodes: EngineeringNode[];
+  tradeoffs: string[];
 }
 
 export interface NoteArticle {
@@ -44,6 +95,7 @@ export interface NoteArticle {
   readTime: string;
   description: string;
   category: string;
+  externalUrl?: string;
   summaryPoints: string[];
   sections: {
     heading: string;
@@ -52,436 +104,124 @@ export interface NoteArticle {
   }[];
 }
 
-export interface SkillGroup {
-  category: string;
-  description: string;
-  skills: string[];
-}
-
 export const PERSONAL_INFO = {
   name: "Mohit Sharma",
   monogram: "MS",
-  role: "Full-Stack Web Developer & Software Developer",
-  title: "Full Stack Web Developer",
-  bioHeadline: "Full Stack Web Developer & Software Developer",
-  currentCompany: "Optimize Innovation",
-  availability: "Available for Full-Stack & Web Developer Roles",
+  role: "Full Stack Developer | React.js | Next.js | Node.js",
+  title: "Full Stack Developer | React.js | Next.js | Node.js",
+  bioHeadline: "Full Stack Developer | React.js | Next.js | Node.js",
+  tagline:
+    "Building meaningful digital experiences through code, creativity, and continuous learning.",
+  introSummary:
+    "Full Stack Developer experienced in building SaaS and web applications using React, Next.js, Node.js, PostgreSQL and MongoDB. Skilled in developing REST APIs, real-time features, and responsive UIs.",
+  professionalSummary:
+    "Full Stack Developer experienced in building SaaS and web applications using React, Next.js, Node.js, PostgreSQL and MongoDB. Skilled in developing REST APIs, real-time features, responsive UIs. Focused on delivering scalable solutions and optimizing application performance.",
+  liveSiteUrl: "https://mohitportversion2.netlify.app/",
+  sourceRepoPlaceholder: "[ADD_PORTFOLIO_SOURCE_REPO_URL]",
   portraitImage: "/images/mohit_portrait.jpeg",
-  blogUrl: "https://webtechversion2.web.app",
-  specialization: "Full-Stack Web Development & Enterprise Systems",
-  headline: "Building scalable web applications and enterprise systems.",
-  heroEyebrow: "FULL-STACK WEB DEVELOPER / SOFTWARE ENGINEER",
-  heroDescription:
-    "Software Developer with 1.5+ year of hands-on experience building web applications and enterprise systems. Specialized in full-stack web development, real-time architectures, modern React, Node.js, TypeScript, and high-performance databases. BCA graduate from Amity University.",
-  currentFocus:
-    "Engineering real-time WebSocket pipelines, Redis caching, full-stack web architectures, and high-concurrency enterprise streaming systems.",
-  availabilityBadge: "Available for Full-Stack & Web Developer roles",
+  blogUrl: "https://webtechversion2.web.app/",
   email: "mohit.sharma327043@gmail.com",
-  phone: "+91-9625184227",
+  phone: "+91 96251 84227",
   location: "Delhi, India",
   githubUrl: "https://github.com/MohitProg",
   linkedinUrl: "https://www.linkedin.com/in/mohit-sharma-3251722a9/",
+  youtubeUrl: "[ADD_YOUTUBE_CHANNEL_URL]",
+  youtubeChannelName: "Unemployed Mohit",
+  resumePageRoute: "/resume",
+  resumePdfPlaceholder: "[ADD_STATIC_RESUME_PDF_PATH_OR_KEEP_/resume]",
+  availabilityBadge: "Open to Software Developer & Full Stack roles",
   certification: {
-    title: "Full Stack Web Development Certification",
-    issuer: "6-Month Certification Course",
-    year: "2024",
+    title: "Web Development Certification",
+    issuer: "Global Institute of Cyber Security and Ethical Hacking",
+    year: "6-month program",
     status: "Completed",
   },
-  dsaCertification: {
-    title: "DSA Certification",
+  dsaCoursework: {
+    title: "Data Structures & Algorithms",
     issuer: "Apna College",
-    year: "2024",
-    status: "Completed",
+    year: "In Progress",
+    status: "Coursework (in progress)",
   },
-  quickMetadata: [
-    { label: "Role", value: "Full Stack Web Developer" },
-    { label: "Specialization", value: "Full-Stack Web Systems" },
-    { label: "Location", value: "Delhi, India" },
-    { label: "Experience", value: "1+ Years Hands-on" },
-  ],
-  coreStack: [
-    "JavaScript (ES6+)",
-    "TypeScript",
-    "React.js",
-    "Next.js",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "PostgreSQL",
-    "Redis",
-    "Socket.io",
-    "Tailwind CSS",
-  ],
-  additionalTech: [
-    "Redux Toolkit",
-    "Zustand",
-    "Prisma ORM",
-    "WebSockets",
-    "AWS (S3, EC2 basics)",
-    "Docker",
-    "Git",
-    "Postman",
-    "Linux",
-  ],
-  metadata: [
-    { label: "Role", value: "Full-Stack Web Developer" },
-    { label: "Specialization", value: "Full-Stack Web Systems" },
-    { label: "Location", value: "Delhi, India" },
-    { label: "Experience", value: "1.5+ Years Hands-on" },
-  ],
-  currentlyExploring: [
-    {
-      title: "Data Structures & Algorithms",
-      detail: "Strengthening problem solving across trees, graphs, dynamic programming, and algorithmic complexity.",
-    },
-    {
-      title: "Full-Stack Scalability & Redis Caching",
-      detail: "Designing distributed caching patterns, WebSocket pub/sub scaling, and sub-second data synchronization.",
-    },
-    {
-      title: "Relational & Document Databases",
-      detail: "Optimizing PostgreSQL queries with Prisma ORM, advanced MongoDB compound indexing, and database normalization.",
-    },
-    {
-      title: "DevOps & Cloud Deployment",
-      detail: "Containerizing web services with Docker, managing AWS S3 storage buckets, and configuring CI/CD pipelines.",
-    },
-    {
-      title: "Object-Oriented Programming & Java",
-      detail: "Mastering OOP principles, clean code patterns, and strong-typing architectures across large codebases.",
-    },
-  ],
-  aboutBio: [
-    "I'm a Software Developer with 1+ year of hands-on experience building web applications and enterprise systems. I specialize in full-stack web development using modern JavaScript/TypeScript, React.js, Next.js, Node.js, Express.js, and both SQL/NoSQL databases.",
-    "Currently contributing to enterprise platforms at Optimize Innovation, where I engineer low-latency live streaming modules, multi-screen video recording pipelines, and real-time bi-directional APIs. BCA student at Amity University, Delhi.",
-  ],
   education: Object.assign(
     [
       {
         degree: "Bachelor of Computer Applications (BCA)",
         institution: "Amity University, Delhi",
         year: "2026",
-        period: "Graduation 2026",
-        status: "Graduation 2026",
+        period: "2026",
+        status: "Amity University, Delhi",
         location: "Delhi, India",
-        details: "Comprehensive computer science and software development curriculum including Data Structures & Algorithms, Object-Oriented Programming (Java), Database Management Systems (SQL), and Computer Networks.",
+        details:
+          "Undergraduate computer applications degree alongside self-taught full-stack engineering.",
       },
       {
-        degree: "Full Stack Web Development Certification",
-        institution: "6-Month Certification Course",
-        year: "2024",
-        period: "Completed",
-        status: "Certified",
-        location: "Practical Lab",
-        details: "Intensive 6-month curriculum covering end-to-end web engineering: React.js, Node.js, Express.js, MongoDB, RESTful APIs, JWT authentication, state management, and cloud deployment.",
+        degree: "Web Development Certification",
+        institution: "Global Institute of Cyber Security and Ethical Hacking",
+        year: "6-month program",
+        period: "6-month program",
+        status: "Completed",
+        location: "Delhi, India",
+        details:
+          "6-month practical program covering frontend interfaces, backend APIs, and database-driven web development.",
       },
       {
-        degree: "DSA Certification",
+        degree: "Data Structures & Algorithms",
         institution: "Apna College",
-        year: "2024",
-        period: "Ongoing",
-        status: "Certified",
+        year: "In Progress",
+        period: "Coursework (In Progress)",
+        status: "In Progress",
         location: "Online",
-        details: "Deep dive into Data Structures & Algorithms, algorithmic problem-solving techniques, time/space complexity analysis, and coding interview preparation.",
+        details:
+          "Ongoing coursework focused on core data structures, algorithmic thinking, and problem solving.",
       },
     ],
     {
       degree: "Bachelor of Computer Applications (BCA)",
       institution: "Amity University, Delhi",
       year: "2026",
-      period: "Graduation 2026",
-      status: "Graduation 2026",
+      period: "2026",
+      status: "2026",
       location: "Delhi, India",
     }
   ),
 };
 
-export const FEATURED_PROJECTS: ProjectCaseFile[] = [
+export const ABOUT_TIMELINE: AboutMilestone[] = [
   {
-    id: "ai-resume-builder",
-    projectNumber: "01",
-    title: "AI Resume Builder & Resume Tracker",
-    tagline: "Intelligent resume creation, database persistence, and career revision tracker",
-    category: "Full-Stack / Web Development",
-    filterCategory: "full-stack",
-    description:
-      "A full-stack web application that lets users fill in their details, generate an ATS-optimized resume with AI assistance, store it in a database, and track resume changes and updates over time.",
-    problem:
-      "Job seekers frequently struggle to format ATS-compliant resumes, re-enter details repeatedly, and manage different customized versions across various job applications.",
-    solution:
-      "Engineered an interactive multi-step resume builder interface with AI-powered content enhancements, persistent cloud storage for user profiles, and an audit trail tracking resume modifications.",
-    architectureSummary:
-      "React.js single-page application styled with Tailwind CSS, TypeScript contracts for resume schema validation, Node.js backend managing AI prompt generation and database persistence.",
-    architecturePoints: [
-      "Dynamic interactive form components with real-time live preview rendering",
-      "AI-assisted summary and bullet-point generation integrated seamlessly into the editing flow",
-      "Database schema designed to store multiple resume versions, revision timestamps, and export configurations",
-      "Client-side PDF compilation pipeline for instantaneous high-resolution resume exports",
-      "State preservation ensuring form progress is never lost during editing sessions",
-    ],
-    architectureHighlights: [
-      "AI-assisted resume bullet generation tailored to target roles",
-      "Database revision tracking for comparing different resume versions",
-      "Fast client-side rendering with full responsive support",
-    ],
-    engineeringDecisions: [
-      "Implemented modular resume section components to allow flexible drag-and-drop reordering of education, skills, and experience blocks",
-      "Adopted strict TypeScript typing across resume schemas to prevent missing field errors during PDF document generation",
-      "Used debounced auto-save triggers to minimize database writes while maintaining an effortless user editing experience",
-    ],
-    technicalChallenges: [
-      "Ensuring consistent print and PDF pagination across varying content lengths without awkward page-break splits",
-      "Sanitizing user inputs while allowing rich text formatting for bullet points and descriptions",
-    ],
-    implementationDetails: [
-      "Dynamic form validation ensuring required contact coordinates and dates are filled prior to export",
-      "Database indexing on user IDs and updated timestamps for instantaneous history retrieval",
-      "Tailwind CSS print stylesheets specifically configured for pixel-perfect standard letter and A4 printing",
-    ],
-    lessonsLearned: [
-      "Designing flexible data models early enables seamless additions of new resume sections and templates",
-      "AI assistance works best as an inline suggestion companion rather than fully automated generation",
-    ],
-    techStack: ["React.js", "TypeScript", "Node.js", "Tailwind CSS", "RESTful APIs"],
-    githubUrl: "https://github.com/MohitProg",
-    liveUrl: "https://ai-resume-builder-omega-ochre.vercel.app/",
-    imagePath: "/images/project_resume_builder.jpg",
-    mockupType: "resume",
+    id: "self-taught-roots",
+    phase: "01 · Foundations",
+    label: "Self-Taught Journey · India",
+    title: "Learning by Building from First Principles",
+    summary:
+      "Started as a self-taught developer in India driven by curiosity about how websites work end-to-end—moving from HTML/CSS and JavaScript fundamentals into component architecture, APIs, and databases.",
+    focusTags: ["HTML & CSS", "JavaScript", "Self-Directed Learning"],
   },
   {
-    id: "realtime-social-media",
-    projectNumber: "02",
-    title: "Real-Time Social Media Application",
-    tagline: "Full-stack social platform with live Socket.io communication, Redis caching, and AWS S3 media storage",
-    category: "Full-Stack / Web Development",
-    filterCategory: "full-stack",
-    description:
-      "A full-stack social media application engineered with clean architecture, sub-second real-time messaging and notifications via Socket.io, Redis caching, and AWS S3 media storage.",
-    problem:
-      "Social platforms demand instantaneous feed updates, live notifications, and low-latency direct messaging while handling large media uploads without choking database query performance.",
-    solution:
-      "Designed a clean layered architecture using Next.js for server-rendered feeds, Express.js for REST endpoints, Redis for in-memory session caching, Socket.io for live events, and AWS S3 for media uploads.",
-    architectureSummary:
-      "Next.js client with optimistic UI updates; Node.js/Express.js backend leveraging PostgreSQL via Prisma ORM for relational integrity, Redis for real-time pub/sub, and AWS S3 buckets for image and video assets.",
-    architecturePoints: [
-      "Full-stack social media application designed with clean architecture and clear service separation",
-      "Next.js frontend delivering fast initial page loads and responsive, reactive user interfaces",
-      "PostgreSQL relational database modeled with Prisma ORM for users, followers, posts, likes, and comments",
-      "Redis in-memory caching layer accelerating feed queries and managing real-time Socket.io socket states",
-      "AWS S3 integration utilizing secure pre-signed URLs for direct image and video uploads",
-    ],
-    architectureHighlights: [
-      "Real-time messaging and notifications powered by Socket.io and Redis pub/sub",
-      "Scalable media storage pipeline with AWS S3 pre-signed upload URLs",
-      "Relational data model in PostgreSQL with Prisma ORM and compound indexes",
-    ],
-    engineeringDecisions: [
-      "Offloaded media storage to AWS S3 with pre-signed URLs, preventing server bandwidth exhaustion during concurrent media uploads",
-      "Employed Redis caching for high-traffic user feeds to cut relational database read loads by over 60%",
-      "Adopted JWT authentication with role-based access control and refresh token rotation",
-    ],
-    technicalChallenges: [
-      "Synchronizing real-time notifications across multiple active socket sessions when a user is logged in on multiple tabs",
-      "Handling race conditions on concurrent like/unlike interactions with atomic database increments",
-    ],
-    implementationDetails: [
-      "Socket.io namespaces and room partitioning for direct messages and post comment streams",
-      "Cursor-based infinite scroll pagination for user feeds to ensure consistent response times regardless of dataset size",
-      "Image compression middleware optimizing media before persistent S3 bucket storage",
-    ],
-    lessonsLearned: [
-      "Separating real-time event broadcasting from persistent relational storage keeps backend services clean and scalable",
-      "Pre-signed URLs are the gold standard for cloud media uploads in modern web architectures",
-    ],
-    techStack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "Redis", "Socket.io", "AWS S3"],
-    githubUrl: "https://github.com/MohitProg",
-    liveUrl: "https://ai-social-media-web-app.vercel.app/",
-    imagePath: "/images/project_social_media.jpg",
-    mockupType: "social",
+    id: "fullstack-projects",
+    phase: "02 · Shipping Products",
+    label: "Personal Projects & Practice",
+    title: "Turning Ideas into Working Web Applications",
+    summary:
+      "Built practical personal projects including an AI Resume Builder, a Real-Time AI Social Media Application, and the Webtech Blog to learn authentication, CRUD workflows, PDF generation, file storage, and asynchronous queues.",
+    focusTags: ["MERN Stack", "TypeScript", "PostgreSQL", "Prisma"],
   },
   {
-    id: "webtech-blog-webapp",
-    projectNumber: "03",
-    title: "WebTech Blog WebApp",
-    tagline: "Full-stack blogging platform with CRUD operations, engagement metrics, and OTP-verified authentication",
-    category: "Full-Stack / Web Development",
-    filterCategory: "full-stack",
-    description:
-      "A full-stack blogging platform supporting complete create, read, update, and delete (CRUD) capabilities, likes, comments, save features, and secure OTP-verified login and signup.",
-    problem:
-      "Content platforms require intuitive authoring workflows alongside robust identity verification to eliminate bot registrations and safeguard published material.",
-    solution:
-      "Built a MERN stack application featuring an interactive markdown editor, atomic engagement tracking, and an automated OTP email verification lifecycle using Nodemailer.",
-    architectureSummary:
-      "React.js frontend with dynamic category taxonomy; Node.js/Express.js REST API with JWT authorization; MongoDB database with Mongoose ODM and compound indexing.",
-    architecturePoints: [
-      "Complete CRUD functionality for authoring, publishing, updating, and categorizing blog posts",
-      "Secure Two-Factor OTP authentication flow using Nodemailer to verify author identities during login and signup",
-      "Interactive reader features including atomic likes, comments, and post bookmarking/saving",
-      "MongoDB database modeled with distinct schemas for Users, Posts, Comments, and Category tags",
-      "Express.js RESTful API endpoints with structured error handling, JWT tokens, and input validation",
-    ],
-    architectureHighlights: [
-      "OTP-verified authentication flow with automated expiration windows",
-      "Full CRUD authoring engine with category filtering and search",
-      "Atomic MongoDB updates for concurrent likes, comments, and bookmarks",
-    ],
-    engineeringDecisions: [
-      "Utilized compound indexes on post creation dates and category slugs to ensure fast feed queries even as database size grows",
-      "Implemented JWT session tokens with HTTP-only security considerations to protect author accounts",
-      "Structured Express controllers with centralized error-handling middleware to prevent unhandled promise rejections",
-    ],
-    technicalChallenges: [
-      "Building a reliable OTP delivery and verification lifecycle with automated expiration windows and resend throttling",
-      "Designing atomic update operations in MongoDB for concurrent post like and save counts without race conditions",
-    ],
-    implementationDetails: [
-      "Markdown formatting support allowing authors to write articles with formatted code blocks and headers",
-      "Category and tag filtering allowing readers to explore posts by topic (Web Dev, Architecture, JavaScript)",
-      "Clean read-time calculator computing reading durations dynamically from word counts",
-    ],
-    lessonsLearned: [
-      "Database schema design early on directly influences how easily new social engagement features can be added later",
-      "Clear separation of business logic in service layers makes Express controllers straightforward to maintain",
-    ],
-    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "Tailwind CSS", "RESTful APIs", "JWT"],
-    githubUrl: "https://github.com/MohitProg",
-    liveUrl: "https://webtechversion2.web.app/",
-    imagePath: "/images/project_blog_otp.jpg",
-    mockupType: "blog",
+    id: "industry-experience",
+    phase: "03 · Production Experience",
+    label: "Optimize Innovation · Industry Experience",
+    title: "RESTful APIs, Query Optimization & Real-Time Streaming",
+    summary:
+      "Designed and developed Node.js and Prisma RESTful APIs for relational databases, optimized queries and custom filtering in a high-traffic operational insights platform, maintained clean code quality with ESLint and peer reviews, and maintained WebSocket + Janus streaming connections.",
+    focusTags: ["Node.js & Prisma", "Query Optimization", "ESLint", "WebSockets & Janus"],
   },
   {
-    id: "enterprise-streaming-recording",
-    projectNumber: "04",
-    title: "Live Streaming & Multi-Screen Recording Pipeline",
-    tagline: "Low-latency workstation streaming and multi-monitor video recording for enterprise employee management",
-    category: "Backend & Systems",
-    filterCategory: "backend",
-    description:
-      "An enterprise system built at Optimize Innovation featuring a low-latency Live Streaming module for multi-workstation displays and an independent Multi-Screen Video Recording pipeline.",
-    problem:
-      "Enterprise management platforms require real-time visibility across employee workstation displays and reliable background multi-monitor video recording without degrading workstation CPU or memory performance.",
-    solution:
-      "Engineered an independent video capture and encoding pipeline with low-latency WebSocket live streaming channels and bi-directional REST APIs for real-time synchronization.",
-    architectureSummary:
-      "Node.js, Express, and WebSocket architecture coordinating multi-screen capture streams, efficient chunked video encoding, and persistent MongoDB metadata storage.",
-    architecturePoints: [
-      "Low-latency Live Streaming module for real-time streaming from multiple workstation displays at once",
-      "Independent Multi-Screen Video Recording pipeline capturing, encoding, and securely storing multi-monitor activity",
-      "Real-time WebSocket and REST APIs engineered for bi-directional data synchronization and live connections",
-      "Engineered to operate continuously without degrading workstation system performance or causing network throttling",
-      "Administrative dashboard screens with client-side caching and error boundaries for auditing streams",
-    ],
-    architectureHighlights: [
-      "Low-latency multi-display live streaming module",
-      "Independent background video recording pipeline for multi-monitor setups",
-      "Bi-directional WebSocket & REST APIs for enterprise data synchronization",
-    ],
-    engineeringDecisions: [
-      "Architected recording pipelines as detached background workers to guarantee zero UI interference for active workstations",
-      "Employed chunked stream transmission to maintain minimal memory footprints during continuous recording sessions",
-      "Implemented heartbeat reconnection handlers on WebSocket streams to recover from transient corporate network drops",
-    ],
-    technicalChallenges: [
-      "Handling multi-monitor desktop capture across heterogeneous workstation resolutions without visual distortion",
-      "Balancing high-fidelity video capture encoding with minimal CPU utilization",
-    ],
-    implementationDetails: [
-      "Binary WebSocket event routing for efficient low-overhead frame transmission",
-      "Compound Postgres Sql indexing on workstation identifiers, session timestamps, and activity logs",
-      "Role-based access control (RBAC) ensuring only authorized administrative personnel can access live streams",
-    ],
-    lessonsLearned: [
-      "Real-time media pipelines require strict separation of concerns between capture, encoding, and transport layers",
-      "System resource profiling on client workstations is paramount when building enterprise monitoring software",
-    ],
-    techStack: ["React.js", "Node.js", "Express.js", "WebSockets", "Socket.io", "TypeScript", "MongoDB", "RESTful APIs"],
-    githubUrl: "https://github.com/MohitProg",
-    liveUrl: "https://github.com/MohitProg",
-    mockupType: "streaming",
-  },
-];
-
-export const TECHNICAL_CAPABILITIES: SkillGroup[] = [
-  {
-    category: "Frontend",
-    description: "Component architecture, dynamic interfaces, state management, and responsive styling",
-    skills: [
-      "JavaScript (ES6+)",
-      "TypeScript",
-      "React.js",
-      "Next.js",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Bootstrap",
-      "Material UI",
-      "Redux Toolkit",
-      "Zustand",
-    ],
-  },
-  {
-    category: "Backend",
-    description: "Server architecture , API design, real-time event communication, and authentication",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "RESTful APIs",
-      "WebSockets",
-      "Socket.io",
-      "JWT Authentication",
-      "RBAC",
-      "Zod",
-    ],
-  },
-  {
-    category: "Databases & Caching",
-    description: "Data modeling, schema validation, in-memory caching, indexing, and query optimization",
-    skills: [
-      "MongoDB",
-      "Mongoose",
-      "PostgreSQL",
-      "Prisma ORM",
-      "Redis",
-      "Query Optimization",
-      "Indexing",
-    ],
-  },
-  {
-    category: "DevOps & Cloud",
-    description: "Version control workflows, containerization, cloud hosting, and testing suites",
-    skills: [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Postman",
-      "AWS (S3, EC2 basics)",
-      "Vercel",
-      "Render",
-      "Firebase",
-      "Linux",
-    ],
-  },
-  {
-    category: "Languages & CS",
-    description: "Core programming languages, object-oriented concepts, and database normalization",
-    skills: [
-      "JavaScript",
-      "TypeScript",
-      "Java",
-      "Data Structures & Algorithms",
-      "OOP",
-      "Database Normalization",
-    ],
-  },
-  {
-    category: "DSA & Problem Solving",
-    description: "Data structures, algorithmic analysis, complexity evaluation, and problem solving",
-    skills: [
-      "Data Structures & Algorithms",
-      "Problem Solving",
-      "Complexity Analysis (Time & Space)",
-    ],
+    id: "ai-backend-scale",
+    phase: "04 · Current Direction",
+    label: "AI, Backend Engineering & Scalability",
+    title: "Scalable Backends, Queues & Applied AI",
+    summary:
+      "Focused on deepening backend engineering, Redis caching, BullMQ background processing, Gemini API integrations, and system design fundamentals while sharing build stories on YouTube (Unemployed Mohit).",
+    focusTags: ["Backend Engineering", "Redis & BullMQ", "Gemini API", "System Design"],
   },
 ];
 
@@ -491,24 +231,34 @@ export const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     role: "Assistant Software Developer",
     company: "Optimize Innovation",
     location: "Delhi, India",
-    period: "Sep 2025 — Present",
+    period: "September 2025 — Present",
+    durationNote: "Full-Time",
     type: "Full-Time",
     current: true,
+    summary:
+      "Designing and developing Node.js and Prisma RESTful APIs, optimizing search and data retrieval performance in a high-traffic operational insights platform, enforcing clean code quality with ESLint, and maintaining WebSocket and Janus peer-to-peer streaming connections.",
+    highlights: [
+      "Node.js & Prisma RESTful APIs",
+      "Query Optimization & Custom Filtering",
+      "Peer Code Reviews & ESLint",
+      "WebSocket & Janus P2P Streaming",
+    ],
     responsibilities: [
-      "Built a low-latency Live Streaming module for real-time streaming from multiple workstation displays at once inside an enterprise Employee Management platform.",
-      "Engineered an independent Multi-Screen Video Recording pipeline to capture, encode and securely store multi-monitor activity without degrading system performance.",
-      "Built real-time WebSocket and REST APIs for bi-directional data synchronization and live connections.",
-      "Collaborated on backend architecture, PostgreSQL indexing, and secure data pipelines for enterprise monitoring.",
+      "Designed and developed RESTful APIs using Node.js and ORM tools (Prisma) to enable efficient data access and perform robust CRUD operations across relational databases.",
+      "Enhanced search and data retrieval performance by optimizing queries and integrating custom filtering mechanisms within a high-traffic operational insights platform.",
+      "Maintain high code quality through peer code reviews and adherence to clean code principles using ESLint.",
+      "Maintain peer-to-peer connections between users for streaming using WebSocket and Janus.",
     ],
     techUsed: [
-      "React.js",
       "Node.js",
-      "Express.js",
-      "WebSockets",
-      "Socket.io",
-      "TypeScript",
+      "Prisma",
       "PostgreSQL",
-      "RESTful APIs",
+      "React.js",
+      "Next.js",
+      "ESLint",
+      "WebSockets",
+      "Janus",
+      "REST APIs",
     ],
   },
   {
@@ -516,44 +266,686 @@ export const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     role: "Assistant Software Developer Intern",
     company: "Optimize Innovation",
     location: "Delhi, India",
-    period: "Apr 2025 — Sep 2025",
+    period: "April 2025 — September 2025",
+    durationNote: "6 months · Internship",
     type: "Internship",
     current: false,
+    summary:
+      "Built and refined reusable UI components, implemented responsive layouts across frontend screens, and validated API responses and form validation behavior.",
+    highlights: [
+      "Reusable UI Components",
+      "Responsive Frontend Layouts",
+      "Form & API Validation",
+    ],
     responsibilities: [
-      "Developed reusable, high-performance UI components and backend REST endpoints for the Employee Management platform.",
-      "Implemented client-side caching, optimistic state updates and error boundaries across administrative dashboard screens.",
-      "Collaborated with senior engineers on code reviews, Git workflows and API specifications.",
+      "Built and refined reusable website UI components and implemented responsive layouts across frontend screens.",
+      "Developed new frontend functionality, fixed UI-level bugs and validated API responses and form/API validation behaviour.",
     ],
-    techUsed: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "RESTful APIs",
-      "Tailwind CSS",
-      "Git",
-      "Zod",
-    ],
+    techUsed: ["React.js", "JavaScript", "Tailwind CSS", "REST APIs"],
   },
   {
-    id: "idesign-market",
+    id: "idesign-market-intern",
     role: "Frontend Developer Intern",
     company: "iDESIGN.market",
     location: "Gurugram, India",
-    period: "Apr 2024 — Jul 2024",
+    period: "April 2024 — July 2024",
+    durationNote: "4 months · Internship",
     type: "Internship",
     current: false,
-    responsibilities: [
-      "Built responsive, interactive React.js interfaces that increased user session engagement by 25%.",
-      "Integrated RESTful APIs with client-side caching, optimistic UI updates and role-based route guards.",
-      "Contributed to a collaborative social platform with secure JWT-based authentication.",
+    summary:
+      "Developed responsive React.js user interfaces, integrated frontend screens with REST APIs, and worked on authentication flows and UI bug fixes.",
+    highlights: [
+      "Responsive React.js UI",
+      "REST API Integration",
+      "Auth UI Flows",
     ],
-    techUsed: [
-      "React.js",
-      "JavaScript (ES6+)",
-      "Tailwind CSS",
-      "REST APIs",
-      "JWT",
-      "Git",
+    responsibilities: [
+      "Developed responsive React.js interfaces and integrated frontend screens with REST APIs.",
+      "Worked on UI improvements, frontend bug fixes and secure authentication-related interface flows.",
+    ],
+    techUsed: ["React.js", "JavaScript", "Tailwind CSS", "REST APIs"],
+  },
+];
+
+export const SKILL_DOMAINS: SkillDomain[] = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    code: "DOMAIN_01",
+    accent: "blue",
+    summary:
+      "Component architecture, typed React interfaces, App Router layouts, and accessible responsive styling.",
+    skills: [
+      { name: "HTML", context: "Semantic structure and accessible document hierarchy", usedIn: ["All Projects"] },
+      { name: "CSS", context: "Responsive layouts, custom properties, and layout precision", usedIn: ["All Projects"] },
+      { name: "JavaScript", context: "ES6+ async patterns, DOM events, and state logic", usedIn: ["Webtech Blog", "Optimize Innovation"] },
+      { name: "TypeScript", context: "End-to-end typed interfaces, API payloads, and schemas", usedIn: ["AI Resume Builder", "AI Social Media Application"] },
+      { name: "React", context: "Reusable components, custom hooks, and interactive UIs", usedIn: ["AI Resume Builder", "AI Social Media Application", "Webtech Blog"] },
+      { name: "Next.js", context: "App Router, multi-route architecture, and SEO metadata", usedIn: ["Portfolio", "SaaS Applications"] },
+      { name: "Tailwind CSS", context: "Design tokens, responsive grids, and editorial styling", usedIn: ["AI Resume Builder", "Portfolio", "Social Media App"] },
+      { name: "shadcn/ui", context: "Accessible UI component library integration", usedIn: ["Social Media App"] },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    code: "DOMAIN_02",
+    accent: "violet",
+    summary:
+      "RESTful services, request validation, authentication flows, SMTP workflows, and Python/FastAPI integration.",
+    skills: [
+      { name: "Node.js", context: "Async runtime for RESTful APIs, Prisma ORM workflows, and socket servers", usedIn: ["Optimize Innovation", "AI Resume Builder", "Webtech Blog"] },
+      { name: "Express.js", context: "Modular routing, middleware pipelines, and error handling", usedIn: ["AI Resume Builder", "Webtech Blog"] },
+      { name: "Python", context: "Backend scripting and face-verification functionality", usedIn: ["Optimize Innovation"] },
+      { name: "FastAPI", context: "Typed Python REST endpoints and service prototyping", usedIn: ["Backend Services", "AI / Verification APIs"] },
+      { name: "SMTP", context: "Transactional email and verification delivery workflows", usedIn: ["Backend Workflows", "OTP Verification"] },
+    ],
+  },
+  {
+    id: "data",
+    title: "Data",
+    code: "DOMAIN_03",
+    accent: "cyan",
+    summary:
+      "Relational modeling, document schemas, query optimization, ORM queries, and caching.",
+    skills: [
+      { name: "MongoDB", context: "Document storage for resumes, posts, and user blogs", usedIn: ["AI Resume Builder", "Webtech Blog"] },
+      { name: "PostgreSQL", context: "Relational schemas for social interactions and high-traffic insights platforms", usedIn: ["AI Social Media Application", "Optimize Innovation"] },
+      { name: "MySQL", context: "Relational database querying and structured data schemas", usedIn: ["Backend Services"] },
+      { name: "Prisma", context: "Type-safe ORM queries, custom filtering, and relational CRUD operations", usedIn: ["Optimize Innovation", "AI Resume Builder", "AI Social Media Application"] },
+      { name: "Redis", context: "In-memory caching, pub/sub events, and BullMQ backing store", usedIn: ["AI Social Media Application", "Engineering Architecture"] },
+    ],
+  },
+  {
+    id: "tools-infra",
+    title: "Tools & Infrastructure",
+    code: "DOMAIN_04",
+    accent: "blue",
+    summary:
+      "Version control, code quality with ESLint, cloud storage, deployment, and stateless API authentication.",
+    skills: [
+      { name: "Git", context: "Branching, clean commit history, and collaborative debugging", usedIn: ["All Projects"] },
+      { name: "GitHub", context: "Repositories, peer code reviews, and source management", usedIn: ["All Projects"] },
+      { name: "ESLint", context: "Enforcing clean code principles and consistent peer-reviewed quality", usedIn: ["Optimize Innovation", "Next.js Apps"] },
+      { name: "Docker", context: "Containerizing services and reproducible local databases", usedIn: ["Backend Environments"] },
+      { name: "Firebase", context: "Static hosting and web deployment workflows", usedIn: ["Webtech Blog"] },
+      { name: "AWS S3", context: "Cloud object storage for profile photos and media uploads", usedIn: ["AI Social Media Application", "SaaS Workflows"] },
+      { name: "REST APIs", context: "Resource endpoints, status codes, and form/API validation", usedIn: ["All Projects", "Optimize Innovation"] },
+      { name: "JWT", context: "Stateless session tokens and protected route verification", usedIn: ["AI Social Media Application", "Webtech Blog"] },
+    ],
+  },
+  {
+    id: "also",
+    title: "Also & Systems",
+    code: "DOMAIN_05",
+    accent: "violet",
+    summary:
+      "Cross-cutting engineering work spanning AI models, WebSockets/Janus streaming, background queues, and architecture.",
+    skills: [
+      { name: "AI Integration", context: "Prompt design, structured JSON output, and fallback handling", usedIn: ["AI Resume Builder"] },
+      { name: "Gemini / Claude / ChatGPT", context: "Gemini API product integration and AI-assisted development workflows", usedIn: ["AI Resume Builder", "Daily Workflows"] },
+      { name: "WebSockets & Socket.IO", context: "Bi-directional channels for live notifications, presence, and P2P connections", usedIn: ["Optimize Innovation", "AI Social Media Application"] },
+      { name: "Janus", context: "Peer-to-peer WebRTC media connections for live streaming", usedIn: ["Optimize Innovation"] },
+      { name: "Background Processing", context: "Asynchronous job queues with BullMQ and Redis", usedIn: ["AI Social Media Application"] },
+      { name: "System Design Fundamentals", context: "Service separation, query optimization, and queue decoupling", usedIn: ["Engineering Architecture"] },
+    ],
+  },
+];
+
+export const FEATURED_PROJECTS: ProjectCaseFile[] = [
+  {
+    id: "ai-resume-builder",
+    projectNumber: "01",
+    title: "AI Resume Builder",
+    tagline:
+      "MERN + TypeScript application with Gemini API resume generation, ATS scoring, templates, PDF generation, and Cloudinary media handling",
+    category: "MERN · TypeScript · Gemini AI",
+    filterCategory: "ai-mern",
+    status: "Live Deployment",
+    accentColor: "blue",
+    description:
+      "A full-stack MERN and TypeScript web application where users build structured resumes across multiple templates, generate tailored content and ATS scores via the Gemini API, upload assets through Cloudinary, and export print-ready PDFs.",
+    problem:
+      "Job seekers struggle to turn raw experience into clear, ATS-friendly resume bullets while keeping formatting intact across different layout templates and downloadable PDFs.",
+    solution:
+      "Built a typed MERN application integrating the Gemini API for guided resume generation and ATS scoring, template switching, Cloudinary asset storage, and clean PDF generation.",
+    architectureSummary:
+      "Typed React frontend communicating with a Node.js and Express REST API backed by MongoDB, integrating the Gemini API for AI generation/scoring and Cloudinary for profile/media uploads.",
+    architecturePoints: [
+      "MERN stack with TypeScript contracts shared across resume sections",
+      "Gemini API integration for AI-assisted resume writing and ATS scoring",
+      "Multiple switchable resume templates with live preview",
+      "PDF generation and download pipeline preserving print pagination",
+      "Cloudinary integration for handling uploaded profile/document assets",
+    ],
+    architectureHighlights: [
+      "Gemini API resume generation & ATS scoring workflow",
+      "Multi-template preview + PDF generation + Cloudinary uploads",
+    ],
+    features: [
+      "AI-assisted resume generation with Gemini API",
+      "ATS scoring feedback against structured resume sections",
+      "Multiple customizable templates",
+      "One-click PDF generation and download",
+      "Cloudinary asset storage & resume CRUD management",
+    ],
+    engineeringDecisions: [
+      "Used strict TypeScript interfaces for resume sections so template switches and PDF renders never break on missing optional fields.",
+      "Separated Gemini API prompt orchestration onto the Node.js backend to keep API keys secure and validate responses before saving to MongoDB.",
+      "Offloaded user image assets to Cloudinary rather than storing binary payloads directly in MongoDB.",
+    ],
+    technicalChallenges: [
+      "Keeping PDF pagination predictable across varying bullet lengths without splitting section headings across pages.",
+      "Handling variable AI output structures cleanly so Gemini responses map reliably into editable form fields and ATS score feedback.",
+    ],
+    implementationDetails: [
+      "Express.js controllers coordinating MongoDB CRUD operations, Gemini API calls, and Cloudinary upload signatures",
+      "Modular React template components consuming normalized TypeScript resume state",
+      "Print-calibrated CSS layout rules for crisp PDF generation",
+    ],
+    lessonsLearned: [
+      "Validating AI responses with strict TypeScript shapes makes AI features far more dependable in interactive forms.",
+      "Treating AI as an editable assistant (rather than a locked black box) produces much better user workflows.",
+    ],
+    techStack: [
+      "MongoDB",
+      "Express.js",
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Gemini API",
+      "PDF Generation",
+      "Cloudinary",
+    ],
+    githubUrl: "https://github.com/MohitProg",
+    githubRepoPlaceholder: "[ADD_AI_RESUME_BUILDER_REPO_URL]",
+    liveUrl: "https://ai-resume-builder-omega-ochre.vercel.app/",
+    imagePath: "/images/project_resume_builder.jpg",
+    mockupType: "resume",
+  },
+  {
+    id: "ai-social-media-app",
+    projectNumber: "02",
+    title: "AI Social Media Application",
+    tagline:
+      "React, TypeScript, Node.js, PostgreSQL, Prisma, Redis, and BullMQ platform with authentication and background processing",
+    category: "Full-Stack · Queues & Real-Time",
+    filterCategory: "realtime-systems",
+    status: "Live Preview",
+    accentColor: "violet",
+    description:
+      "A full-stack social application built with React, TypeScript, and Node.js using PostgreSQL and Prisma for relational social graphs, paired with Redis caching, BullMQ background job processing, and secure authentication.",
+    problem:
+      "Interactive social platforms must serve relational feeds and authentication quickly without blocking user requests on heavy notifications, feed fan-outs, or background tasks.",
+    solution:
+      "Structured a Node.js backend around PostgreSQL + Prisma for transactional social state, Redis for fast caching and state lookup, and BullMQ worker queues for non-blocking background processing.",
+    architectureSummary:
+      "Typed React client connected to a Node.js REST & real-time API; PostgreSQL accessed via Prisma ORM; Redis caching layer and BullMQ background job queues.",
+    architecturePoints: [
+      "Relational social data modeling (users, posts, follows, likes, comments) in PostgreSQL with Prisma",
+      "Stateless & token-based authentication protecting user actions and sessions",
+      "Redis in-memory layer accelerating frequent reads and backing job queues",
+      "BullMQ background processing workers decoupling async tasks from HTTP request latency",
+      "TypeScript type safety across frontend components and backend API handlers",
+    ],
+    architectureHighlights: [
+      "PostgreSQL + Prisma relational modeling with Redis caching",
+      "BullMQ asynchronous background processing & auth flows",
+    ],
+    features: [
+      "User authentication and protected social actions",
+      "Posts, comments, likes, saved posts, and follow/unfollow relationships",
+      "Redis caching for responsive feed queries",
+      "BullMQ background job processing for async workflows",
+      "Real-time updates and responsive UI",
+    ],
+    engineeringDecisions: [
+      "Chose PostgreSQL with Prisma ORM so many-to-many relations (followers, likes, saved posts) remain consistent and easy to query.",
+      "Introduced BullMQ backed by Redis to move slower tasks (notifications, async processing) off the main HTTP request thread.",
+      "Enforced TypeScript interfaces across API request/response layers to catch contract mismatches early.",
+    ],
+    technicalChallenges: [
+      "Preventing stale cached feed state in Redis after concurrent post creations, likes, or unfollow actions.",
+      "Designing idempotent BullMQ job handlers and retry behavior so transient failures do not duplicate notifications.",
+    ],
+    implementationDetails: [
+      "Prisma schema with indexed foreign keys on userId and postId for fast feed joins",
+      "Redis cache key strategy with targeted invalidation on mutation endpoints",
+      "BullMQ producer/worker separation inside the Node.js service layer",
+    ],
+    lessonsLearned: [
+      "Separating synchronous API responses from BullMQ background workers makes perceived app latency consistently fast.",
+      "Relational databases paired with Redis solve both integrity and speed when clear cache invalidation boundaries are defined.",
+    ],
+    techStack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "Authentication",
+    ],
+    githubUrl: "https://github.com/MohitProg",
+    githubRepoPlaceholder: "[ADD_SOCIAL_MEDIA_REPO_URL]",
+    liveUrl: "https://ai-social-media-web-app.vercel.app/",
+    imagePath: "/images/project_social_media.jpg",
+    mockupType: "social",
+  },
+  {
+    id: "webtech-blog-webapp",
+    projectNumber: "03",
+    title: "Webtech Blog",
+    tagline:
+      "MERN-based blogging application with full post CRUD, likes, comments, saved blogs, and OTP-verified authentication",
+    category: "MERN · Full-Stack Web App",
+    filterCategory: "web-platform",
+    status: "Live on Firebase",
+    accentColor: "cyan",
+    description:
+      "A MERN stack blogging platform built with MongoDB, Express.js, React.js, and Node.js supporting post creation, editing, deletion, likes, comments, saved blogs, category browsing, and OTP-verified login and registration.",
+    problem:
+      "Technical blogging apps need frictionless writing and reading workflows while protecting registration and login flows against unverified or automated signups.",
+    solution:
+      "Built a full-stack MERN application featuring clean CRUD authoring, reader engagement (likes, comments, saved blogs), responsive UI, and email OTP-verified login and registration.",
+    architectureSummary:
+      "React.js responsive client hosted on Firebase communicating with an Express.js/Node.js REST API, MongoDB document storage, and OTP authentication flows.",
+    architecturePoints: [
+      "Complete post creation, editing, and deletion (CRUD) workflows",
+      "OTP-verified login and registration flows using email verification",
+      "Interactive reader engagement: likes, comments, and saved blogs",
+      "MongoDB collections modeled for users, posts, comments, and saved references",
+      "Responsive interface built for desktop and mobile reading",
+    ],
+    architectureHighlights: [
+      "MERN CRUD publishing with likes, comments, and saved blogs",
+      "OTP-verified login & registration flows",
+    ],
+    features: [
+      "Create, edit, publish, and delete blog posts",
+      "OTP-verified user registration and login",
+      "Post likes, reader comments, and saved blogs list",
+      "Category tags and search filtering",
+      "Responsive reading layout",
+    ],
+    engineeringDecisions: [
+      "Modeled blog posts, comments, and saved posts cleanly in MongoDB to support flexible article bodies and quick category filtering.",
+      "Added an OTP verification step during signup and login so accounts require verified email ownership.",
+      "Structured Express REST endpoints with explicit authorization checks before editing or deleting posts.",
+    ],
+    technicalChallenges: [
+      "Managing OTP expiration windows and preventing repeated verification requests cleanly.",
+      "Keeping post like counts and user saved-blog lists consistent when users toggle actions quickly.",
+    ],
+    implementationDetails: [
+      "Express.js & Node.js REST routes backed by MongoDB models",
+      "React.js state synchronization for likes, comments, and saved bookmarks",
+      "Responsive styling across article cards, search bar, and navigation",
+    ],
+    lessonsLearned: [
+      "Designing authentication state and authorization middleware early prevents edge cases across CRUD endpoints.",
+      "Clear content hierarchy and fast search make technical blogs genuinely pleasant to read.",
+    ],
+    techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "OTP Auth", "REST APIs"],
+    githubUrl: "https://github.com/MohitProg",
+    githubRepoPlaceholder: "[ADD_WEBTECH_BLOG_REPO_URL]",
+    liveUrl: "https://webtechversion2.web.app/",
+    imagePath: "/images/project_blog_otp.jpg",
+    mockupType: "blog",
+  },
+];
+
+export const ENGINEERING_DIAGRAMS: EngineeringDiagram[] = [
+  {
+    id: "backend-api-architecture",
+    code: "ARCH_01",
+    title: "Backend Architecture & API Design",
+    subtitle: "Layered Request Lifecycle in Node.js, Express & FastAPI",
+    category: "Backend Engineering",
+    contextTag: "Applied in: All Full-Stack Projects & Past SaaS Work",
+    description:
+      "How incoming HTTP requests move through validation, authentication, controller-service separation, and persistence without mixing business workflows into route files.",
+    flowSteps: [
+      "Client Request (HTTPS / JSON)",
+      "Auth & Payload Validation Middleware",
+      "Controller -> Service Workflow Layer",
+      "ORM / ODM Query (Prisma / MongoDB)",
+    ],
+    nodes: [
+      {
+        id: "client",
+        label: "React / Next.js Client",
+        layer: "Client",
+        protocol: "HTTPS · REST JSON",
+        summary: "Sends typed payloads with Authorization headers or cookies and handles loading/error states.",
+        decisions: [
+          "Validate user forms before dispatch to avoid unnecessary round-trips.",
+          "Normalize error responses so UI screens show clear field-level feedback.",
+        ],
+      },
+      {
+        id: "gateway",
+        label: "Middleware & Auth Guard",
+        layer: "Gateway",
+        protocol: "JWT / Schema Validation",
+        summary: "Verifies JWT tokens or session cookies, enforces route permissions, and validates incoming JSON shapes.",
+        decisions: [
+          "Reject malformed payloads before touching business services.",
+          "Attach authenticated user context cleanly for downstream handlers.",
+        ],
+      },
+      {
+        id: "service",
+        label: "Controller & Service Layer",
+        layer: "Service",
+        protocol: "Node.js / Express / FastAPI",
+        summary: "Controllers parse HTTP params and delegate core domain rules to independent service functions.",
+        decisions: [
+          "Keep domain logic decoupled from Express req/res objects so workflows stay testable.",
+          "Forward unexpected errors to a centralized error handler.",
+        ],
+      },
+      {
+        id: "db",
+        label: "Database Access Layer",
+        layer: "Data / Media",
+        protocol: "Prisma (PostgreSQL) / MongoDB",
+        summary: "Executes indexed reads and transactional writes with explicit field projections.",
+        decisions: [
+          "Select only needed columns/fields to keep API payloads lightweight.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "Separating controllers from services adds a small amount of boilerplate upfront, but keeps large SaaS workflows (leave, attendance, posts) maintainable.",
+      "Centralized error middleware guarantees consistent JSON responses instead of scattered try/catch formats.",
+    ],
+  },
+  {
+    id: "websockets-realtime",
+    code: "ARCH_02",
+    title: "WebSockets & Real-Time Communication",
+    subtitle: "Bi-Directional Presence, Live Notifications & Monitoring",
+    category: "Real-Time Systems",
+    contextTag: "Applied in: Social Media App & Past Monitoring Systems",
+    description:
+      "Pairing stateless REST APIs for initial loads and mutations with persistent Socket.IO / WebSocket rooms for instant state propagation.",
+    flowSteps: [
+      "HTTP Handshake -> WS Upgrade",
+      "Room / User Channel Registration",
+      "Targeted Event Broadcast",
+      "Disconnect / Reconnect Sync",
+    ],
+    nodes: [
+      {
+        id: "ws-client",
+        label: "Browser Socket Client",
+        layer: "Client",
+        protocol: "WSS · Socket.IO",
+        summary: "Maintains one persistent socket connection and subscribes to user-specific notification rooms.",
+        decisions: [
+          "Fetch initial feed/state via REST, then apply real-time deltas over WebSockets.",
+        ],
+      },
+      {
+        id: "ws-server",
+        label: "Socket Gateway & Rooms",
+        layer: "Gateway",
+        protocol: "Event Routing · Heartbeat",
+        summary: "Authenticates socket connections, tracks active/inactive presence, and emits events only to relevant rooms.",
+        decisions: [
+          "Partition broadcasts into room IDs instead of global broadcasts to prevent noise and wasted bandwidth.",
+        ],
+      },
+      {
+        id: "ws-presence",
+        label: "Presence & Event State",
+        layer: "Queue / Cache",
+        protocol: "Redis / In-Memory State",
+        summary: "Tracks active socket sessions and broadcasts online/offline changes cleanly on connect and disconnect.",
+        decisions: [
+          "Handle multi-tab sessions gracefully before marking a user inactive.",
+        ],
+      },
+      {
+        id: "ws-persist",
+        label: "Notification Persistence",
+        layer: "Data / Media",
+        protocol: "PostgreSQL / Prisma",
+        summary: "Stores durable notification records so offline users still see missed updates on next login.",
+        decisions: [
+          "Never treat an ephemeral WebSocket emit as the sole source of truth.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "WebSockets avoid repeated HTTP polling overhead, though they require explicit reconnect and presence cleanup handling.",
+    ],
+  },
+  {
+    id: "redis-bullmq",
+    code: "ARCH_03",
+    title: "Redis Caching & BullMQ Processing",
+    subtitle: "Non-Blocking Background Jobs & Fast Read Paths",
+    category: "Scalability & Queues",
+    contextTag: "Applied in: AI Social Media Application",
+    description:
+      "Using Redis as an in-memory read cache alongside BullMQ worker queues so slow side effects never block HTTP responses.",
+    flowSteps: [
+      "Mutation API Returns Fast",
+      "Enqueue Job in BullMQ",
+      "Redis Stores Queue & Cache Keys",
+      "Worker Processes Async Task",
+    ],
+    nodes: [
+      {
+        id: "api-producer",
+        label: "Node.js API Producer",
+        layer: "Service",
+        protocol: "HTTP 201 / 202 + Queue Push",
+        summary: "Commits primary database state, invalidates stale cache keys, and enqueues follow-up tasks in BullMQ.",
+        decisions: [
+          "Keep user-facing endpoints fast by deferring secondary tasks (notifications, emails, processing).",
+        ],
+      },
+      {
+        id: "redis-core",
+        label: "Redis Store",
+        layer: "Queue / Cache",
+        protocol: "In-Memory Key/Value + Lists",
+        summary: "Serves hot read data with TTLs and acts as the persistent message broker backing BullMQ.",
+        decisions: [
+          "Always pair Redis caches with explicit TTLs and mutation-triggered invalidation.",
+        ],
+      },
+      {
+        id: "bullmq-worker",
+        label: "BullMQ Worker Process",
+        layer: "Service",
+        protocol: "Async Job Consumer + Retries",
+        summary: "Pulls jobs asynchronously with configurable concurrency, backoff retries, and failure logging.",
+        decisions: [
+          "Design worker tasks to be idempotent so retries on transient errors stay safe.",
+        ],
+      },
+      {
+        id: "side-effects",
+        label: "DB / Email / Notifications",
+        layer: "Data / Media",
+        protocol: "SMTP / Sockets / Storage",
+        summary: "Completes downstream delivery outside the client HTTP latency budget.",
+        decisions: [
+          "Log failed jobs cleanly for inspection rather than silently dropping errors.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "Eventual consistency in background queues requires UI optimistic updates or socket notifications once a job completes.",
+    ],
+  },
+  {
+    id: "database-design",
+    code: "ARCH_04",
+    title: "Database Design: PostgreSQL vs MongoDB",
+    subtitle: "Choosing Relational Integrity (Prisma) vs Document Flexibility",
+    category: "Data Modeling",
+    contextTag: "Applied in: AI Resume Builder, Social App, Webtech Blog, Past Work",
+    description:
+      "Matching storage engines to data shapes—PostgreSQL + Prisma for interconnected relational graphs and MongoDB for flexible nested documents.",
+    flowSteps: [
+      "Analyze Access & Join Patterns",
+      "PostgreSQL + Prisma (Relational)",
+      "MongoDB (Document Nested Data)",
+      "Indexing on Filter & Sort Keys",
+    ],
+    nodes: [
+      {
+        id: "pg-node",
+        label: "PostgreSQL + Prisma",
+        layer: "Data / Media",
+        protocol: "Typed SQL · Foreign Keys",
+        summary: "Used when entities depend heavily on joins and constraints—users, follows, likes, saved posts, and SaaS workflows.",
+        decisions: [
+          "Use Prisma migrations and typed selects to prevent schema drift.",
+          "Index foreign keys and created_at fields for paginated feeds.",
+        ],
+      },
+      {
+        id: "mongo-node",
+        label: "MongoDB Documents",
+        layer: "Data / Media",
+        protocol: "BSON · Embedded Arrays",
+        summary: "Used when records carry variable nested structures—multi-template resume payloads and blog article documents.",
+        decisions: [
+          "Embed tightly coupled subsections (like resume blocks) while referencing large user/comment collections cleanly.",
+        ],
+      },
+      {
+        id: "media-offload",
+        label: "AWS S3 / Cloudinary",
+        layer: "Data / Media",
+        protocol: "Object Storage + URL Ref",
+        summary: "Keep databases strictly for metadata and URLs while images and PDFs live in object storage.",
+        decisions: [
+          "Never bloat database rows with raw binary files.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "Normalized SQL protects relational integrity across social/SaaS actions; document stores iterate faster on evolving nested JSON structures.",
+    ],
+  },
+  {
+    id: "janus-video-streaming",
+    code: "ARCH_05",
+    title: "Live Video Streaming & Monitoring (Janus)",
+    subtitle: "Signaling via WebSockets & Media Routing via Janus WebRTC",
+    category: "Media & Streaming",
+    contextTag: "Applied in: Past Web Developer Work (Concepts Only — No Private Data)",
+    description:
+      "High-level architectural pattern for real-time monitoring: separating lightweight control signaling (REST + WebSockets) from peer media transport handled by a Janus WebRTC server.",
+    flowSteps: [
+      "Stream Source Negotiation",
+      "WebSocket Signaling (SDP / ICE)",
+      "Janus WebRTC Media Gateway",
+      "Authorized Viewer Stream",
+    ],
+    nodes: [
+      {
+        id: "publisher",
+        label: "Media Publisher Client",
+        layer: "Client",
+        protocol: "WebRTC Media Track",
+        summary: "Negotiates session capabilities and publishes live stream tracks only when an authorized session starts.",
+        decisions: [
+          "Keep media streams independent from standard dashboard REST requests.",
+        ],
+      },
+      {
+        id: "signaling",
+        label: "Control & Auth Signaling",
+        layer: "Gateway",
+        protocol: "REST + WebSockets",
+        summary: "Handles room authorization, session tokens, and SDP/ICE offer-answer exchange before media flows.",
+        decisions: [
+          "Verify permissions at session creation so unauthorized clients cannot join a stream room.",
+        ],
+      },
+      {
+        id: "janus-sfu",
+        label: "Janus WebRTC Gateway",
+        layer: "Service",
+        protocol: "RTP / ICE / DTLS",
+        summary: "Routes live WebRTC media streams from publishers to authorized viewers without routing heavy video bytes through Node.js API handlers.",
+        decisions: [
+          "Offload real-time media packet forwarding to Janus instead of pushing raw video through HTTP/Node servers.",
+        ],
+      },
+      {
+        id: "viewer",
+        label: "Authorized Monitor UI",
+        layer: "Client",
+        protocol: "WebRTC Subscriber",
+        summary: "Receives live stream feed with clean disconnect/reconnect fallback states.",
+        decisions: [
+          "Show clear connection state indicators and recover cleanly on network drops.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "Keeping Janus solely focused on media transport while Node.js handles auth and app workflows prevents media traffic from starving REST APIs.",
+    ],
+  },
+  {
+    id: "auth-scalability",
+    code: "ARCH_06",
+    title: "Authentication, AI APIs & Scalability",
+    subtitle: "JWT, Google OAuth, OTP Verification & Gemini Proxy Boundaries",
+    category: "Security & Architecture",
+    contextTag: "Applied in: Resume Builder, Social App, Webtech Blog",
+    description:
+      "Combining stateless JWT / OAuth sessions, verified OTP onboarding, and server-side AI API boundaries for secure, scalable applications.",
+    flowSteps: [
+      "OAuth / OTP / Credential Verify",
+      "Signed JWT Session Issuance",
+      "Protected Backend AI & CRUD Routes",
+      "Cloud Storage & Stateless Scale",
+    ],
+    nodes: [
+      {
+        id: "auth-methods",
+        label: "Auth Flows (JWT / OAuth / OTP)",
+        layer: "Gateway",
+        protocol: "OAuth 2.0 · SMTP OTP · JWT",
+        summary: "Supports Google OAuth in the social app, email OTP verification in Webtech Blog, and JWT-protected API routes.",
+        decisions: [
+          "Expire OTP tokens quickly and verify email ownership before activating accounts.",
+        ],
+      },
+      {
+        id: "ai-proxy",
+        label: "Server-Side Gemini API Layer",
+        layer: "Service",
+        protocol: "HTTPS · Secret Keys on Server",
+        summary: "Routes AI resume generation and ATS scoring through backend endpoints rather than exposing provider keys in browser code.",
+        decisions: [
+          "Sanitize user inputs and enforce structured output schemas on AI responses.",
+        ],
+      },
+      {
+        id: "stateless-scale",
+        label: "Stateless App + Cloud Assets",
+        layer: "Data / Media",
+        protocol: "JWT + AWS S3 / Cloudinary",
+        summary: "Because sessions use JWT and media lives in AWS S3 / Cloudinary, API servers stay stateless and easy to scale.",
+        decisions: [
+          "Keep local container filesystems ephemeral.",
+        ],
+      },
+    ],
+    tradeoffs: [
+      "Stateless JWTs simplify horizontal scaling, while sensitive actions still validate fresh user state in the database.",
     ],
   },
 ];
@@ -561,331 +953,157 @@ export const EXPERIENCE_RECORDS: ExperienceRecord[] = [
 export const ENGINEERING_NOTES: NoteArticle[] = [
   {
     id: "understanding-backend-architecture",
-    title: "Understanding Backend Architecture: From Request to Response",
+    title: "Structuring REST APIs & Workflows in Node.js",
     slug: "understanding-backend-architecture",
     date: "November 2026",
-    readTime: "8 min read",
+    readTime: "6 min read",
     description:
-      "A practical exploration of how modern Node.js and Express backends handle network traffic, route middleware, process business logic, and interface with persistence layers.",
-    category: "Architecture",
+      "Notes on organizing routes, form/API validation, SMTP email workflows, and database queries in Node.js and Express applications.",
+    category: "Backend & APIs",
+    externalUrl: "https://webtechversion2.web.app/",
     summaryPoints: [
-      "Separating HTTP transport layers from business service domain logic",
-      "Middleware patterns for authentication, validation, and centralized error handling",
-      "Connection pooling and database index utilization for predictable query execution",
-      "Graceful shutdown routines and process signal management",
+      "Keeping route handlers focused on request parsing and response status codes",
+      "Validating API payloads and responses consistently between frontend and backend",
+      "Triggering SMTP email workflows cleanly alongside leave and auth flows",
+      "Connecting Node.js services cleanly with PostgreSQL/Prisma and MongoDB",
     ],
     sections: [
       {
-        heading: "1. The Anatomy of an Incoming HTTP Request",
+        heading: "1. Separating Routes from Application Workflows",
         content:
-          "When an HTTP request reaches an Express server, it enters an onion-like pipeline of middleware. A common architectural anti-pattern in early full-stack projects is placing database queries, business calculations, and response formatting directly inside route handler functions. In contrast, clean backend architecture separates routes into three distinct tiers: the Controller (responsible strictly for HTTP parsing and response status codes), the Service Layer (containing business logic agnostic of HTTP), and the Data Access Layer (interacting with MongoDB or SQL).",
+          "When building SaaS workflows such as attendance, leave management, or blog publishing, placing database queries and email triggers directly inside route handlers quickly makes files hard to maintain. Keeping request parsing in controllers and business workflows in dedicated helper functions makes client-driven updates and bug fixes much simpler.",
       },
       {
-        heading: "2. Structuring Predictable Middleware Pipelines",
+        heading: "2. Consistent Form & API Validation",
         content:
-          "Middleware should execute in a deliberate, deterministic sequence: CORS headers and rate limiting first, followed by payload parsing, authentication verification (JWT validation), input schema validation (e.g. Zod), and finally the route handler itself. If any step fails, execution should pass to a centralized error-handling middleware rather than throwing unhandled exceptions.",
-        codeSnippet: `// Standardizing the Express Controller-Service Boundary
-export const createPostHandler = async (req: Request, res: Response, next: NextFunction) => {
+          "Validating both incoming requests and API responses avoids subtle UI-level bugs when forms submit incomplete fields or edge-case data. Consistent JSON error shapes also help frontend screens display clear feedback to users.",
+        codeSnippet: `// Example Express handler delegating to a workflow service
+export const submitWorkflowRequest = async (req, res, next) => {
   try {
-    // 1. Validated payload from middleware
-    const postData = req.body;
-    const authorId = req.user.id;
-
-    // 2. Delegate to business service layer
-    const newPost = await PostService.createPost({ ...postData, authorId });
-
-    // 3. Return consistent response format
-    return res.status(201).json({ success: true, data: newPost });
+    const payload = req.body;
+    const record = await createWorkflowRecord(payload);
+    return res.status(201).json({ success: true, data: record });
   } catch (error) {
-    next(error); // Forward to global error handler
+    next(error);
   }
 };`,
       },
       {
-        heading: "3. Database Efficiency & Indexing",
+        heading: "3. SMTP Email Workflows",
         content:
-          "Even the cleanest backend architecture degrades if database queries perform full collection scans. Designing indexes to match the exact filter and sort patterns of frequent endpoints is one of the highest-leverage optimizations a developer can make. For example, compound indexes on { categoryId: 1, createdAt: -1 } allow queries filtering by category while sorting chronologically to execute in under 5ms.",
-      },
-      {
-        heading: "4. Key Takeaways for Practical Projects",
-        content:
-          "Always design your backend with the assumption that your API will outlive the current frontend UI. Keeping business logic independent of the Express request/response objects makes testing straightforward and allows logic to be reused across web sockets, cron workers, or CLI tools.",
+          "In workflows like OTP-verified login and registration or status notifications, SMTP email delivery should handle invalid addresses and transient mail errors cleanly without leaving users stuck in broken states.",
       },
     ],
   },
   {
-    id: "learning-docker-through-practical-projects",
-    title: "Learning Docker Through Practical Projects",
-    slug: "learning-docker-through-practical-projects",
+    id: "websockets-and-janus-realtime",
+    title: "Real-Time Features with WebSockets, Socket.IO & Janus",
+    slug: "websockets-and-janus-realtime",
     date: "October 2026",
     readTime: "6 min read",
     description:
-      "Demystifying containers by containerizing a real full-stack MERN application with multi-stage builds, persistent volumes, and docker-compose orchestration.",
-    category: "DevOps & Tools",
-    summaryPoints: [
-      "Why 'it works on my machine' happens and how container isolation solves it",
-      "Writing lean multi-stage Dockerfiles that keep production image sizes small",
-      "Using docker-compose to orchestrate frontend, backend, and MongoDB simultaneously",
-      "Handling persistent volumes so database data survives container restarts",
-    ],
-    sections: [
-      {
-        heading: "1. Moving Beyond Container Terminology",
-        content:
-          "When first learning Docker, the documentation can feel abstract with concepts like images, layers, daemon sockets, and bridge networks. The most effective way to understand Docker is by treating it as a deterministic recipe for your application's operating environment: defining the exact Node.js runtime, system libraries, source code, and network ports required to run your code identically on any machine.",
-      },
-      {
-        heading: "2. The Magic of Multi-Stage Builds",
-        content:
-          "In modern frontend and TypeScript backends, build tooling (TypeScript compiler, bundlers, source maps) produces heavy node_modules folders often exceeding 800MB. Multi-stage builds allow you to compile your application in a temporary 'builder' stage, and then copy only the compiled JavaScript and production dependencies into a clean Alpine Linux runtime image.",
-        codeSnippet: `# Production Multi-Stage Dockerfile for Node/TypeScript
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-# Final Lean Runtime Stage
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-EXPOSE 5000
-CMD ["node", "dist/server.js"]`,
-      },
-      {
-        heading: "3. Local Development with docker-compose",
-        content:
-          "Rather than running separate terminal windows for MongoDB, the Express backend, and the React frontend, docker-compose links all three containers into a unified virtual network with volume mounts that support live code hot-reloading.",
-      },
-      {
-        heading: "4. Practical Takeaway",
-        content:
-          "Understanding containerization fundamentally changes how you design application configuration: credentials belong in environment variables, file uploads belong in cloud object storage (or mounted volumes), and processes must handle SIGTERM signals cleanly.",
-      },
-    ],
-  },
-  {
-    id: "websockets-vs-http-polling",
-    title: "WebSockets vs HTTP Polling: Event Architecture in Real-Time Applications",
-    slug: "websockets-vs-http-polling",
-    date: "September 2026",
-    readTime: "7 min read",
-    description:
-      "A deep dive into why real-time communication requires moving beyond traditional HTTP request cycles to persistent TCP sockets, room namespaces, and heartbeat sync.",
+      "Practical takeaways from working with WebSockets and Janus for live monitoring, and Socket.IO for notifications and active/inactive user status.",
     category: "Real-Time Systems",
+    externalUrl: "https://webtechversion2.web.app/",
     summaryPoints: [
-      "The overhead of HTTP handshakes versus continuous bi-directional TCP frames",
-      "Socket.IO connection lifecycle: handshake, upgrade, room subscription, heartbeat",
-      "Handling edge cases: reconnect backoff, message ordering, and duplicate drops",
-      "Optimistic client-side rendering for zero perceived latency",
+      "Why real-time status and notifications fit persistent socket connections better than polling",
+      "Tracking user active/inactive status and pushing live notifications with Socket.IO",
+      "Combining WebSockets and Janus for live monitoring systems",
+      "Handling reconnects and connection cleanup cleanly",
     ],
     sections: [
       {
-        heading: "1. The Inherent Cost of Short & Long Polling",
+        heading: "1. Live Notifications & Presence with Socket.IO",
         content:
-          "HTTP is a request-response protocol designed for client-initiated data exchange. In short polling, the browser queries the server every few seconds, generating enormous overhead from repetitive TCP handshakes, TLS negotiation, and HTTP headers even when no new data exists. WebSockets solve this by upgrading a single HTTP connection to a persistent, full-duplex TCP stream over port 80/443.",
-      },
-      {
-        heading: "2. Structuring Room Namespaces",
-        content:
-          "In applications like multi-screen streaming or real-time chats, broadcasting every event to all connected sockets quickly saturates server CPU and bandwidth. Segmenting connections into rooms allows targeted dispatching where events only reach participants actively joined in that workspace or channel.",
-        codeSnippet: `// Server-Side Event Dispatching with Room Partitioning
+          "In social and real-time applications, users expect live updates such as notifications and active/inactive status without refreshing the page. Socket.IO allows the server to emit targeted events to connected clients as soon as an interaction occurs.",
+        codeSnippet: `// Emitting live notification and presence updates
 io.on('connection', (socket) => {
-  socket.on('join_workspace', (workspaceId) => {
-    socket.join(workspaceId);
-    socket.to(workspaceId).emit('user_presence', {
-      userId: socket.data.userId,
-      status: 'active',
-      timestamp: Date.now()
-    });
+  socket.on('register_user', (userId) => {
+    socket.join(userId);
+    io.emit('user_status', { userId, active: true });
   });
 
-  socket.on('screen_stream_frame', ({ workspaceId, frameData }) => {
-    // Broadcast low-latency frame strictly to subscribers
-    socket.to(workspaceId).emit('stream_frame_received', frameData);
+  socket.on('disconnect', () => {
+    // Clean up room & update presence state
   });
 });`,
       },
       {
-        heading: "3. Disconnection & State Resumption",
+        heading: "2. Live Monitoring with WebSockets & Janus",
         content:
-          "The most critical test of any real-time system is how it behaves when the network fails. A resilient implementation combines exponential backoff reconnection on the client with a server-side message buffer that replays any missed events upon socket re-establishment.",
-      },
-      {
-        heading: "4. Architectural Summary",
-        content:
-          "WebSockets are not a replacement for REST APIs; they are a complementary tool. Use REST for CRUD operations, authentication, and static resource fetching; use WebSockets for live state synchronization, presence awareness, and bi-directional notifications.",
+          "For live video streaming in monitoring systems, combining WebSocket signaling with Janus enables low-latency media streams while keeping standard application workflows on REST APIs.",
       },
     ],
   },
   {
-    id: "data-structures-in-web-development",
-    title: "Why Data Structures Matter in Real-World Web Development",
-    slug: "data-structures-in-web-development",
-    date: "August 2026",
+    id: "databases-prisma-postgres-mongodb",
+    title: "Working with PostgreSQL, MongoDB & Prisma Across Projects",
+    slug: "databases-prisma-postgres-mongodb",
+    date: "September 2026",
     readTime: "5 min read",
     description:
-      "Practical examples demonstrating how choosing the right data structure directly prevents UI freezes, memory leaks, and sluggish search queries in production apps.",
-    category: "Computer Science",
+      "Comparing relational modeling in PostgreSQL with Prisma against document schemas in MongoDB across full-stack applications.",
+    category: "Databases & ORM",
+    externalUrl: "https://webtechversion2.web.app/",
     summaryPoints: [
-      "Transforming O(n²) array lookups into O(1) hash map dictionaries",
-      "Tree traversal algorithms in the virtual DOM and hierarchical UI components",
-      "Queue data structures for asynchronous background job processing",
-      "My personal daily practice routine in Java and TypeScript",
+      "Modeling relational features like follow/unfollow, saved posts, and comments with Prisma & PostgreSQL",
+      "Using MongoDB for flexible document structures in resume builders and blog apps",
+      "Designing clean queries that support responsive UI views",
     ],
     sections: [
       {
-        heading: "1. Beyond Academic Exercises",
+        heading: "1. Choosing Relational vs Document Models",
         content:
-          "Many developers view Data Structures and Algorithms merely as interview gates. In production engineering, however, poor algorithmic choices manifest as sluggish interfaces, unresponsive dropdowns, and slow backend response times. Understanding time and space complexity empowers engineers to write code that scales naturally.",
+          "Projects with interconnected entities—such as users, followers, posts, likes, comments, and saved posts—map naturally to PostgreSQL tables managed with Prisma.",
       },
       {
-        heading: "2. The Classic Hash Map vs Nested Array Lookup",
+        heading: "2. Using MongoDB for Flexible Documents",
         content:
-          "Consider an administrative dashboard correlating 5,000 order records with 1,000 customer profiles. Using array.find inside an array.map results in 5,000,000 operation cycles (O(n × m)). By first indexing the customer array into an ES6 Map (O(m)), lookups execute in O(1) time, reducing total execution to 6,000 operations.",
-        codeSnippet: `// Slow: O(users * orders) ~ 5,000,000 cycles
-const slowUserOrders = users.map(user => ({
-  ...user,
-  orders: orders.filter(order => order.userId === user.id)
-}));
-
-// Fast: O(orders) indexing + O(users) lookup = O(users + orders)
-const orderMap = new Map();
-orders.forEach(order => {
-  const list = orderMap.get(order.userId) || [];
-  list.push(order);
-  orderMap.set(order.userId, list);
-});
-
-const optimizedUserOrders = users.map(user => ({
-  ...user,
-  orders: orderMap.get(user.id) || []
+          "For document-centric applications like an AI Resume Builder storing nested resume sections and template history, or a MERN blogging application, MongoDB fits nested structures cleanly.",
+      },
+    ],
+  },
+  {
+    id: "dsa-fundamentals-in-practice",
+    title: "Applying Data Structures While Building Web Apps",
+    slug: "dsa-fundamentals-in-practice",
+    date: "August 2026",
+    readTime: "5 min read",
+    description:
+      "How ongoing DSA coursework connects to everyday JavaScript and Java problem solving, lookups, and clean frontend state updates.",
+    category: "Computer Science",
+    externalUrl: "https://webtechversion2.web.app/",
+    summaryPoints: [
+      "Replacing nested array lookups with Map/object lookups for cleaner UI data handling",
+      "Understanding time and space tradeoffs when filtering and rendering lists in React",
+      "Ongoing DSA coursework practice alongside full-stack development",
+    ],
+    sections: [
+      {
+        heading: "1. Connecting Coursework to Real Code",
+        content:
+          "Practicing Data Structures & Algorithms alongside building web applications helps develop a habit of checking how data transformations scale as lists of users or posts grow.",
+      },
+      {
+        heading: "2. Avoiding Repeated Nested Lookups",
+        content:
+          "Instead of running nested Array.find calls inside loops when matching records by ID, indexing items into a JavaScript Map first keeps lookups fast and code readable.",
+        codeSnippet: `// Indexing records by ID with Map before mapping UI lists
+const itemById = new Map(items.map((item) => [item.id, item]));
+const enriched = records.map((record) => ({
+  ...record,
+  item: itemById.get(record.itemId) || null,
 }));`,
-      },
-      {
-        heading: "3. Trees in the Browser",
-        content:
-          "Every web developer works with tree data structures daily: the HTML DOM is an n-ary tree, the React component hierarchy is a tree, and routing systems evaluate hierarchical paths. Understanding tree traversal (depth-first vs breadth-first search) helps developers reason clearly about how React reconciles virtual trees and why unique keys are critical during list updates.",
-      },
-      {
-        heading: "4. My Personal Practice Routine",
-        content:
-          "My current learning focus is solving practical problems daily in Java and JavaScript, analyzing time/space trade-offs, and applying clean coding principles to every algorithmic solution.",
       },
     ],
   },
 ];
 
-// Compatibility exports for legacy views & resume pages
+// Compatibility exports for /resume page
 export const EMPLOYMENT_RECORDS = EXPERIENCE_RECORDS;
 export const PROJECT_CASE_FILES = FEATURED_PROJECTS;
-export const EDUCATION_RECORDS = [
-  {
-    degree: "Bachelor of Computer Applications (BCA)",
-    institution: "Amity University, Delhi",
-    year: "2026",
-    period: "Graduation 2026",
-    status: "Graduation 2026",
-    score: "Active Pursuit",
-    location: "Delhi, India",
-    description: "Coursework in Data Structures & Algorithms, OOP with Java, and Database Systems.",
-    highlights: ["Data Structures & Algorithms", "DBMS", "Computer Networks"],
-  },
-  {
-    degree: "Full Stack Web Development Certification",
-    institution: "6-Month Certification Course",
-    year: "2024",
-    period: "Completed",
-    status: "Certified",
-    score: "Certified",
-    location: "Practical Lab",
-    description: "Hands-on curriculum in MERN stack development, Node.js internals, and REST APIs.",
-    highlights: ["React.js", "Node.js & Express", "MongoDB"],
-  },
-  {
-    degree: "DSA Certification",
-    institution: "Apna College",
-    year: "2024",
-    period: "Running",
-    status: "Running",
-    score: "Running",
-    location: "Online",
-    description: "Comprehensive training in Data Structures & Algorithms and algorithmic problem solving.",
-    highlights: ["Data Structures & Algorithms", "Problem Solving", "Complexity Analysis"],
-  },
-];
-export const TECH_SKILLS_CATEGORIES: any[] = TECHNICAL_CAPABILITIES.map((group, idx) => ({
-  name: group.category,
-  category: group.category,
-  code: `CAT_0${idx + 1}`,
-  iconName: "Layers",
-  description: group.description,
-  skills: group.skills.map((s) => ({
-    name: s,
-    highlight: true,
-    categoryTag: group.category,
-  })),
+export const TECHNICAL_CAPABILITIES = SKILL_DOMAINS.map((domain) => ({
+  category: domain.title,
+  description: domain.summary,
+  skills: domain.skills.map((s) => s.name),
 }));
-
-export const SKILL_INVENTORY = TECH_SKILLS_CATEGORIES;
-
-export const DEVELOPER_JOURNEY = [
-  {
-    id: "journey-1",
-    year: "2024",
-    timeline: "Apr 2024 — Jul 2024",
-    code: "FRONTEND_INTERN",
-    title: "Frontend Developer Intern · iDESIGN.market",
-    description: "Built responsive, interactive React.js interfaces that increased user session engagement by 25%. Integrated RESTful APIs with client-side caching.",
-    keyFocus: "React.js, JavaScript (ES6+), Tailwind CSS, REST APIs, JWT",
-    iconName: "Code2",
-    statusBadge: "Completed",
-    skillsAcquired: ["React.js", "JavaScript", "Tailwind CSS", "REST APIs"],
-  },
-  {
-    id: "journey-2",
-    year: "2025",
-    timeline: "Apr 2025 — Sep 2025",
-    code: "DEV_INTERN",
-    title: "Assistant Software Developer Intern · Optimize Innovation",
-    description: "Developed reusable UI components and backend REST endpoints for the Employee Management platform with client-side caching and optimistic updates.",
-    keyFocus: "MERN Stack, REST APIs, Tailwind CSS, Zod",
-    iconName: "Layers",
-    statusBadge: "Completed",
-    skillsAcquired: ["Node.js", "Express.js", "React.js", "Zod", "Git"],
-  },
-  {
-    id: "journey-3",
-    year: "2025",
-    timeline: "Sep 2025 — Present",
-    code: "PRODUCTION",
-    title: "Assistant Software Developer · Optimize Innovation",
-    description: "Built low-latency Live Streaming module and Multi-Screen Video Recording pipeline for enterprise Employee Management platform.",
-    keyFocus: "WebSockets, Socket.io, Multi-Screen Video Recording, Node.js, TypeScript",
-    iconName: "Terminal",
-    statusBadge: "Active Production",
-    skillsAcquired: ["WebSockets", "Socket.io", "TypeScript", "Multi-Screen Streaming", "MongoDB"],
-  },
-];
-
-export const DOSSIER_META = {
-  classification: "ENGINEERING PROFILE",
-  dossierId: "MS-ENG-2026",
-  securityClearance: "LEVEL 3 DEV",
-  version: "2.5.0",
-  statusStamp: "ACTIVE / PRODUCTION",
-  documentId: "DOC-MS-2026",
-  revision: "REV 2.5",
-  securityStamp: "VERIFIED",
-  fileSeries: "SERIES 2026",
-};
-
-export const DOSSIER_STATS = {
-  totalCases: "04",
-  clearanceLevel: "LVL 3",
-  activeSystems: "12",
-  codeRepository: "VERIFIED",
-};

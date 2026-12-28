@@ -1,177 +1,180 @@
-'use client';
+"use client";
 
-import React from 'react';
-import {
-  Compass,
-  GraduationCap,
-} from 'lucide-react';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BookOpen, Code2, Cpu, GraduationCap, Layers } from "lucide-react";
+import { ABOUT_TIMELINE, PERSONAL_INFO } from "@/data/portfolioData";
 
 export const AboutSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const [activeId, setActiveId] = useState(ABOUT_TIMELINE[0].id);
+
+  const activeMilestone =
+    ABOUT_TIMELINE.find((item) => item.id === activeId) || ABOUT_TIMELINE[0];
+
   return (
     <section
       id="about"
-      aria-label="About and Technical Explorations"
-      className="py-20 sm:py-24 border-b border-[#D2CCBE] bg-[#EAE7DE]"
+      aria-label="About Mohit Sharma"
+      className="min-h-full bg-canvas-alt text-ink py-12 sm:py-16"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Editorial Section Header */}
-        <div className="space-y-3 max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#355C45]">
-              // ABOUT & PHILOSOPHY
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        {/* Editorial Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-edge pb-8">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand block">
+              02 · About &amp; Story
             </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.1]">
+              More Than Just Writing Code.
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold font-sans tracking-tight text-[#252A25]">
-            Software engineering as continuous craft and problem-solving.
-          </h2>
-          <p className="text-sm sm:text-base text-[#62665E] leading-relaxed font-sans">
-            Building reliable digital products requires curiosity, strong computer science
-            fundamentals, and the discipline to understand how systems behave at scale.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              I&apos;m a self-taught developer from India drawn to how systems fit together—from
+              thoughtful React interfaces to backend APIs, AI integrations, and scalable data flows.
+            </p>
+          </div>
         </div>
 
-        {/* Asymmetrical 2-Column Grid */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Left Column (7 cols): Narrative Bio & Formal Education */}
-          <div className="lg:col-span-7 space-y-8 font-sans">
-            {/* Bio Paragraphs */}
-            <div className="space-y-4 text-sm sm:text-base text-[#252A25] leading-relaxed">
-              {PERSONAL_INFO.aboutBio.map((paragraph, index) => (
-                <p key={index} className="text-[#62665E]">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {/* Core Working Principles */}
-            <div className="space-y-4 pt-4 border-t border-[#D2CCBE]">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#355C45] block">
-                Engineering Principles I Follow
-              </span>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] space-y-1.5 shadow-xs">
-                  <span className="font-mono text-[11px] font-bold text-[#355C45] block">
-                    01. Practicality
-                  </span>
-                  <h4 className="text-xs font-bold text-[#252A25]">
-                    Simple &amp; Maintainable
-                  </h4>
-                  <p className="text-[11px] text-[#62665E] leading-normal">
-                    Favor clarity over unnecessary abstraction. Build robust primitives that solve actual problems.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] space-y-1.5 shadow-xs">
-                  <span className="font-mono text-[11px] font-bold text-[#355C45] block">
-                    02. Deep Internals
-                  </span>
-                  <h4 className="text-xs font-bold text-[#252A25]">
-                    Under the Hood
-                  </h4>
-                  <p className="text-[11px] text-[#62665E] leading-normal">
-                    Understanding the JavaScript event loop, memory management, and database query planners.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] space-y-1.5 shadow-xs">
-                  <span className="font-mono text-[11px] font-bold text-[#355C45] block">
-                    03. Rigor
-                  </span>
-                  <h4 className="text-xs font-bold text-[#252A25]">
-                    Disciplined Craft
-                  </h4>
-                  <p className="text-[11px] text-[#62665E] leading-normal">
-                    Strict TypeScript safety, clear commit messages, thorough error handling, and clean documentation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Formal Academic Background */}
-            <div className="space-y-4 pt-4 border-t border-[#D2CCBE]">
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-[#355C45]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#252A25]">
-                  Academic Background &amp; Training
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {PERSONAL_INFO.education.map((edu, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-md border border-[#D2CCBE] bg-[#F0EDE5] space-y-2 shadow-xs"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-[#252A25]">
-                        {edu.degree}
-                      </h4>
-                      <span className="font-mono text-xs text-[#355C45] font-medium px-2 py-0.5 rounded border border-[#D2CCBE] bg-[#EAE7DE]">
-                        {edu.period}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#62665E]">
-                      <span>{edu.institution}</span>
-                      <span>·</span>
-                      <span>{edu.status}</span>
-                    </div>
-
-                    <p className="text-xs text-[#62665E] leading-relaxed pt-1">
-                      {edu.details}
-                    </p>
+        {/* Interactive Journey Timeline */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Timeline Selector Rail */}
+          <div className="lg:col-span-5 space-y-3" data-no-swipe="true">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted block mb-2">
+              Journey Timeline · Select Phase
+            </span>
+            {ABOUT_TIMELINE.map((step) => {
+              const isSelected = step.id === activeId;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => setActiveId(step.id)}
+                  className={`w-full text-left p-4 rounded-lg border transition-colors ${
+                    isSelected
+                      ? "bg-brand text-surface border-brand shadow-xs"
+                      : "bg-surface text-ink border-edge hover:border-brand"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
+                        isSelected ? "text-sandgold" : "text-brand"
+                      }`}
+                    >
+                      {step.phase}
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isSelected ? "text-surface/80" : "text-ink-muted"
+                      }`}
+                    >
+                      {step.label}
+                    </span>
                   </div>
-                ))}
+                  <p className="mt-1.5 text-sm font-bold">{step.title}</p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Milestone Detail Stage */}
+          <div className="lg:col-span-7 space-y-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMilestone.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="p-6 sm:p-8 rounded-xl border border-edge bg-surface space-y-6 shadow-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge pb-4">
+                  <span className="font-mono text-xs font-bold text-brand uppercase tracking-wider">
+                    {activeMilestone.phase}
+                  </span>
+                  <span className="font-mono text-xs text-clay font-medium">
+                    {activeMilestone.label}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-2xl font-bold tracking-tight text-ink">
+                    {activeMilestone.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                    {activeMilestone.summary}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {activeMilestone.focusTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded border border-edge bg-canvas font-mono text-xs text-ink"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Core Interests Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-lg border border-edge bg-surface space-y-1.5">
+                <Cpu className="w-4 h-4 text-brand" />
+                <h4 className="text-xs font-bold text-ink">Applied AI</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Integrating Gemini API workflows cleanly inside full-stack web products.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-edge bg-surface space-y-1.5">
+                <Layers className="w-4 h-4 text-clay" />
+                <h4 className="text-xs font-bold text-ink">Backend &amp; Scale</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Designing APIs, relational/document schemas, Redis caches, and background queues.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-edge bg-surface space-y-1.5">
+                <Code2 className="w-4 h-4 text-brand" />
+                <h4 className="text-xs font-bold text-ink">Continuous Learning</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Strengthening DSA fundamentals, system design, and building in public.
+                </p>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Right Column (5 cols): Currently Exploring Topics */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-lg border border-[#D2CCBE] bg-[#F0EDE5] space-y-5 shadow-xs">
-              <div className="space-y-1 border-b border-[#D2CCBE] pb-3">
-                <div className="flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#355C45]" />
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#355C45]">
-                    Continuous Learning
+        {/* Education & Coursework Strip */}
+        <div className="pt-8 border-t border-edge space-y-4">
+          <div className="flex items-center gap-2">
+            <GraduationCap className="w-4 h-4 text-brand" />
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
+              Education &amp; Training
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {PERSONAL_INFO.education.map((edu, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-lg border border-edge bg-surface space-y-2 shadow-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-sm font-bold text-ink">{edu.degree}</h4>
+                  <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-edge bg-canvas text-brand font-medium shrink-0">
+                    {edu.period}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#252A25]">
-                  Currently Exploring &amp; Mastering
-                </h3>
-                <p className="text-xs text-[#62665E]">
-                  Active technical subjects I study every week outside production tasks:
+                <p className="font-mono text-xs text-ink-muted">{edu.institution}</p>
+                <p className="text-xs text-ink-muted leading-relaxed flex items-start gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-clay shrink-0 mt-0.5" />
+                  <span>{edu.details}</span>
                 </p>
               </div>
-
-              <div className="space-y-3.5">
-                {PERSONAL_INFO.currentlyExploring.map((topic, index) => (
-                  <div
-                    key={index}
-                    className="p-3.5 rounded-md border border-[#D2CCBE] bg-[#EAE7DE] space-y-1"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#252A25]">
-                        0{index + 1}. {topic.title}
-                      </span>
-                      <span className="font-mono text-[10px] text-[#355C45] bg-[#F0EDE5] px-1.5 py-0.5 rounded border border-[#D2CCBE]">
-                        active
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#62665E] leading-relaxed">
-                      {topic.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Learning Philosophy Quote */}
-              <div className="pt-2 border-t border-[#D2CCBE] text-xs font-mono text-[#62665E] italic">
-                &ldquo;Mastery comes from understanding fundamentals deeply, not chasing short-lived library churn.&rdquo;
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

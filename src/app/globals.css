@@ -3,40 +3,70 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   WARM BOTANICAL & EARTHY EDITORIAL DESIGN SYSTEM
-   Warm Sand, Muted Beige, Warm Cream, Deep Charcoal, Botanical Green & Terracotta
+   DIMMED WARM STONE & BOTANICAL GREEN DESIGN SYSTEM
+   All theme colors defined as CSS variables and consumed via Tailwind tokens.
    ========================================================================== */
 
 @layer base {
   :root {
-    --background: 45 19% 89%;     /* #EAE7DE Warm Sand */
-    --foreground: 120 6% 15%;     /* #252A25 Deep Charcoal */
+    /* Core Surface & Text Palette (RGB triplets for Tailwind alpha support) */
+    --color-canvas: 207 201 186;          /* #CFC9BA */
+    --color-canvas-alt: 195 189 173;      /* #C3BDAD */
+    --color-canvas-deep: 185 178 161;     /* #B9B2A1 */
+    --color-surface: 219 214 200;         /* #DBD6C8 */
 
-    --card: 44 24% 92%;           /* #F0EDE5 Warm Cream */
-    --card-foreground: 120 6% 15%;
+    --color-ink: 27 32 27;                /* #1B201B */
+    --color-ink-muted: 62 67 59;          /* #3E433B */
+    --color-ink-selection: 234 229 217;   /* #EAE5D9 */
 
-    --popover: 45 19% 89%;
-    --popover-foreground: 120 6% 15%;
+    --color-edge: 171 164 146;            /* #ABA492 */
+    --color-edge-strong: 148 141 123;     /* #948D7B */
 
-    --primary: 144 27% 28%;       /* #355C45 Botanical Green */
-    --primary-foreground: 44 24% 92%;
+    /* Botanical Green Primary Accent */
+    --color-brand: 43 78 58;              /* #2B4E3A */
+    --color-brand-hover: 34 63 46;        /* #223F2E */
+    --color-brand-soft: 207 220 211;      /* #CFDCD3 */
 
-    --secondary: 17 43% 46%;      /* #A65F43 Soft Terracotta */
-    --secondary-foreground: 44 24% 92%;
+    /* Terracotta Secondary Accent */
+    --color-clay: 153 82 56;              /* #995238 */
+    --color-clay-hover: 127 66 44;        /* #7F422C */
+    --color-clay-soft: 227 206 196;       /* #E3CEC4 */
 
-    --muted: 44 18% 85%;          /* #E2DED2 Muted Beige */
-    --muted-foreground: 88 4% 38%; /* #62665E Muted Olive Grey */
+    /* Warm Sand Gold Highlight */
+    --color-sandgold: 213 198 165;        /* #D5C6A5 */
+    --color-sandgold-dark: 158 143 111;   /* #9E8F6F */
 
-    --accent: 144 27% 28%;        /* #355C45 Botanical Green */
-    --accent-foreground: 44 24% 92%;
+    /* Deep Botanical Panels (Contact, Inspectors, Video Frame) */
+    --color-slatepanel: 29 48 37;         /* #1D3025 */
+    --color-slatepanel-deep: 21 34 26;    /* #15221A */
+    --color-slatepanel-card: 22 37 28;    /* #16251C */
+    --color-slatepanel-border: 41 66 51;  /* #294233 */
 
-    --destructive: 17 43% 46%;
-    --destructive-foreground: 44 24% 92%;
+    /* Shadow & Texture Overlays */
+    --shadow-card-badge: 0 20px 38px -14px rgba(37, 42, 37, 0.28), 0 4px 12px rgba(37, 42, 37, 0.1);
+    --sheen-badge: rgba(255, 255, 255, 0.42);
+    --pattern-dot: rgb(var(--color-brand) / 0.22);
 
-    --border: 42 16% 78%;         /* #D2CCBE Warm Stone */
-    --input: 42 16% 78%;
-    --ring: 144 27% 28%;
-
+    /* Shadcn / Radix HSL mappings */
+    --background: 43 16% 77%;
+    --foreground: 120 8% 12%;
+    --card: 44 19% 82%;
+    --card-foreground: 120 8% 12%;
+    --popover: 43 16% 77%;
+    --popover-foreground: 120 8% 12%;
+    --primary: 146 29% 24%;
+    --primary-foreground: 44 24% 91%;
+    --secondary: 16 46% 41%;
+    --secondary-foreground: 44 24% 91%;
+    --muted: 44 14% 72%;
+    --muted-foreground: 98 6% 25%;
+    --accent: 146 29% 24%;
+    --accent-foreground: 44 24% 91%;
+    --destructive: 16 46% 41%;
+    --destructive-foreground: 44 24% 91%;
+    --border: 43 13% 62%;
+    --input: 43 13% 62%;
+    --ring: 146 29% 24%;
     --radius: 0.375rem;
 
     --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -47,67 +77,62 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
+  html,
+  body {
+    margin: 0;
+    padding: 0;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background-color: #EAE7DE;
-    color: #252A25;
-  }
-
-  body {
-    background-color: #EAE7DE;
-    color: #252A25;
-    margin: 0;
-    padding: 0;
-    min-height: 100dvh;
-    overflow-x: hidden;
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
   }
 
   ::selection {
-    background-color: #355C45;
-    color: #F0EDE5;
+    background-color: rgb(var(--color-brand));
+    color: rgb(var(--color-ink-selection));
   }
 
-  /* Minimal Thin Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #EAE7DE;
+    background: rgb(var(--color-canvas));
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D2CCBE;
+    background: rgb(var(--color-edge));
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #BDB6A5;
+    background: rgb(var(--color-edge-strong));
   }
 }
 
-/* Tabular Numerals for Dates and Metadata */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle Editorial Card */
-.editorial-card {
-  background-color: #F0EDE5;
-  border: 1px solid #D2CCBE;
-  transition: border-color 0.15s ease-in-out;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.editorial-card:hover {
-  border-color: #355C45;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* Subtle architectural divider */
-.editorial-divider {
-  border-color: #D2CCBE;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
