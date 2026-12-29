@@ -13,6 +13,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { ENGINEERING_DIAGRAMS, EngineeringDiagram } from "@/data/portfolioData";
+import { Reveal } from "@/components/ui/Reveal";
 
 const DIAGRAM_ICONS: Record<string, React.ReactNode> = {
   "backend-api-architecture": <Server className="w-4 h-4" />,
@@ -53,7 +54,7 @@ export const EngineeringSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-edge pb-8">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-edge pb-8">
           <div className="lg:col-span-7 space-y-3">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand block">
               06 · Systems &amp; Architecture
@@ -68,7 +69,7 @@ export const EngineeringSection: React.FC = () => {
               any topic and click nodes in the schematic to inspect decisions and tradeoffs.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Topic Selector */}
@@ -83,10 +84,10 @@ export const EngineeringSection: React.FC = () => {
                   key={diagram.id}
                   type="button"
                   onClick={() => handleSelectDiagram(diagram)}
-                  className={`w-full text-left p-4 rounded-lg border transition-colors ${
+                  className={`w-full text-left p-4 rounded-lg border transition-all duration-200 ${
                     isSelected
                       ? "bg-brand border-brand text-surface shadow-xs"
-                      : "bg-surface border-edge text-ink hover:border-brand"
+                      : "bg-surface border-edge text-ink hover:border-brand hover:-translate-y-0.5"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -168,10 +169,10 @@ export const EngineeringSection: React.FC = () => {
                           key={node.id}
                           type="button"
                           onClick={() => setSelectedNodeId(node.id)}
-                          className={`text-left p-4 rounded-lg border transition-all ${
+                          className={`text-left p-4 rounded-lg border transition-all duration-200 ${
                             isNodeSelected
-                              ? "border-brand bg-brand-soft"
-                              : "border-edge bg-canvas hover:border-brand/60"
+                              ? "border-brand bg-brand-soft shadow-xs"
+                              : "border-edge bg-canvas hover:border-brand/60 hover:-translate-y-0.5"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1.5">

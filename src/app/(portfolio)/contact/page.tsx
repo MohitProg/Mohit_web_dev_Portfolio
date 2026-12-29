@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PORTFOLIO_SECTIONS } from "@/lib/sections";
 
-const sec = PORTFOLIO_SECTIONS[8];
+const sec = PORTFOLIO_SECTIONS[6];
 
 export const metadata: Metadata = {
   title: sec.title,

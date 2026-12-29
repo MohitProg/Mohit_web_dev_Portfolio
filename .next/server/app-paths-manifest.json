@@ -1,15 +1,13 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/_global-error/page": "app/_global-error/page.js",
-  "/icon.jpeg/route": "app/icon.jpeg/route.js",
-  "/resume/page": "app/resume/page.js",
   "/(portfolio)/about/page": "app/(portfolio)/about/page.js",
+  "/(portfolio)/contact/page": "app/(portfolio)/contact/page.js",
   "/(portfolio)/engineering/page": "app/(portfolio)/engineering/page.js",
   "/(portfolio)/experience/page": "app/(portfolio)/experience/page.js",
+  "/(portfolio)/page": "app/(portfolio)/page.js",
   "/(portfolio)/projects/page": "app/(portfolio)/projects/page.js",
   "/(portfolio)/skills/page": "app/(portfolio)/skills/page.js",
-  "/(portfolio)/page": "app/(portfolio)/page.js",
-  "/(portfolio)/writing/page": "app/(portfolio)/writing/page.js",
-  "/(portfolio)/contact/page": "app/(portfolio)/contact/page.js",
-  "/(portfolio)/youtube/page": "app/(portfolio)/youtube/page.js"
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/icon.jpeg/route": "app/icon.jpeg/route.js",
+  "/resume/page": "app/resume/page.js"
 }

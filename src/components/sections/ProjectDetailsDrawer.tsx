@@ -105,11 +105,6 @@ export const ProjectDetailsDrawer: React.FC<ProjectDetailsDrawerProps> = ({
                 >
                   <Github className="w-3.5 h-3.5 text-brand" />
                   <span>GitHub Profile</span>
-                  {project.githubRepoPlaceholder && (
-                    <span className="text-[10px] text-ink-muted">
-                      ({project.githubRepoPlaceholder})
-                    </span>
-                  )}
                 </a>
 
                 {project.liveUrl && (

@@ -10,11 +10,11 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Phone,
   Send,
-  Youtube,
 } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
-import { YOUTUBE_CHANNEL } from "@/data/youtubeData";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -26,6 +26,7 @@ export const ContactSection: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState("");
 
   const handleCopyEmail = async () => {
     try {
@@ -40,15 +41,33 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    const subject = encodeURIComponent(
+      formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${formData.name.trim()}`,
+        `Email: ${formData.email.trim()}`,
+        "",
+        formData.message.trim(),
+      ].join("\n")
+    );
+    const href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+    setMailtoHref(href);
+
+    window.setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setIsSubmitted(false), 5000);
-    }, 600);
+      window.location.href = href;
+    }, 350);
   };
 
-  const hasYouTubeUrl = !YOUTUBE_CHANNEL.channelUrl.startsWith("[ADD_");
+  const resetForm = () => {
+    setFormData({ name: "", email: "", subject: "", message: "" });
+    setMailtoHref("");
+    setIsSubmitted(false);
+  };
 
   return (
     <section
@@ -58,26 +77,26 @@ export const ContactSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-slatepanel-border pb-8">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-slatepanel-border pb-8">
           <div className="lg:col-span-8 space-y-3">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-sandgold block">
-              09 · Contact
+              07 · Contact
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-surface leading-[1.1]">
-              Have Something Interesting in Mind? Let&apos;s Build It.
+              Let&apos;s Build Something Reliable Together.
             </h2>
           </div>
           <div className="lg:col-span-4">
             <p className="text-sm sm:text-base text-edge/85 leading-relaxed">
-              Open to Software Developer and Full Stack Engineer opportunities, collaborations, or
-              technical conversations.
+              Open to Software Developer and Full Stack Engineer opportunities,
+              collaborations, and technical conversations.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Links + Resume */}
-          <div className="lg:col-span-5 space-y-5">
+          <Reveal className="lg:col-span-5" delay={0.05}>
             <div className="p-6 rounded-xl border border-slatepanel-border bg-slatepanel-card space-y-5 shadow-sm">
               {/* Email + Copy */}
               <div className="space-y-2">
@@ -112,21 +131,30 @@ export const ContactSection: React.FC = () => {
                 <span>{PERSONAL_INFO.location}</span>
               </div>
 
+              {/* Phone */}
+              <a
+                href={`tel:${PERSONAL_INFO.phone.replace(/[^0-9+]/g, "")}`}
+                className="flex items-center gap-2 p-3 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold font-mono text-xs text-surface transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-sandgold shrink-0" />
+                <span>{PERSONAL_INFO.phone}</span>
+              </a>
+
               {/* Primary Contact + Resume */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-sandgold hover:bg-surface text-slatepanel-deep font-mono text-xs font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-sandgold hover:bg-surface text-slatepanel-deep font-mono text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Contact via Email</span>
+                  <span>Email Me</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.resumePageRoute}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold text-surface font-mono text-xs font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold text-surface font-mono text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Download className="w-3.5 h-3.5 text-sandgold" />
-                  <span>Resume / PDF</span>
+                  <span>View Resume</span>
                 </a>
               </div>
 
@@ -135,12 +163,12 @@ export const ContactSection: React.FC = () => {
                 <span className="font-mono text-[11px] uppercase tracking-wider text-sandgold/85 block">
                   Profiles
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <a
                     href={PERSONAL_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold hover:text-sandgold text-xs font-mono text-surface transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold hover:text-sandgold text-xs font-mono text-surface transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -151,59 +179,40 @@ export const ContactSection: React.FC = () => {
                     href={PERSONAL_INFO.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold hover:text-sandgold text-xs font-mono text-surface transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold hover:text-sandgold text-xs font-mono text-surface transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Linkedin className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
                     <ExternalLink className="w-2.5 h-2.5 opacity-60" />
                   </a>
-
-                  {hasYouTubeUrl ? (
-                    <a
-                      href={YOUTUBE_CHANNEL.channelUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold hover:text-sandgold text-xs font-mono text-surface transition-colors"
-                    >
-                      <Youtube className="w-3.5 h-3.5" />
-                      <span>YouTube</span>
-                    </a>
-                  ) : (
-                    <span
-                      title={YOUTUBE_CHANNEL.channelUrl}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-xs font-mono text-edge/70"
-                    >
-                      <Youtube className="w-3.5 h-3.5" />
-                      <span>YT Placeholder</span>
-                    </span>
-                  )}
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7" delay={0.12}>
             <div className="p-6 sm:p-8 rounded-xl border border-slatepanel-border bg-slatepanel-card space-y-5 shadow-sm">
               <div className="border-b border-slatepanel-border pb-4 space-y-1">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-sandgold">
                   Send a Message
                 </span>
                 <h3 className="text-lg font-bold text-surface">
-                  Drop a message directly
+                  Start a conversation
                 </h3>
               </div>
 
               {isSubmitted ? (
-                <div className="p-6 rounded-lg border border-sandgold/40 bg-slatepanel text-center space-y-2">
+                <div className="p-6 rounded-lg border border-sandgold/40 bg-slatepanel text-center space-y-3">
                   <div className="w-10 h-10 rounded-full bg-sandgold/20 text-sandgold flex items-center justify-center mx-auto">
                     <Check className="w-5 h-5" />
                   </div>
                   <h4 className="text-sm font-bold text-surface">
-                    Message Received
+                    Your email draft is ready
                   </h4>
-                  <p className="text-xs text-edge">
-                    Thanks for reaching out. You can also email{" "}
+                  <p className="text-xs text-edge leading-relaxed max-w-md mx-auto">
+                    Your default email app should open with the message
+                    pre-filled. If nothing opened, you can email{" "}
                     <a
                       href={`mailto:${PERSONAL_INFO.email}`}
                       className="text-sandgold underline"
@@ -212,6 +221,24 @@ export const ContactSection: React.FC = () => {
                     </a>{" "}
                     directly.
                   </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    {mailtoHref && (
+                      <a
+                        href={mailtoHref}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-sandgold hover:bg-surface text-slatepanel-deep font-mono text-xs font-semibold transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open Email App Again</span>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slatepanel-border bg-slatepanel hover:border-sandgold text-surface font-mono text-xs transition-colors"
+                    >
+                      <span>Write Another Message</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form
@@ -231,12 +258,13 @@ export const ContactSection: React.FC = () => {
                         id="contact-name"
                         type="text"
                         required
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="Recruiter / Founder Name"
-                        className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs"
+                        className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs transition-colors"
                       />
                     </div>
 
@@ -251,12 +279,13 @@ export const ContactSection: React.FC = () => {
                         id="contact-email"
                         type="email"
                         required
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
                         placeholder="name@company.com"
-                        className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs"
+                        className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs transition-colors"
                       />
                     </div>
                   </div>
@@ -276,7 +305,7 @@ export const ContactSection: React.FC = () => {
                         setFormData({ ...formData, subject: e.target.value })
                       }
                       placeholder="Role / Project / Collaboration"
-                      className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold text-sm sm:text-xs transition-colors"
                     />
                   </div>
 
@@ -296,22 +325,29 @@ export const ContactSection: React.FC = () => {
                         setFormData({ ...formData, message: e.target.value })
                       }
                       placeholder="Share details about your team, role, or idea..."
-                      className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold resize-y text-sm sm:text-xs"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-slatepanel-border bg-slatepanel text-surface placeholder:text-edge/40 focus:outline-none focus:border-sandgold resize-y text-sm sm:text-xs transition-colors"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[42px] rounded-md bg-sandgold text-slatepanel-deep hover:bg-surface font-mono text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 w-full sm:w-auto"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-                  </button>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[42px] rounded-md bg-sandgold text-slatepanel-deep hover:bg-surface font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 w-full sm:w-auto"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>
+                        {isSubmitting ? "Preparing Draft..." : "Send Message"}
+                      </span>
+                    </button>
+                    <span className="font-mono text-[10px] text-edge/75">
+                      Opens your email app with the message pre-filled.
+                    </span>
+                  </div>
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

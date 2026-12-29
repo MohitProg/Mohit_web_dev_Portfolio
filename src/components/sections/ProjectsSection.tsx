@@ -49,9 +49,10 @@ export const ProjectsSection: React.FC = () => {
         {resumeProject && (
           <motion.article
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="rounded-xl border border-edge bg-surface overflow-hidden shadow-xs"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-xl border border-edge bg-surface overflow-hidden shadow-xs transition-shadow duration-300 hover:shadow-lg"
           >
             <div className="px-5 py-3 border-b border-edge bg-canvas-alt flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -162,8 +163,7 @@ export const ProjectsSection: React.FC = () => {
                       href={resumeProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={resumeProject.githubRepoPlaceholder}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-canvas hover:border-brand text-xs font-mono text-ink"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-canvas hover:border-brand text-xs font-mono text-ink transition-colors"
                     >
                       <Github className="w-3.5 h-3.5 text-brand" />
                       <span>Repo</span>
@@ -190,9 +190,14 @@ export const ProjectsSection: React.FC = () => {
         {socialProject && (
           <motion.article
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="rounded-xl border border-edge bg-canvas-alt overflow-hidden shadow-xs"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="rounded-xl border border-edge bg-canvas-alt overflow-hidden shadow-xs transition-shadow duration-300 hover:shadow-lg"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               {/* Left Narrative & Queue Details */}
@@ -265,8 +270,7 @@ export const ProjectsSection: React.FC = () => {
                       href={socialProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={socialProject.githubRepoPlaceholder}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-surface hover:border-brand text-xs font-mono text-ink"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-surface hover:border-brand text-xs font-mono text-ink transition-colors"
                     >
                       <Github className="w-3.5 h-3.5 text-brand" />
                       <span>Repo</span>
@@ -319,9 +323,14 @@ export const ProjectsSection: React.FC = () => {
         {blogProject && (
           <motion.article
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.14 }}
-            className="rounded-xl border border-edge bg-surface p-5 sm:p-7 space-y-6 shadow-xs"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="rounded-xl border border-edge bg-surface p-5 sm:p-7 space-y-6 shadow-xs transition-shadow duration-300 hover:shadow-lg"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-4">
               <div className="space-y-1">
@@ -388,8 +397,7 @@ export const ProjectsSection: React.FC = () => {
                     href={blogProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={blogProject.githubRepoPlaceholder}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-canvas hover:border-brand text-xs font-mono text-ink"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-edge bg-canvas hover:border-brand text-xs font-mono text-ink transition-colors"
                   >
                     <Github className="w-3.5 h-3.5 text-brand" />
                     <span>Repo</span>

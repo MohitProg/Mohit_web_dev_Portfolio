@@ -13,7 +13,11 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { PORTFOLIO_SECTIONS, getSectionByPath } from "@/lib/sections";
+import {
+  PORTFOLIO_SECTION_COUNT,
+  PORTFOLIO_SECTIONS,
+  getSectionByPath,
+} from "@/lib/sections";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { WelcomeScreen } from "./WelcomeScreen";
 import { HomeSection } from "@/components/sections/HomeSection";
@@ -22,11 +26,10 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { EngineeringSection } from "@/components/sections/EngineeringSection";
-import { YouTubeSection } from "@/components/sections/YouTubeSection";
-import { WritingSection } from "@/components/sections/WritingSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 const QUICK_NAV_IDS = ["projects", "experience", "skills", "contact"] as const;
+const TOTAL_SECTIONS = String(PORTFOLIO_SECTION_COUNT).padStart(2, "0");
 
 export const PortfolioShell: React.FC = () => {
   const pathname = usePathname() || "/";
@@ -39,13 +42,21 @@ export const PortfolioShell: React.FC = () => {
   const [direction, setDirection] = useState<number>(1);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    if (typeof window === "undefined") {
-      return pathname === "/";
+  // `null` means "resolve after mount" so SSR and the first client render match.
+  const [showWelcome, setShowWelcome] = useState<boolean | null>(() =>
+    pathname === "/" ? null : false
+  );
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setShowWelcome(false);
+      return;
     }
-    if (pathname !== "/") return false;
-    return sessionStorage.getItem("mohit_portfolio_entered") !== "1";
-  });
+    const hasEntered =
+      sessionStorage.getItem("mohit_portfolio_entered") === "1";
+    setShowWelcome(!hasEntered);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const scrollViewportRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number; valid: boolean }>({
@@ -114,10 +125,13 @@ export const PortfolioShell: React.FC = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (showWelcome) {
+      if (showWelcome === true) {
         if (e.key === "Enter") {
           handleEnterWorld();
         }
+        return;
+      }
+      if (showWelcome === null) {
         return;
       }
 
@@ -155,7 +169,7 @@ export const PortfolioShell: React.FC = () => {
   }, [showWelcome, menuOpen, handleEnterWorld, goNext, goPrevious]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (showWelcome || menuOpen) {
+    if (showWelcome !== false || menuOpen) {
       touchStartRef.current = { x: 0, y: 0, valid: false };
       return;
     }
@@ -233,10 +247,6 @@ export const PortfolioShell: React.FC = () => {
         return <ProjectsSection />;
       case "engineering":
         return <EngineeringSection />;
-      case "youtube":
-        return <YouTubeSection />;
-      case "writing":
-        return <WritingSection />;
       case "contact":
         return <ContactSection />;
       default:
@@ -262,7 +272,9 @@ export const PortfolioShell: React.FC = () => {
     >
       {/* Welcome Overlay */}
       <AnimatePresence>
-        {showWelcome && <WelcomeScreen onEnter={handleEnterWorld} />}
+        {showWelcome === true && (
+          <WelcomeScreen onEnter={handleEnterWorld} />
+        )}
       </AnimatePresence>
 
       {/* Top Persistent Navigation Bar */}
@@ -298,7 +310,7 @@ export const PortfolioShell: React.FC = () => {
                   isDarkContact ? "text-edge/80" : "text-ink-muted"
                 }`}
               >
-                Full Stack Engineer
+                Full Stack Developer
               </span>
             </div>
           </button>
@@ -402,7 +414,7 @@ export const PortfolioShell: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-edge pb-4">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-brand">
                     <Compass className="w-4 h-4" />
-                    <span>Sections (01–09)</span>
+                    <span>Sections (01–{TOTAL_SECTIONS})</span>
                   </div>
                   <button
                     type="button"
@@ -452,7 +464,7 @@ export const PortfolioShell: React.FC = () => {
               <div className="pt-5 mt-6 border-t border-edge space-y-2.5">
                 <Link
                   href="/resume"
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-edge bg-surface hover:border-brand font-mono text-xs text-ink"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-edge bg-surface hover:border-brand font-mono text-xs text-ink transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5 text-brand" />
                   <span>Open Printable Resume (/resume)</span>
@@ -499,7 +511,11 @@ export const PortfolioShell: React.FC = () => {
             }}
             className="min-h-full w-full"
           >
-            {renderSection()}
+            {showWelcome === null ? (
+              <div className="min-h-full" aria-hidden="true" />
+            ) : (
+              renderSection()
+            )}
           </motion.main>
         </AnimatePresence>
       </div>
@@ -555,7 +571,7 @@ export const PortfolioShell: React.FC = () => {
                   : "bg-surface text-brand border border-edge"
               }`}
             >
-              {activeSection.code} / 09
+              {activeSection.code} / {TOTAL_SECTIONS}
             </span>
             <span className="font-semibold hidden sm:inline">
               {activeSection.label}

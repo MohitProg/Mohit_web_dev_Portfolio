@@ -227,7 +227,10 @@ export const HangingIdentityCard: React.FC = () => {
                 {PERSONAL_INFO.name}
               </h2>
               <p className="font-mono text-xs text-brand font-semibold">
-                {PERSONAL_INFO.role}
+                Full Stack Developer
+              </p>
+              <p className="font-mono text-[10px] text-ink-muted">
+                React · Next.js · Node.js
               </p>
               <div className="flex items-center gap-1.5 text-[11px] font-mono text-ink-muted pt-1">
                 <MapPin className="w-3 h-3 text-clay" />

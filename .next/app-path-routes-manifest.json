@@ -1,15 +1,13 @@
 {
-  "/_not-found/page": "/_not-found",
-  "/_global-error/page": "/_global-error",
-  "/icon.jpeg/route": "/icon.jpeg",
-  "/resume/page": "/resume",
   "/(portfolio)/about/page": "/about",
+  "/(portfolio)/contact/page": "/contact",
   "/(portfolio)/engineering/page": "/engineering",
   "/(portfolio)/experience/page": "/experience",
+  "/(portfolio)/page": "/",
   "/(portfolio)/projects/page": "/projects",
   "/(portfolio)/skills/page": "/skills",
-  "/(portfolio)/page": "/",
-  "/(portfolio)/writing/page": "/writing",
-  "/(portfolio)/contact/page": "/contact",
-  "/(portfolio)/youtube/page": "/youtube"
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/icon.jpeg/route": "/icon.jpeg",
+  "/resume/page": "/resume"
 }

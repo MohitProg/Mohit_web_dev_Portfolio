@@ -20,7 +20,6 @@ export interface ProjectCaseFile {
   lessonsLearned: string[];
   techStack: string[];
   githubUrl: string;
-  githubRepoPlaceholder?: string;
   liveUrl?: string;
   mockupType: "resume" | "social" | "blog";
   imagePath?: string;
@@ -87,23 +86,6 @@ export interface EngineeringDiagram {
   tradeoffs: string[];
 }
 
-export interface NoteArticle {
-  id: string;
-  title: string;
-  slug: string;
-  date: string;
-  readTime: string;
-  description: string;
-  category: string;
-  externalUrl?: string;
-  summaryPoints: string[];
-  sections: {
-    heading: string;
-    content: string;
-    codeSnippet?: string;
-  }[];
-}
-
 export const PERSONAL_INFO = {
   name: "Mohit Sharma",
   monogram: "MS",
@@ -111,24 +93,19 @@ export const PERSONAL_INFO = {
   title: "Full Stack Developer | React.js | Next.js | Node.js",
   bioHeadline: "Full Stack Developer | React.js | Next.js | Node.js",
   tagline:
-    "Building meaningful digital experiences through code, creativity, and continuous learning.",
+    "Building reliable full-stack products with clean interfaces, thoughtful APIs, and scalable systems.",
   introSummary:
-    "Full Stack Developer experienced in building SaaS and web applications using React, Next.js, Node.js, PostgreSQL and MongoDB. Skilled in developing REST APIs, real-time features, and responsive UIs.",
+    "Full Stack Developer with hands-on experience building SaaS and web applications using React, Next.js, Node.js, PostgreSQL, and MongoDB. Skilled in designing REST APIs with Prisma, optimizing high-traffic queries, and shipping real-time features with WebSockets, Redis, and BullMQ.",
   professionalSummary:
-    "Full Stack Developer experienced in building SaaS and web applications using React, Next.js, Node.js, PostgreSQL and MongoDB. Skilled in developing REST APIs, real-time features, responsive UIs. Focused on delivering scalable solutions and optimizing application performance.",
+    "Full Stack Developer experienced in building SaaS and web applications using React, Next.js, Node.js, PostgreSQL, and MongoDB. Skilled in developing RESTful APIs with Prisma, optimizing query performance in high-traffic platforms, building real-time features with WebSockets, and delivering responsive, accessible user interfaces. Focused on clean architecture, code quality, and measurable performance improvements.",
   liveSiteUrl: "https://mohitportversion2.netlify.app/",
-  sourceRepoPlaceholder: "[ADD_PORTFOLIO_SOURCE_REPO_URL]",
   portraitImage: "/images/mohit_portrait.jpeg",
-  blogUrl: "https://webtechversion2.web.app/",
   email: "mohit.sharma327043@gmail.com",
   phone: "+91 96251 84227",
   location: "Delhi, India",
   githubUrl: "https://github.com/MohitProg",
   linkedinUrl: "https://www.linkedin.com/in/mohit-sharma-3251722a9/",
-  youtubeUrl: "[ADD_YOUTUBE_CHANNEL_URL]",
-  youtubeChannelName: "Unemployed Mohit",
   resumePageRoute: "/resume",
-  resumePdfPlaceholder: "[ADD_STATIC_RESUME_PDF_PATH_OR_KEEP_/resume]",
   availabilityBadge: "Open to Software Developer & Full Stack roles",
   certification: {
     title: "Web Development Certification",
@@ -142,48 +119,38 @@ export const PERSONAL_INFO = {
     year: "In Progress",
     status: "Coursework (in progress)",
   },
-  education: Object.assign(
-    [
-      {
-        degree: "Bachelor of Computer Applications (BCA)",
-        institution: "Amity University, Delhi",
-        year: "2026",
-        period: "2026",
-        status: "Amity University, Delhi",
-        location: "Delhi, India",
-        details:
-          "Undergraduate computer applications degree alongside self-taught full-stack engineering.",
-      },
-      {
-        degree: "Web Development Certification",
-        institution: "Global Institute of Cyber Security and Ethical Hacking",
-        year: "6-month program",
-        period: "6-month program",
-        status: "Completed",
-        location: "Delhi, India",
-        details:
-          "6-month practical program covering frontend interfaces, backend APIs, and database-driven web development.",
-      },
-      {
-        degree: "Data Structures & Algorithms",
-        institution: "Apna College",
-        year: "In Progress",
-        period: "Coursework (In Progress)",
-        status: "In Progress",
-        location: "Online",
-        details:
-          "Ongoing coursework focused on core data structures, algorithmic thinking, and problem solving.",
-      },
-    ],
+  education: [
     {
       degree: "Bachelor of Computer Applications (BCA)",
       institution: "Amity University, Delhi",
       year: "2026",
       period: "2026",
-      status: "2026",
+      status: "Amity University, Delhi",
       location: "Delhi, India",
-    }
-  ),
+      details:
+        "Undergraduate computer applications degree alongside self-taught full-stack engineering.",
+    },
+    {
+      degree: "Web Development Certification",
+      institution: "Global Institute of Cyber Security and Ethical Hacking",
+      year: "6-month program",
+      period: "6-month program",
+      status: "Completed",
+      location: "Delhi, India",
+      details:
+        "6-month practical program covering frontend interfaces, backend APIs, and database-driven web development.",
+    },
+    {
+      degree: "Data Structures & Algorithms",
+      institution: "Apna College",
+      year: "In Progress",
+      period: "Coursework (In Progress)",
+      status: "In Progress",
+      location: "Online",
+      details:
+        "Ongoing coursework focused on core data structures, algorithmic thinking, and problem solving.",
+    },
+  ],
 };
 
 export const ABOUT_TIMELINE: AboutMilestone[] = [
@@ -220,7 +187,7 @@ export const ABOUT_TIMELINE: AboutMilestone[] = [
     label: "AI, Backend Engineering & Scalability",
     title: "Scalable Backends, Queues & Applied AI",
     summary:
-      "Focused on deepening backend engineering, Redis caching, BullMQ background processing, Gemini API integrations, and system design fundamentals while sharing build stories on YouTube (Unemployed Mohit).",
+      "Focused on deepening backend engineering, Redis caching, BullMQ background processing, Gemini API integrations, and system design fundamentals while building production-ready full-stack applications.",
     focusTags: ["Backend Engineering", "Redis & BullMQ", "Gemini API", "System Design"],
   },
 ];
@@ -458,7 +425,6 @@ export const FEATURED_PROJECTS: ProjectCaseFile[] = [
       "Cloudinary",
     ],
     githubUrl: "https://github.com/MohitProg",
-    githubRepoPlaceholder: "[ADD_AI_RESUME_BUILDER_REPO_URL]",
     liveUrl: "https://ai-resume-builder-omega-ochre.vercel.app/",
     imagePath: "/images/project_resume_builder.jpg",
     mockupType: "resume",
@@ -528,7 +494,6 @@ export const FEATURED_PROJECTS: ProjectCaseFile[] = [
       "Authentication",
     ],
     githubUrl: "https://github.com/MohitProg",
-    githubRepoPlaceholder: "[ADD_SOCIAL_MEDIA_REPO_URL]",
     liveUrl: "https://ai-social-media-web-app.vercel.app/",
     imagePath: "/images/project_social_media.jpg",
     mockupType: "social",
@@ -589,7 +554,6 @@ export const FEATURED_PROJECTS: ProjectCaseFile[] = [
     ],
     techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "OTP Auth", "REST APIs"],
     githubUrl: "https://github.com/MohitProg",
-    githubRepoPlaceholder: "[ADD_WEBTECH_BLOG_REPO_URL]",
     liveUrl: "https://webtechversion2.web.app/",
     imagePath: "/images/project_blog_otp.jpg",
     mockupType: "blog",
@@ -946,155 +910,6 @@ export const ENGINEERING_DIAGRAMS: EngineeringDiagram[] = [
     ],
     tradeoffs: [
       "Stateless JWTs simplify horizontal scaling, while sensitive actions still validate fresh user state in the database.",
-    ],
-  },
-];
-
-export const ENGINEERING_NOTES: NoteArticle[] = [
-  {
-    id: "understanding-backend-architecture",
-    title: "Structuring REST APIs & Workflows in Node.js",
-    slug: "understanding-backend-architecture",
-    date: "November 2026",
-    readTime: "6 min read",
-    description:
-      "Notes on organizing routes, form/API validation, SMTP email workflows, and database queries in Node.js and Express applications.",
-    category: "Backend & APIs",
-    externalUrl: "https://webtechversion2.web.app/",
-    summaryPoints: [
-      "Keeping route handlers focused on request parsing and response status codes",
-      "Validating API payloads and responses consistently between frontend and backend",
-      "Triggering SMTP email workflows cleanly alongside leave and auth flows",
-      "Connecting Node.js services cleanly with PostgreSQL/Prisma and MongoDB",
-    ],
-    sections: [
-      {
-        heading: "1. Separating Routes from Application Workflows",
-        content:
-          "When building SaaS workflows such as attendance, leave management, or blog publishing, placing database queries and email triggers directly inside route handlers quickly makes files hard to maintain. Keeping request parsing in controllers and business workflows in dedicated helper functions makes client-driven updates and bug fixes much simpler.",
-      },
-      {
-        heading: "2. Consistent Form & API Validation",
-        content:
-          "Validating both incoming requests and API responses avoids subtle UI-level bugs when forms submit incomplete fields or edge-case data. Consistent JSON error shapes also help frontend screens display clear feedback to users.",
-        codeSnippet: `// Example Express handler delegating to a workflow service
-export const submitWorkflowRequest = async (req, res, next) => {
-  try {
-    const payload = req.body;
-    const record = await createWorkflowRecord(payload);
-    return res.status(201).json({ success: true, data: record });
-  } catch (error) {
-    next(error);
-  }
-};`,
-      },
-      {
-        heading: "3. SMTP Email Workflows",
-        content:
-          "In workflows like OTP-verified login and registration or status notifications, SMTP email delivery should handle invalid addresses and transient mail errors cleanly without leaving users stuck in broken states.",
-      },
-    ],
-  },
-  {
-    id: "websockets-and-janus-realtime",
-    title: "Real-Time Features with WebSockets, Socket.IO & Janus",
-    slug: "websockets-and-janus-realtime",
-    date: "October 2026",
-    readTime: "6 min read",
-    description:
-      "Practical takeaways from working with WebSockets and Janus for live monitoring, and Socket.IO for notifications and active/inactive user status.",
-    category: "Real-Time Systems",
-    externalUrl: "https://webtechversion2.web.app/",
-    summaryPoints: [
-      "Why real-time status and notifications fit persistent socket connections better than polling",
-      "Tracking user active/inactive status and pushing live notifications with Socket.IO",
-      "Combining WebSockets and Janus for live monitoring systems",
-      "Handling reconnects and connection cleanup cleanly",
-    ],
-    sections: [
-      {
-        heading: "1. Live Notifications & Presence with Socket.IO",
-        content:
-          "In social and real-time applications, users expect live updates such as notifications and active/inactive status without refreshing the page. Socket.IO allows the server to emit targeted events to connected clients as soon as an interaction occurs.",
-        codeSnippet: `// Emitting live notification and presence updates
-io.on('connection', (socket) => {
-  socket.on('register_user', (userId) => {
-    socket.join(userId);
-    io.emit('user_status', { userId, active: true });
-  });
-
-  socket.on('disconnect', () => {
-    // Clean up room & update presence state
-  });
-});`,
-      },
-      {
-        heading: "2. Live Monitoring with WebSockets & Janus",
-        content:
-          "For live video streaming in monitoring systems, combining WebSocket signaling with Janus enables low-latency media streams while keeping standard application workflows on REST APIs.",
-      },
-    ],
-  },
-  {
-    id: "databases-prisma-postgres-mongodb",
-    title: "Working with PostgreSQL, MongoDB & Prisma Across Projects",
-    slug: "databases-prisma-postgres-mongodb",
-    date: "September 2026",
-    readTime: "5 min read",
-    description:
-      "Comparing relational modeling in PostgreSQL with Prisma against document schemas in MongoDB across full-stack applications.",
-    category: "Databases & ORM",
-    externalUrl: "https://webtechversion2.web.app/",
-    summaryPoints: [
-      "Modeling relational features like follow/unfollow, saved posts, and comments with Prisma & PostgreSQL",
-      "Using MongoDB for flexible document structures in resume builders and blog apps",
-      "Designing clean queries that support responsive UI views",
-    ],
-    sections: [
-      {
-        heading: "1. Choosing Relational vs Document Models",
-        content:
-          "Projects with interconnected entities—such as users, followers, posts, likes, comments, and saved posts—map naturally to PostgreSQL tables managed with Prisma.",
-      },
-      {
-        heading: "2. Using MongoDB for Flexible Documents",
-        content:
-          "For document-centric applications like an AI Resume Builder storing nested resume sections and template history, or a MERN blogging application, MongoDB fits nested structures cleanly.",
-      },
-    ],
-  },
-  {
-    id: "dsa-fundamentals-in-practice",
-    title: "Applying Data Structures While Building Web Apps",
-    slug: "dsa-fundamentals-in-practice",
-    date: "August 2026",
-    readTime: "5 min read",
-    description:
-      "How ongoing DSA coursework connects to everyday JavaScript and Java problem solving, lookups, and clean frontend state updates.",
-    category: "Computer Science",
-    externalUrl: "https://webtechversion2.web.app/",
-    summaryPoints: [
-      "Replacing nested array lookups with Map/object lookups for cleaner UI data handling",
-      "Understanding time and space tradeoffs when filtering and rendering lists in React",
-      "Ongoing DSA coursework practice alongside full-stack development",
-    ],
-    sections: [
-      {
-        heading: "1. Connecting Coursework to Real Code",
-        content:
-          "Practicing Data Structures & Algorithms alongside building web applications helps develop a habit of checking how data transformations scale as lists of users or posts grow.",
-      },
-      {
-        heading: "2. Avoiding Repeated Nested Lookups",
-        content:
-          "Instead of running nested Array.find calls inside loops when matching records by ID, indexing items into a JavaScript Map first keeps lookups fast and code readable.",
-        codeSnippet: `// Indexing records by ID with Map before mapping UI lists
-const itemById = new Map(items.map((item) => [item.id, item]));
-const enriched = records.map((record) => ({
-  ...record,
-  item: itemById.get(record.itemId) || null,
-}));`,
-      },
     ],
   },
 ];

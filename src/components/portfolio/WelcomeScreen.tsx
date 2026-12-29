@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
+import { PORTFOLIO_SECTION_COUNT } from "@/lib/sections";
 
 interface WelcomeScreenProps {
   onEnter: () => void;
@@ -87,7 +88,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onEnter }) => {
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/25 bg-surface font-mono text-[11px] uppercase tracking-wider text-brand"
             >
               <span className="w-2 h-2 rounded-full bg-clay" />
-              <span>Personal Engineering Portfolio · 01 — 09</span>
+              <span>
+                Full-Stack Engineering Portfolio · 01 —{" "}
+                {String(PORTFOLIO_SECTION_COUNT).padStart(2, "0")}
+              </span>
             </motion.div>
 
             <motion.div
@@ -134,7 +138,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onEnter }) => {
                 onClick={onEnter}
                 className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-md bg-brand hover:bg-brand-hover text-surface font-mono text-xs sm:text-sm font-bold uppercase tracking-widest transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-canvas shadow-xs"
               >
-                <span>ENTER MY WORLD</span>
+                <span>EXPLORE PORTFOLIO</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
 
@@ -199,9 +203,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onEnter }) => {
 
       {/* Bottom Keyboard / Swipe Hint */}
       <footer className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between font-mono text-[11px] text-ink-muted">
-        <span>Press Enter or click above to start</span>
+        <span>Press Enter or click above to continue</span>
         <span className="hidden sm:inline">
-          Navigate with ← → keys, swipe gestures, or top section menu
+          Navigate with ← → keys, swipe gestures, or the sections menu
         </span>
       </footer>
     </motion.div>

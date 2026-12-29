@@ -12,6 +12,18 @@
       "priority": true,
       "statusCode": 308,
       "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/writing",
+      "destination": "/",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/writing(?:/)?$"
+    },
+    {
+      "source": "/youtube",
+      "destination": "/",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/youtube(?:/)?$"
     }
   ],
   "headers": [],
@@ -88,18 +100,6 @@
       "regex": "^/skills(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/skills(?:/)?$"
-    },
-    {
-      "page": "/writing",
-      "regex": "^/writing(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/writing(?:/)?$"
-    },
-    {
-      "page": "/youtube",
-      "regex": "^/youtube(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/youtube(?:/)?$"
     }
   ],
   "dataRoutes": [],

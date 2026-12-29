@@ -6,8 +6,6 @@ export interface SectionConfig {
     | "skills"
     | "projects"
     | "engineering"
-    | "youtube"
-    | "writing"
     | "contact";
   index: number;
   code: string;
@@ -42,7 +40,7 @@ export const PORTFOLIO_SECTIONS: SectionConfig[] = [
     bgClass: "bg-canvas-alt text-ink",
     title: "About — Mohit Sharma",
     description:
-      "Self-taught developer from India focused on backend engineering, AI integration, scalable applications, and continuous learning.",
+      "Full Stack Developer from Delhi, India focused on backend engineering, AI integration, scalable applications, and continuous learning.",
   },
   {
     id: "experience",
@@ -66,7 +64,7 @@ export const PORTFOLIO_SECTIONS: SectionConfig[] = [
     bgClass: "bg-canvas-alt text-ink",
     title: "Skills — Mohit Sharma",
     description:
-      "Interactive technical stack covering frontend, backend, databases, cloud tools, AI integration, WebSockets, and system design fundamentals.",
+      "Technical stack covering frontend, backend, databases, cloud tools, AI integration, WebSockets, and system design fundamentals.",
   },
   {
     id: "projects",
@@ -78,7 +76,7 @@ export const PORTFOLIO_SECTIONS: SectionConfig[] = [
     bgClass: "bg-canvas text-ink",
     title: "Projects — Mohit Sharma",
     description:
-      "Real projects including AI Resume Builder, AI Social Media Application, and Webtech Blog with architecture case studies.",
+      "Full-stack projects including AI Resume Builder, AI Social Media Application, and Webtech Blog with architecture case studies.",
   },
   {
     id: "engineering",
@@ -90,45 +88,23 @@ export const PORTFOLIO_SECTIONS: SectionConfig[] = [
     bgClass: "bg-canvas-alt text-ink",
     title: "Engineering Architecture — Mohit Sharma",
     description:
-      "Interactive architecture diagrams explaining backend API design, WebSockets, Redis & BullMQ, database modeling, Janus video streaming, and auth.",
-  },
-  {
-    id: "youtube",
-    index: 6,
-    code: "07",
-    label: "YouTube",
-    path: "/youtube",
-    theme: "light",
-    bgClass: "bg-canvas-deep text-ink",
-    title: "YouTube (Unemployed Mohit) — Mohit Sharma",
-    description:
-      "Unemployed Mohit YouTube channel hub featuring software development storytelling, project walkthroughs, and learning logs.",
-  },
-  {
-    id: "writing",
-    index: 7,
-    code: "08",
-    label: "Writing",
-    path: "/writing",
-    theme: "light",
-    bgClass: "bg-canvas text-ink",
-    title: "Writing & Notes — Mohit Sharma",
-    description:
-      "Technical notes and engineering posts covering backend architecture, real-time WebSockets, database design, and data structures.",
+      "Interactive architecture diagrams covering backend API design, WebSockets, Redis & BullMQ, database modeling, Janus video streaming, and authentication.",
   },
   {
     id: "contact",
-    index: 8,
-    code: "09",
+    index: 6,
+    code: "07",
     label: "Contact",
     path: "/contact",
     theme: "dark",
     bgClass: "bg-slatepanel text-surface",
     title: "Contact — Mohit Sharma",
     description:
-      "Get in touch with Mohit Sharma via email, GitHub, LinkedIn, YouTube, resume download, or direct contact form.",
+      "Get in touch with Mohit Sharma via email, GitHub, LinkedIn, or the direct contact form.",
   },
 ];
+
+export const PORTFOLIO_SECTION_COUNT = PORTFOLIO_SECTIONS.length;
 
 export function getSectionByPath(pathname: string): SectionConfig {
   const normalized = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");

@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Briefcase, Building2, CheckCircle2, MapPin, ShieldAlert } from "lucide-react";
+import React from "react";
+import { Briefcase, Building2, CheckCircle2, MapPin } from "lucide-react";
 import { EXPERIENCE_RECORDS } from "@/data/portfolioData";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
 export const ExperienceSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState(EXPERIENCE_RECORDS[0].id);
-
   return (
     <section
       id="experience"
@@ -17,7 +14,7 @@ export const ExperienceSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-edge pb-8">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-edge pb-8">
           <div className="lg:col-span-7 space-y-3">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand block">
               03 · Experience
@@ -28,46 +25,33 @@ export const ExperienceSection: React.FC = () => {
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Full-stack experience building Node.js &amp; Prisma RESTful APIs, optimizing relational
-              queries, maintaining clean React UIs, and supporting WebSocket &amp; Janus streaming.
+              Hands-on experience building Node.js and Prisma RESTful APIs,
+              optimizing relational queries, shipping responsive React interfaces,
+              and supporting real-time WebSocket and Janus streaming.
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Confidentiality Note */}
-        <div className="p-3.5 rounded-md border border-edge bg-surface flex items-start gap-2.5 text-xs font-mono text-ink-muted">
-          <ShieldAlert className="w-4 h-4 text-clay shrink-0 mt-0.5" />
-          <span>
-            Summaries below describe high-level engineering responsibilities and technologies only,
-            with no proprietary code, screenshots, or internal company data exposed.
-          </span>
-        </div>
-
-        {/* Animated Vertical Timeline */}
-        <div className="relative space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-px before:bg-edge">
-          {EXPERIENCE_RECORDS.map((exp, idx) => {
-            const isExpanded = selectedId === exp.id;
-            return (
-              <motion.article
-                key={exp.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className="relative pl-8 sm:pl-11"
-              >
+        {/* Vertical Timeline */}
+        <RevealGroup
+          className="relative space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-px before:bg-edge"
+          amount={0.05}
+        >
+          {EXPERIENCE_RECORDS.map((exp) => (
+            <RevealItem key={exp.id} x={14} y={0}>
+              <article className="relative pl-8 sm:pl-11 group">
                 {/* Timeline Dot */}
                 <span
-                  className={`absolute left-1.5 sm:left-2.5 top-6 w-3 h-3 rounded-full border-2 ${
-                    isExpanded
+                  className={`absolute left-1.5 sm:left-2.5 top-6 w-3 h-3 rounded-full border-2 transition-all duration-200 ${
+                    exp.current
                       ? "bg-brand border-brand ring-4 ring-brand/15"
-                      : "bg-canvas border-edge-strong"
+                      : "bg-canvas border-edge-strong group-hover:bg-brand group-hover:border-brand"
                   }`}
                 />
 
                 <div
-                  onClick={() => setSelectedId(exp.id)}
-                  className={`rounded-xl border transition-colors cursor-pointer p-5 sm:p-7 space-y-4 shadow-xs ${
-                    isExpanded
+                  className={`rounded-xl border transition-all duration-200 p-5 sm:p-7 space-y-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 ${
+                    exp.current
                       ? "border-brand bg-surface"
                       : "border-edge bg-surface/80 hover:border-brand/60"
                   }`}
@@ -79,6 +63,11 @@ export const ExperienceSection: React.FC = () => {
                         <h3 className="text-lg sm:text-xl font-bold text-ink">
                           {exp.role}
                         </h3>
+                        {exp.current && (
+                          <span className="px-2 py-0.5 rounded-full border border-brand/30 bg-brand-soft font-mono text-[10px] uppercase tracking-wider text-brand font-semibold">
+                            Current
+                          </span>
+                        )}
                         <span className="px-2 py-0.5 rounded border border-edge bg-canvas font-mono text-[10px] uppercase tracking-wider text-clay font-semibold">
                           {exp.durationNote}
                         </span>
@@ -121,34 +110,34 @@ export const ExperienceSection: React.FC = () => {
                   </div>
 
                   {/* Responsibilities */}
-                  <div className="pt-3 border-t border-edge space-y-2">
+                  <ul className="pt-3 border-t border-edge space-y-2">
                     {exp.responsibilities.map((item, rIdx) => (
-                      <div
+                      <li
                         key={rIdx}
                         className="flex items-start gap-2.5 text-xs sm:text-sm text-ink leading-relaxed"
                       >
                         <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                         <span>{item}</span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   {/* Tech Used */}
                   <div className="pt-3 border-t border-edge flex flex-wrap gap-1.5">
                     {exp.techUsed.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded border border-edge bg-canvas font-mono text-[11px] text-ink-muted"
+                        className="px-2.5 py-1 rounded border border-edge bg-canvas font-mono text-[11px] text-ink-muted transition-colors hover:border-brand hover:text-brand"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
+              </article>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </div>
     </section>
   );
